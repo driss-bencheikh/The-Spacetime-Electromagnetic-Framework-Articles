@@ -1,6 +1,6 @@
 \section{The octants that a clock distinguishes}\label{sec:clock}
 \subsection{A height function on the octants}
-For a clock $x$ define on the rounded octants
+For a clock $x$ define on the general octants
 \[
 f_x(R):=\tr(XR)=\langle\psi_R,B_x\psi_R\rangle ,
 \]
@@ -8,12 +8,12 @@ the two being equal by \cref{os:thm:sphere}(v). On the corner $\sigma$ this is $
 
 \begin{theorem}[Which octants a clock distinguishes]\label{os:thm:morse}
 \begin{enumerate}
-\item For a rounded octant the following are equivalent: $f_x$ is stationary at $R$; $XR$ is symmetric; the clock boost $D_x$ preserves $N_R$; $\psi_R$ is an eigenvector of $B_x$.
+\item For a general octant the following are equivalent: $f_x$ is stationary at $R$; $XR$ is symmetric; the clock boost $D_x$ preserves $N_R$; $\psi_R$ is an eigenvector of $B_x$.
 \item \emph{Cube.} If the numbers $|x_i|$ are nonzero and pairwise different, the stationary octants are exactly the eight corners. All are nondegenerate, and in each chirality the four have $0,1,2,3$ directions in which $f_x$ decreases.
 \item \emph{Sphere.} If $x=c\,(1,1,1)$, $c\neq0$, the stationary octants are the $R$ with $R^2=1$: the two poles and the two spheres of field directions, with the values $3c$ (vacuum), $-c$ (magnetic), $c$ (electric), $-3c$ (full).
 \item If exactly two $|x_i|$ are equal and nonzero and the third is nonzero, there are four isolated corners and two circles.
 \item If the $|x_i|$ are equal but the signs are not, $X=cS$ with $c>0$ and a sign matrix $S$, the stationary octants are the $R$ with $(SR)^2=1$: those of (iii), multiplied by $S$.
-\item The clock flow $\psi\mapsto e^{sB_x/2}\psi/|e^{sB_x/2}\psi|$ carries every rounded octant into a stationary one as $s\to\infty$. On the matrices it is $\dot R=X-RXR$, along which $\dot f_x=\tfrac12\|\dot R\|_F^2$. In case (ii) this is a corner. For $x=c(1,1,1)$, $c>0$, an even octant goes to $\vac$, unless it is magnetic and stays; an odd one goes to the electric octant along its own axis, unless it is
+\item The clock flow $\psi\mapsto e^{sB_x/2}\psi/|e^{sB_x/2}\psi|$ carries every general octant into a stationary one as $s\to\infty$. On the matrices it is $\dot R=X-RXR$, along which $\dot f_x=\tfrac12\|\dot R\|_F^2$. In case (ii) this is a corner. For $x=c(1,1,1)$, $c>0$, an even octant goes to $\vac$, unless it is magnetic and stays; an odd one goes to the electric octant along its own axis, unless it is
 $\full$ and stays.
 \end{enumerate}
 \end{theorem}
@@ -29,7 +29,7 @@ so $\dot R=X-RXR$. Then $\dot f_x=\tr(X^2-XRXR)$, which is half of $\|X-RXR\|_F^
 \checks{os-7, os-15}
 If an $x_i$ is zero, there are more stationary octants: on a block of zeros any orthogonal matrix is allowed.
 
-So the two pictures are not rivals. \emph{The cube is the skeleton of the sphere}: the points at which the clock's function stands still. An unequal clock leaves eight isolated points. The equal clock lets the three electric corners grow together into the sphere of all electric directions, and the three magnetic ones likewise. The placement of the field, $\bE$ on weight one and $\bB$ on weight two, is what the condition $\delta f_x=0$ returns at the equal clock, together with the two poles. In mathematics $\tr(XR)$ is a well-known height function on the orthogonal group; that its stationary set at $X=1$ is $R^2=1$ goes back to Frankel, see \cite{Ramanujam,DynnikovVeselov,MaciasPereira}.
+So the two pictures are not rivals. \emph{The cube is the skeleton of the sphere}: the points at which the clock's function stands still. An unequal clock leaves eight isolated points. The equal clock lets the three electric corners grow together into the sphere of all electric directions, and the three magnetic ones likewise. The placement of the field, $\bE$ on weight one and $\bB$ on weight two, is what the condition $\delta f_x=0$ returns at the equal clock, together with the two poles. In mathematics $\tr(XR)$ is a well-known height function on the orthogonal group; that its stationary set at $X=1$ is $R^2=1$ goes back to Frankel; see Ramanujam \cite{Ramanujam}, Dynnikov and Veselov \cite{DynnikovVeselov}, and Mac\'ias-Virg\'os and Pereira-S\'aez \cite{MaciasPereira}.
 
 \subsection{The clock flow on displacements and on fields}
 The clock boost acts on the spinors, on $V$, and through $V$ on the field. Here $\cl F=\sum_i(E_ia^+_i+B_ia^-_i)$ is the vector of $V$ that belongs to a field $(\bE,\bB)$; the pairing $F(y,y')$ of the field with two displacements $y,y'\in M$ is $y\T T\cl F\,y'$ up to a constant factor \cite{Displacements}.
@@ -48,9 +48,9 @@ $B_x$ has the eigenvalue $\sum_i\sigma_ix_i$ on $\sigma$, which gives (i); the g
 \checks{me-8}
 
 \subsection{Any conversion of times into lengths}
-More general conversion operators are $B_C=\sum_{i,a}C_{ia}e_ie_{a+3}$ with a real matrix $C$. Their eigenvalues are sums $\sum\pm s_i$ of the singular values \cite[Thm~2.7]{PartI}. The rounded octants give the eigenlines.
+More general conversion operators are $B_C=\sum_{i,a}C_{ia}e_ie_{a+3}$ with a real matrix $C$. Their eigenvalues are sums $\sum\pm s_i$ of the singular values \cite[Thm~2.7]{PartI}. The general octants give the eigenlines.
 \begin{proposition}[The octant of a conversion matrix]\label{os:prop:polar}
-$\langle\psi_R,B_C\psi_R\rangle=\tr(CR)$. Let $C$ be invertible with singular values $s_1,s_2,s_3$. The largest eigenvalue of $B_C$ is $s_1+s_2+s_3$, it is simple, and its line is the rounded octant for which $CR$ is symmetric and positive, that is $R\T=$ the orthogonal
+$\langle\psi_R,B_C\psi_R\rangle=\tr(CR)$. Let $C$ be invertible with singular values $s_1,s_2,s_3$. The largest eigenvalue of $B_C$ is $s_1+s_2+s_3$, it is simple, and its line is the general octant for which $CR$ is symmetric and positive, that is $R\T=$ the orthogonal
 factor of the polar decomposition $C=(CC\T)^{1/2}R\T$. It is even for $\det C>0$ and odd for $\det C<0$.
 \end{proposition}
 \begin{proof}
@@ -58,7 +58,7 @@ The first formula is \cref{os:thm:sphere}(v). With $C=U\diag(s)W\T$ and $R_1=WU\
 eigenspace is one-dimensional because the joint eigenspaces in the proof there are.
 \end{proof}
 \checks{os-8}
-So every rounded octant is the vacuum of some conversion of times into lengths. On the cube $C$ is diagonal: each time is converted into the length with the same index. On the sphere the conversion may also turn, and the octant is that turn.
+So every general octant is the vacuum of some conversion of times into lengths. On the cube $C$ is diagonal: each time is converted into the length with the same index. On the sphere the conversion may also turn, and the octant is that turn.
 
 \subsection{Stationary octants and wave directions}\label{sec:cover}
 \Cref{os:thm:wave,os:thm:morse} are different conditions. The wave equation does not contain the clock: for $X=\diag(1,2,4)$ all wave directions are still allowed. But the octants that this clock distinguishes take $\bn=(1,0,0)$ to $\pm\bn$ only.

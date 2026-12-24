@@ -1,7 +1,7 @@
 102 checks passed, 0 failed; 11 of 11 scripts ended without error
 Python 3.13.18, numpy 2.5.3, scipy 1.18.1, sympy 1.14.0
 
-== sphere_checks.py: rounded octants, waves, clocks, averages
+== sphere_checks.py: general octants, waves, clocks, averages
 PASS os-1: annihilator of q in M is the graph s = -R(q) t, orientation [-1]; of q in M* the graph s = +R(q) t, orientation [-1]; R(q)/|q|^2 in SO(3)
 PASS os-2: corners = diagonal R with the pole signs; the lifts have order 16 and g_i g_j act on M as quaternion units; A in SO(V+): R -> R A^T
 PASS os-3: three equations = eight d'Alembert waves, one per octant; F(t + R^T x) psi_R solves the wave and the Dirac equation of R^(3,3)

@@ -13,7 +13,7 @@ of compact support. Then
 \[
 u(\bt,\bx)=\int_{SO(3)}F_R(\bt+R\T\bx)\,dR,\qquad F_R(\mathbf y)=\int a(\bom,R\hat\bom)\,e^{i\bom\cdot\mathbf y}\,d^3\omega ,
 \]
-with $dR$ the invariant measure of total mass one. The even rounded octants alone suffice, and so do the odd ones.
+with $dR$ the invariant measure of total mass one. The even general octants alone suffice, and so do the odd ones.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -52,7 +52,7 @@ linear isometries that preserve $\Box u=0$ is all of $SO_0(3,3)$, of dimension $
 The plane waves that solve the three equations have the covectors $k_i=\pm\omega_i$. A quadratic form that vanishes on all of them, for every choice of the signs, is a combination of the forms $p_i=\omega_i^2-k_i^2$. So such an isometry preserves the span of the $p_i$. The elements of rank two in this span are the multiples of the $p_i$, so a connected group preserves each line $\R p_i$, hence each of the
 planes $(t_i,x_i)$, and there it is a boost. These are the $e^{D_x}$, because $D_xe_i=-x_ie_{i+3}$ and $D_xe_{i+3}=-x_ie_i$.
 \end{proof}
-The same solutions $F(\bt+R\T\bx)$ with $R$ fixed appear, for complex coordinates, in the twistor description of the wave equation \cite{HughstonMason,BerkovitsCherkis}. What matters here is the comparison of the two sets of planes.
+The same solutions $F(\bt+R\T\bx)$ with $R$ fixed appear, for complex coordinates, in the twistor description of the wave equation by Hughston and Mason \cite{HughstonMason} and by Berkovits and Cherkis \cite{BerkovitsCherkis}. What matters here is the comparison of the two sets of planes.
 
 \subsection{One clock needs the sphere}
 \begin{corollary}[Waves with one clock]\label{os:cor:oneclock}
@@ -100,11 +100,11 @@ $\bB\parallel\mathbf n+\hat\bk$, and $\hat\bk\cdot(\mathbf n\mp\hat\bk)=\mathbf 
 Maxwell's equation on the octants \cite[Thm~3.53]{PartI} has a different operator, $\partial_\tau-D$ with $D=\sum_ie_i\partial_i$ the derivative in space. Both act on the same eight-dimensional module, and both lead to a wave equation, $\mathcal D^2=\Box$ and $(\partial_\tau+D)(\partial_\tau-D)=\partial_\tau^2-\Delta$, but they are not the same equation. Other maps of the field into the spinors are not covered by the proposition.
 
 \subsection{Two radii instead of three pairs}
-The word ``round'' can also be taken literally, as spherical coordinates $\bt=s\,\hat\bt$ and $\bx=\rho\,\hat\bx$ in each triple.
+The sphere can also be taken literally, as spherical coordinates $\bt=s\,\hat\bt$ and $\bx=\rho\,\hat\bx$ in each triple.
 \begin{proposition}[Two radii instead of three pairs]\label{os:prop:radii}
 \begin{enumerate}
 \item If $u$ depends on the radii only and $U=s\rho\,u$, then $\Box u=0$ is $U_{ss}=U_{\rho\rho}$. Angular momenta $l$ in the times and $l'$ in space add $-\frac{l(l+1)}{s^2}U$ on the left and $-\frac{l'(l'+1)}{\rho^2}U$ on the right.
-\item $N_R$ is the set of points with $\rho=s$ and $\hat\bx=-R\,\hat\bt$: a rounded octant is an isometry between the sphere of time directions and the sphere of space directions. The eight octants are the isometries that map each axis to the axis with the same index.
+\item $N_R$ is the set of points with $\rho=s$ and $\hat\bx=-R\,\hat\bt$: a general octant is an isometry between the sphere of time directions and the sphere of space directions. The eight octants are the isometries that map each axis to the axis with the same index.
 \item Let $F(\mathbf y)=f(|\mathbf y|)$ with $f$ continuous, and $\Phi'(r)=r\,f(|r|)$. Then
 \[
 \big\langle F(\bt+R\T\bx)\big\rangle_{R\in SO(3)}=\frac{\Phi(s+\rho)-\Phi(s-\rho)}{2s\rho}.
