@@ -3,7 +3,7 @@ Needs numpy, scipy, sympy (versions in requirements.txt). The scripts are indepe
 import os, re, subprocess, sys, time, platform
 from concurrent.futures import ThreadPoolExecutor
 here = os.path.dirname(os.path.abspath(__file__))
-S = [('sphere_checks.py', 'rounded octants, waves, clocks, averages'), ('metrics_checks.py', 'octant metrics, duality, stress, clock flow, rungs'), ('varying_checks.py', 'octants that turn from point to point'),
+S = [('sphere_checks.py', 'general octants, waves, clocks, averages'), ('metrics_checks.py', 'octant metrics, duality, stress, clock flow, rungs'), ('varying_checks.py', 'octants that turn from point to point'),
      ('pair_checks.py', 'pairs of octants, the field of a charge'), ('displacement_checks.py', 'from a field to a displacement'), ('charges_checks.py', 'two charges, the clock in a field'), ('moving_checks.py', 'charges and masses in uniform motion'), ('three_checks.py', 'three charges and three masses'),
      ('gravity_checks.py', 'gravity at one point'), ('matter_checks.py', 'matter and its charge'), ('bound_checks.py', 'bound bodies')]
 def run(s):

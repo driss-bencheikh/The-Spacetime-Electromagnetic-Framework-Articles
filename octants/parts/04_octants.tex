@@ -1,15 +1,15 @@
-\section{The rounded octants: two three-spheres}\label{sec:sphere}
-\begin{theorem}[The rounded octants]\label{os:thm:sphere}
+\section{The general octants: two three-spheres}\label{sec:sphere}
+\begin{theorem}[The general octants]\label{os:thm:sphere}
 \begin{enumerate}
 \item Every unit spinor $\psi=q_0b_0+\sum_kq_kb_k\in M$ is annihilated by a null three-plane, $N_{R(q)}$, where $R(q)$ is the rotation about $\bv=(q_1,q_2,q_3)$ by the angle $-2\arccos q_0$ (for $\bv\neq0$),
 \[
 R(q)=(q_0^2-|\bv|^2)\,1+2\bv\bv\T-2q_0[\bv\times].
 \]
-Every unit spinor $q_0c^0+\sum_kq_kc^k\in M^*$ is annihilated by $N_{-R(q)}$. The map $q\mapsto R(q)$ is two to one, $R(-q)=R(q)$. So the rounded octants, taken as lines, are the points of $O(3)$: $SO(3)$ for the even, $-SO(3)$ for the odd ones.
+Every unit spinor $q_0c^0+\sum_kq_kc^k\in M^*$ is annihilated by $N_{-R(q)}$. The map $q\mapsto R(q)$ is two to one, $R(-q)=R(q)$. So the general octants, taken as lines, are the points of $O(3)$: $SO(3)$ for the even, $-SO(3)$ for the odd ones.
 \item The even octants $(+,+,+),(+,-,-),(-,+,-),(-,-,+)$ are the coordinate axes of the three-sphere of $M$, and the odd ones those of $M^*$: $\diag(\sigma)$ with $\sigma_1\sigma_2\sigma_3=\pm1$.
 \item The electric octants $f_\bu=\sum_ku_kf_k$ and the magnetic octants $g_\bu=\sum_ku_kg_k$, $|\bu|=1$, are the equators $q_0=0$, with $R=1-2\bu\bu\T$, the reflection along $\bu$, and $R=2\bu\bu\T-1$, the half turn about $\bu$.
 The poles $q_0=\pm1$ are $\vac$, $R=1$, and $\full$, $R=-1$.
-\item The rotations $A$ of the temporal triple alone act by $R\mapsto RA\T$. With the reflection $-1$ they act simply transitively on all the rounded octants, as $\mathbb Z_2^3$ does on the eight. The products $e_ie_j$, which reverse the signs $i$ and $j$, act on $M$ as the quaternion units: the group of the cube is a finite subgroup of the group of the sphere.
+\item The rotations $A$ of the temporal triple alone act by $R\mapsto RA\T$. With the reflection $-1$ they act simply transitively on all the general octants, as $\mathbb Z_2^3$ does on the eight. The products $e_ie_j$, which reverse the signs $i$ and $j$, act on $M$ as the quaternion units: the group of the cube is a finite subgroup of the group of the sphere.
 \item $R$ is a bilinear of its spinor: $R_{ai}=\langle\psi,e_ie_{a+3}\psi\rangle$ for $|\psi|=1$.
 \end{enumerate}
 \end{theorem}
@@ -25,7 +25,7 @@ $(\bt,-R\bt)\psi=0$, $e_i\psi=\sum_bR_{bi}e_{b+3}\psi$. As $e_i$ is symmetric an
 $\langle e_{b+3}\psi,e_{a+3}\psi\rangle=\delta_{ab}$: for $b\ne a$ the product $e_{b+3}e_{a+3}$ is antisymmetric.
 \end{proof}
 \checks{os-1, os-2}
-That the maximal null planes of $\R^{3,3}$ are the points of $O(3)$, and that all half-spinors in six dimensions are pure, is classical \cite{Chevalley}. What matters here is how the octants sit on it: the cube has two poles and two kinds of field octants, and on the sphere
+That the maximal null planes of $\R^{3,3}$ are the points of $O(3)$, and that all half-spinors in six dimensions are pure, is classical; see Chevalley \cite{Chevalley}. What matters here is how the octants sit on it: the cube has two poles and two kinds of field octants, and on the sphere
 \[
 1\ \text{corner}\to\text{a point},\qquad 3\ \text{corners}\to\text{a sphere of directions}\ \bu\ (\text{up to sign}).
 \]
@@ -36,7 +36,7 @@ The quarter turn of duality on $V$ is $G(\bt,\bs)=(-\bs,\bt)$, that is $Ge_i=e_{
 \begin{proposition}\label{os:prop:dual}
 \begin{enumerate}
 \item The quarter turn of duality $G(\bt,\bs)=(-\bs,\bt)$ takes $N_R$ to $N_{-R\T}$. The antipode of $R$ is $-R$. The two agree if and only if $R^2=1$, that is on the poles and on the field spheres.
-\item Two rounded octants of the same chirality have a line of $V$, or the whole plane, in common. Octants of opposite chirality with the coordinates $q\in M$, $q'\in M^*$ have transverse planes if and only if $q\cdot q'\neq0$; otherwise the planes meet in dimension two.
+\item Two general octants of the same chirality have a line of $V$, or the whole plane, in common. Octants of opposite chirality with the coordinates $q\in M$, $q'\in M^*$ have transverse planes if and only if $q\cdot q'\neq0$; otherwise the planes meet in dimension two.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
@@ -58,7 +58,7 @@ D=\sum_ie_i\partial_i=3\,\langle e_{\mathbf n}\partial_{\mathbf n}\rangle,\qquad
 Odd degrees vanish by $\mathbf n\to-\mathbf n$. At degree two both averages are $\tfrac13\delta_{ij}$. At degree four $n_i^2=\tfrac13$ on the cube, and the sphere values are standard.
 \end{proof}
 \checks{os-10}
-The proposition is about directions in space. It does not hold for averages of functions of $R$ over $O(3)$: $R_{12}^2$ is zero on the eight sign matrices and has the average $\tfrac13$ over $O(3)$. For designs in such spaces see \cite{Chen}. In the language of \cite{DGS} the cube is a spherical design of strength three. This explains why results that are linear or quadratic in a direction do not notice the change from the cube to the sphere, Maxwell's equation on the octants among them, which contains $D$ only. The last formula says that the stress $\tfrac12-\bu\bu\T$ of a unit field, averaged over directions, is a pressure equal to one third of the energy density, the known value for radiation.
+The proposition is about directions in space. It does not hold for averages of functions of $R$ over $O(3)$: $R_{12}^2$ is zero on the eight sign matrices and has the average $\tfrac13$ over $O(3)$. For designs in such spaces see Chen \cite{Chen}. In the language of Delsarte, Goethals and Seidel \cite{DGS} the cube is a spherical design of strength three. This explains why results that are linear or quadratic in a direction do not notice the change from the cube to the sphere, Maxwell's equation on the octants among them, which contains $D$ only. The last formula says that the stress $\tfrac12-\bu\bu\T$ of a unit field, averaged over directions, is a pressure equal to one third of the energy density, the known value for radiation.
 
 The first difference can be seen in a step of finite length $\ell$. The average of $e^{i\ell\bk\cdot\bn}$ is a product on the cube and a function of $|\bk|$ alone on the sphere:
 \[

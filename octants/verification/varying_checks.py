@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Checks of the article: octants that turn from point to point.
 
-A rounded octant is R in O(3) with the null plane N_R = {(t, -R t)}; an octant field is R(t, x) on R^(3,3).
+A general octant is R in O(3) with the null plane N_R = {(t, -R t)}; an octant field is R(t, x) on R^(3,3).
 Derivatives are finite differences of the field itself, found by solving y = t + G(y)^T x numerically.
 
 of-1 : the braid lemma for m = 3 and 6: a tensor symmetric in (a,b) and antisymmetric in (b,d) vanishes; commutator of the V_a.

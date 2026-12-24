@@ -97,7 +97,7 @@ one clock for bound bodies & no & yes, $N\le3$, three not on one line, up to rel
 \end{table}
 
 \subsection{Bound bodies}\label{sec:bound}
-The bodies we know are bound: planets, double stars, atoms. Then the velocities change with time, and the energy of the attraction has a momentum of its own. The bodies are points with masses $m_a$, places $\bx_a$ and velocities $\bv_a$, $d_{ab}=|\bx_a-\bx_b|$ and $\bn_{ab}=(\bx_a-\bx_b)/d_{ab}$, in harmonic coordinates; for the charges we write $q_a=e_a/\sqrt{4\pi}$ here, so that the electric force between two of them is $q_aq_b/d_{ab}^2$, as the gravitational one is $m_am_b/d_{ab}^2$. For a bound system with velocities of the size $v$ and distances of the size $a$ the masses are of the size $v^2a$. All statements are expansions in $v$; the first correction to Newton, of relative order $v^2$, is called 1PN. To this order the conserved momentum of attracting bodies is known \cite{ABF}:
+The bodies we know are bound: planets, double stars, atoms. Then the velocities change with time, and the energy of the attraction has a momentum of its own. The bodies are points with masses $m_a$, places $\bx_a$ and velocities $\bv_a$, $d_{ab}=|\bx_a-\bx_b|$ and $\bn_{ab}=(\bx_a-\bx_b)/d_{ab}$, in harmonic coordinates; for the charges we write $q_a=e_a/\sqrt{4\pi}$ here, so that the electric force between two of them is $q_aq_b/d_{ab}^2$, as the gravitational one is $m_am_b/d_{ab}^2$. For a bound system with velocities of the size $v$ and distances of the size $a$ the masses are of the size $v^2a$. All statements are expansions in $v$; the first correction to Newton, of relative order $v^2$, is called 1PN. To this order the conserved momentum of attracting bodies is known; see de~Andrade, Blanchet and Faye \cite{ABF}:
 \begin{equation}\label{bc:eq:P}
 \begin{aligned}
 \mathbf P&=\sum_am_a\bigl(1+\tfrac12v_a^2\bigr)\bv_a-\sum_a\sum_{b\ne a}\frac{m_am_b}{2d_{ab}}\bigl(\bv_a+\bn_{ab}(\bn_{ab}\cdot\bv_a)\bigr),\\
@@ -127,7 +127,7 @@ Consider slow attracting bodies and a point outside them, at a distance of the s
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-The 1PN metric in harmonic coordinates is known \cite{Blanchet}. With $U=\sum m_a/r_a$ it is $g_{00}=1-2U+O(v^4)$, $g_{0i}=4\sum m_av_a^i/r_a+O(v^5)$, $g_{ij}=-(1+2U)\delta_{ij}+O(v^4)$, and the terms of order $v^4$ in $g_{00}$ are functions of the $m_a,\bx_a,\bv_a$ and accelerations. (i) To leading order $\mathcal E=-\nabla\nabla U$, and $\mathcal H$ comes from the derivatives of $g_{0i}$ and from
+The 1PN metric in harmonic coordinates is known; see Blanchet \cite{Blanchet}. With $U=\sum m_a/r_a$ it is $g_{00}=1-2U+O(v^4)$, $g_{0i}=4\sum m_av_a^i/r_a+O(v^5)$, $g_{ij}=-(1+2U)\delta_{ij}+O(v^4)$, and the terms of order $v^4$ in $g_{00}$ are functions of the $m_a,\bx_a,\bv_a$ and accelerations. (i) To leading order $\mathcal E=-\nabla\nabla U$, and $\mathcal H$ comes from the derivatives of $g_{0i}$ and from
 $\partial_t\nabla U$. This is linear in the masses, and a time derivative of $U$ brings a velocity, not an acceleration. Products of fields and the attraction enter two orders higher. (ii) $\partial_t$ of $\bv_a$ is an acceleration. (iii) The accelerations are those of Newton's law, functions of masses and places. (iv) After division of each component by its leading power of $v$ the map and its first derivatives depend continuously on $v$ down to $v=0$. So a minor of the Jacobian matrix that is not zero at $v=0$ is not zero for small $v$.
 \end{proof}
 \checks{bc-3, bc-4}

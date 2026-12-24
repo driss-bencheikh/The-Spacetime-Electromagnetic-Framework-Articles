@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks of the article: rounded octants, waves, clocks and averages.
+"""Checks of the article: general octants, waves, clocks and averages.
 
 Realisation of Cl(3,3) on R^8 as in Part I, eq. (1).  The proofs are in the article.
 A maximal null plane of R^(3,3) is a graph N_R = {(t, -R t)}, R in O(3); the eight octants are the diagonal R.

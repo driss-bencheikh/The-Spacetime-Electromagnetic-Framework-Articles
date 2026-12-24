@@ -1,5 +1,5 @@
 \section{Octants that turn from point to point}\label{sec:varying}
-On the cube a sign cannot change continuously. A rounded octant can. An \emph{octant field} is a smooth map $R$ from an open set of $\R^{3,3}$ to $O(3)$. The directions of $N_R$ are spanned by
+On the cube a sign cannot change continuously. A general octant can. An \emph{octant field} is a smooth map $R$ from an open set of $\R^{3,3}$ to $O(3)$. The directions of $N_R$ are spanned by
 \[
 V_a=\partial_{t_a}-\sum_cR_{ca}\,\partial_{x_c},\qquad a=1,2,3 .
 \]
@@ -24,7 +24,7 @@ $R\T R=1$, $Q_{abd}=-Q_{adb}$. Such a $Q$ is zero: $Q_{abd}=Q_{bad}=-Q_{bda}=-Q_
 \cref{of:eq:implicit} can be solved for $\by$ where $\det M\ne0$; on the set of points with a given $\by$, which is a plane parallel to $N_{G(\by)}$, $R$ is constant. (iii) The set of points of the plane on which $R$ keeps its value is open by (i) and closed by continuity. At a common point of two planes $R$ would have two values.
 \end{proof}
 \checks{of-1, of-2}
-The step in (i) uses only that $R$ is orthogonal. For octants, ``fits together'' already implies ``straight''. \Cref{of:thm:kerr} is the real form for signature $(3,3)$ of a known theorem, the generalisation of Kerr's theorem to all even dimensions by Hughston and Mason \cite{HughstonMason}; see also \cite{TaghaviChabert,TaghaviTwistor} and, for six dimensions in Lorentzian signature, \cite{Cunha}. The equation $V_aR=0$ is nonlinear, of the type of $\partial_tv+v\,\partial_xv=0$: a value is carried along a direction that it determines itself. As there, solutions can break down, where $\det M=0$ and neighbouring planes meet.
+The step in (i) uses only that $R$ is orthogonal. For octants, ``fits together'' already implies ``straight''. \Cref{of:thm:kerr} is the real form for signature $(3,3)$ of a known theorem, the generalisation of Kerr's theorem to all even dimensions by Hughston and Mason \cite{HughstonMason}; see also Taghavi-Chabert \cite{TaghaviChabert,TaghaviTwistor} and, for six dimensions in Lorentzian signature, Carneiro da Cunha \cite{Cunha}. The equation $V_aR=0$ is nonlinear, of the type of $\partial_tv+v\,\partial_xv=0$: a value is carried along a direction that it determines itself. As there, solutions can break down, where $\det M=0$ and neighbouring planes meet.
 
 \begin{theorem}[Waves on a varying octant]\label{of:thm:super}
 Let $R$ be an integrable field \eqref{of:eq:implicit} on an open set where $\det M>0$, and let $F$ be a smooth function on $\R^3$. Then
@@ -44,7 +44,7 @@ integrate over $\mathbf w$ near the solution $\by$ of \eqref{of:eq:implicit}. Th
 statement let $\bt$ be fixed. By \cref{of:thm:kerr}(iii) each $\bx$ has one $\by$, and $\bx=R(\by-\bt)$, with $d\bx=R\,(d\by-d(R\T)\bx)=RM\,d\by$. So $\det M\,d^3y=d^3x$.
 \end{proof}
 \checks{of-3, of-5}
-In words: \emph{a varying octant is a superposition of constant ones, one from each plane}. If the clock $\hat n$ is the time that is used, $\bt=\tau\hat n$, then $\partial_\tau u+\dv(\bm u)=0$ with $\bm=-R\hat n$, $|\bm|=1$, and $\bm$ is constant along its own straight lines. This is a gas of particles that move with the speed of light without influencing each other, with the density $u$. Each of the three time axes gives such a gas, and their velocities at each point are perpendicular to each other. That waves can be built in this way is Robinson's theorem \cite{Robinson} and its generalisation \cite{HughstonMason,BerkovitsCherkis}.
+In words: \emph{a varying octant is a superposition of constant ones, one from each plane}. If the clock $\hat n$ is the time that is used, $\bt=\tau\hat n$, then $\partial_\tau u+\dv(\bm u)=0$ with $\bm=-R\hat n$, $|\bm|=1$, and $\bm$ is constant along its own straight lines. This is a gas of particles that move with the speed of light without influencing each other, with the density $u$. Each of the three time axes gives such a gas, and their velocities at each point are perpendicular to each other. That waves can be built in this way is Robinson's theorem \cite{Robinson} and its generalisation by Hughston and Mason \cite{HughstonMason} and by Berkovits and Cherkis \cite{BerkovitsCherkis}.
 
 \subsection{One clock}
 \begin{theorem}[Regular fields with one clock]\label{of:thm:one}
@@ -102,7 +102,7 @@ square is $1$. (iii) $G(\bx)\T\bx=\bx$. The octant metric is that of \cref{os:th
 \end{figure}
 \Cref{of:thm:one,of:thm:cayley} together say where the hidden times matter: with them a regular field of crossing directions exists, without them it does not.
 
-\subsection{Null electromagnetic fields are rounded octants}\label{sec:null}
+\subsection{Null electromagnetic fields are general octants}\label{sec:null}
 A field is null if $\bE\cdot\bB=0$ and $|\bE|=|\bB|$, that is $\lambda=0$.
 \begin{proposition}[Null fields are rotations]\label{of:prop:null}
 Choose the third time axis as the clock. The nonzero null fields correspond one to one to pairs of an amplitude $\varepsilon>0$ and a rotation $R\in SO(3)$:
@@ -115,7 +115,7 @@ The clock goes to the direction of the energy flow, the two hidden times to the 
 $(\bE,\bB,\bE\times\bB/\varepsilon)/\varepsilon$ is a right-handed orthonormal frame exactly for null fields. $e^{i\alpha}(\be_1+i\be_2)=\rot(\be_3,-\alpha)(\be_1+i\be_2)$.
 \end{proof}
 \checks{of-7}
-So \emph{a null electromagnetic field is a rounded octant with an amplitude}. The energy flow is along $+R\be_3$. In $N_{R'}$ the clock moves along $-R'\be_3$; so the octant whose plane contains the light ray is the odd one, $R'=-R$. The rotation about the clock that acts on matter as the phase of the charge acts on light as duality. This is a correspondence of two actions of one rotation; it does not give light a charge.
+So \emph{a null electromagnetic field is a general octant with an amplitude}. The energy flow is along $+R\be_3$. In $N_{R'}$ the clock moves along $-R'\be_3$; so the octant whose plane contains the light ray is the odd one, $R'=-R$. The rotation about the clock that acts on matter as the phase of the charge acts on light as duality. This is a correspondence of two actions of one rotation; it does not give light a charge.
 
 Now we use the global field with odd octants, $R'=-G$, in the four-plane of the clock $\be_3$, $\bt=\tau\be_3$. The rays are $\bx=G(\by)(\by+\tau\be_3)$, so
 \begin{equation}\label{of:eq:rays}
@@ -150,14 +150,14 @@ $Q\be=\mu\,Q_0\be$ with $\mu=1+2\tau(y_3+i)/Y$. Conjugation gives $\be\bar Q=\mu
 \emph{Step 3.} $\mu\neq0$, since its imaginary part vanishes only at $\tau=0$, where $\mu=1$. $G\be$ is null, and $|G\be|^2=2$, so the energy density is $Y^{-4}|\mu|^{-2}$. For the odd octants $\by$ and $\tau$ enter \cref{of:thm:cayley}(ii) with $\bz=\by+\tau\be_3$; inserting this gives $Y^2\det M=(1-|\by|^2-2\tau y_3)^2+4|\by+\tau\be_3|^2=Y^2+4\tau y_3Y+4\tau^2(1+y_3^2)=Y^2|\mu|^2$.
 \end{proof}
 \checks{of-8, of-9}
-This field is known. It is the electromagnetic knot of Ra\~nada, often called Hopfion \cite{IrvineBouwmeester,Kedia}; its rays \eqref{of:eq:rays} form the Robinson congruence, which is twisted and free of shear \cite{Robinson,Kedia}. A field whose three directions form a rotation at each point has also been studied as a texture with values in $SO(3)$, for a triad of polarised light by Wang and Fan \cite{WangFan}. What the octants add is a short description. At $\tau=0$ the directions of $\bE$, $\bB$ and the flow are the three columns of $G(\bx)$, with the common factor $(1+|\bx|^2)^{-2}$ for the fields. Space carries each octant once, and the three times are the three fields of directions. They are on an equal footing: each of the three time axes, taken as the clock, gives such a knot.
+This field is known. It is the electromagnetic knot of Ra\~nada, often called Hopfion, studied by Irvine and Bouwmeester \cite{IrvineBouwmeester} and by Kedia, Bialynicki-Birula, Peralta-Salas and Irvine \cite{Kedia}; its rays \eqref{of:eq:rays} form the Robinson congruence, which is twisted and free of shear \cite{Robinson,Kedia}. A field whose three directions form a rotation at each point has also been studied as a texture with values in $SO(3)$, for a triad of polarised light by Wang and Fan \cite{WangFan}. What the octants add is a short description. At $\tau=0$ the directions of $\bE$, $\bB$ and the flow are the three columns of $G(\bx)$, with the common factor $(1+|\bx|^2)^{-2}$ for the fields. Space carries each octant once, and the three times are the three fields of directions. They are on an equal footing: each of the three time axes, taken as the clock, gives such a knot.
 \begin{corollary}[The octant along a ray]\label{of:cor:ray}
 Along each ray $\bE$ and $\bB$ turn about the ray, in total by $180^\circ$ from $\tau=-\infty$ to $\tau=\infty$. The octant of the field goes from some $R$ to $R\,\diag(-1,-1,1)$.
 \end{corollary}
 \begin{proof}
 $G(\by)$ is constant along the ray, and the phase of $1/\mu$ changes by $\pi$ in total, since $\mu=1+2\tau(y_3+i)/Y$ is a straight line in the complex plane that does not pass through $0$. Use \cref{of:prop:null}.
 \end{proof}
-So the step $\diag(-1,-1,1)$, which on the cube takes the corner $(+,+,+)$ to $(-,-,+)$, is what a ray of the knot does in its whole history. The field with its phase is integrable up to a rotation about the clock. That is the general case for light: for every null solution of Maxwell's equations in empty space the rays are straight and free of shear \cite{Robinson}, and the direction $R\be_3$ is carried along them, while $R$ itself may turn about it.
+So the step $\diag(-1,-1,1)$, which on the cube takes the corner $(+,+,+)$ to $(-,-,+)$, is what a ray of the knot does in its whole history. The field with its phase is integrable up to a rotation about the clock. That is the general case for light: for every null solution of Maxwell's equations in empty space the rays are straight and free of shear, as Robinson showed \cite{Robinson}, and the direction $R\be_3$ is carried along them, while $R$ itself may turn about it.
 
 There is no conflict with \cref{of:thm:one}. The electromagnetic field \eqref{of:eq:hopf} is a solution in the four directions of one clock and does not know the hidden times. The octant field that it is built on, continued to $\R^{3,3}$, does depend on them. The Dirac wave $u\,\psi_R$ of \cref{of:thm:super} and the field \eqref{of:eq:hopf} use the same rays, but they solve two different equations (\cref{os:prop:notmaxwell}).
 
