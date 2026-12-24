@@ -1,0 +1,69 @@
+\begin{document}
+\maketitle
+\begin{abstract}
+The space $\R^{3,3}$, with three times and three dimensions of space, must hide two of its times to describe the world. We ask how much of the choice of one time follows from properties of matter and light. (1) \emph{Charge.} A Dirac field with a positive density, whose law uses the Clifford multiplication of $\R^{3,3}$, propagates in at most one time and three spaces, or the reverse. If it uses four directions and carries a charge that is a rotation of $\R^{3,3}$, they are the directions that the charge leaves fixed, and their time is its axis. (2) \emph{Light alone.} A linear law whose energy density is nonnegative for all inertial observers is Maxwell's law, possibly with an axion term; all $36$ constitutive coefficients are covered. (3) \emph{Light and matter.} If light has positive energy for one observer, and if no charge radiates in empty space and no light decays into matter, then light obeys Maxwell's law of the metric of matter. If light also propagates along the other two times, a localised source either leaves no field that a charge can feel or starts waves that grow at unbounded rates. If gravity is a metric on each four-dimensional leaf, with the symmetry of the laws of matter and light, it obeys Einstein's law there. Not derived are the use of all four directions, the direction of the clock, and the absence of momentum along the other two times. The electric charge of a family needs $\R^{6,6}$; there it leaves one time and four spaces until the weak interaction removes the fourth.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+\subsection{The question}
+The laws of physics know one time. If the fundamental space has more, the others have to be hidden, and something has to decide which one is the time of our clocks. The Spacetime--Electromagnetic Framework \cite{PartI,PartII,PartIII} works in an arena $\R^{3,3}$ with three times and three spaces and makes this choice by hand: physical states are those of a single clock $\hat n$, a direction among the three times, and the momenta along the other two vanish. Part~I records this as an assumption, ``imposed, not derived'' (Assumption~2.16).
+
+This paper asks how much of the choice can be derived, and from what. The answer concerns the \emph{laws}: which directions the laws of matter, light and gravity use. It does not concern the \emph{states}: that the momenta along the other two times vanish remains an assumption, for which we find a reading but no derivation (\cref{sec:limits}). We do not look for a potential that picks a direction. For a scalar in the adjoint representation Part~I shows that no invariant potential does this cleanly: below degree eight it takes the same value at an element that selects no four directions (Theorem~12.8), and at every degree, if it is continuous, the same value at elements that break the Lorentz symmetry (Theorem~12.9). Instead we use conditions that a description of matter and light has to meet in any case: matter has a positive density, light has a positive energy, and empty space is stable.
+
+\subsection{The result}
+A law of matter is a first-order law whose matrices are those of the Clifford algebra of the arena, \eqref{eq:law}. The charge is the generator of the transformation to which light is coupled. $W$ denotes the directions in which matter propagates, $\eta$ the form of the arena.
+
+\begin{chain}[One clock from three times]\label{thm:A}
+Assume the following.
+\begin{enumerate}
+\item[(P)] Matter has a law \eqref{eq:law} with a positive density on a space $W\subset\R^{3,3}$ of dimension four.
+\item[(Q)] It carries a charge that is, up to a phase, a nonzero rotation of $\R^{3,3}$.
+\item[(L)] Light on $W$ has a local linear law with a Lagrangian, and at least one observer sees positive energy.
+\item[(S)] The wave covectors of light vanish on no motion of matter (S1), and none of them lies in the cone of spaces of matter (S2); the words are explained in \cref{sec:words}, the conditions in \cref{sec:order}. For a massive Dirac field they say that empty space is stable: no charge radiates in it, and no light decays into matter (\cref{prop:kin}).
+\end{enumerate}
+Then
+\begin{enumerate}
+\item the charge turns exactly one plane, and $W$ is the space of all directions that it leaves fixed. If the plane consists of two times, $W$ has the signature $(1,3)$, and its time, the clock, is the axis of the charge in the temporal triple;
+\item light obeys Maxwell's law of the metric $\eta|_W$, up to a positive factor and an axion term;
+\item if light depends also on the two other times, with a law of the form \eqref{eq:fam}, and (S) holds for its waves with every wave number along them, then $\kappa=0$ in \eqref{eq:fam}, and the field $F_{\mu\nu}$ that acts on charges obeys Maxwell's law on every four-dimensional leaf separately;
+\item if gravity is described by a metric on each leaf and by nothing else, and its law comes from a local action with a fixed measure on the set of leaves, contains at most two derivatives and is invariant under independent changes of coordinates on the leaves, as these laws of matter and light are, then it is Einstein's law on every leaf where the coefficient of the Einstein tensor is not zero, with constants that may depend on the leaf.
+\end{enumerate}
+\end{chain}
+If the plane of the charge consists of two spaces, the same holds with times and spaces exchanged; the algebra does not distinguish the two cases. The conditions (S) concern the terms with derivatives only. The mass matrix $M$ of \eqref{eq:law} plays no part in the theorem, and nothing is said about the strength or the rate of any process. The proof is given in \cref{sec:chain}, together with what happens when an assumption is dropped.
+
+In words: three times are equivalent only as long as nothing turns them. A charge turns two of them into each other, and matter with a positive density cannot propagate along directions that the charge turns. The third time, the axis, is the clock. The other two have not disappeared. They are the plane in which the charge turns.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[>={Stealth[length=2.2mm]},
+ res/.style={draw,thick,rounded corners=2pt,align=center,text width=6.3cm,minimum height=8.5mm,font=\small},
+ ass/.style={align=right,text width=6.2cm,font=\small\itshape}]
+\node[res,fill=black!5] (r0) at (0,0) {arena $\R^{3,3}$: three times, three spaces};
+\node[res] (r1) at (0,-1.75) {one time and at most three spaces};
+\node[res] (r2) at (0,-3.5) {the clock is the axis of the charge;\\ four directions};
+\node[res] (r3) at (0,-5.25) {light: Maxwell's law with the cone of matter};
+\node[res] (r4) at (0,-7.0) {the laws of matter and light close\\ on each leaf};
+\node[res] (r5) at (0,-8.75) {gravity: Einstein's law on every leaf};
+\foreach \a/\b in {r0/r1,r1/r2,r2/r3,r3/r4,r4/r5} \draw[->,thick] (\a)--(\b);
+\node[ass] at (-7.0,-0.87) {matter has a positive density\\ (\cref{thm:one})};
+\node[ass] at (-7.0,-2.62) {the charge is a rotation, all allowed directions are used (\cref{thm:charge})};
+\node[ass] at (-7.0,-4.37) {one observer sees positive energy; no radiation, no decay (\cref{thm:order})};
+\node[ass] at (-7.0,-6.12) {the same for light that depends on the other times (\cref{thm:source,thm:stab})};
+\node[ass] at (-7.0,-7.87) {gravity is a metric on each leaf,\\ with the same symmetry (\cref{thm:leaf})};
+\foreach \y in {-0.87,-2.62,-4.37,-6.12,-7.87} \draw[dashed] (-3.75,\y)--(-0.15,\y);
+\end{tikzpicture}
+\caption{The chain. Left: what is assumed at each step. Right: what follows.}\label{fig:chain}
+\end{figure}
+
+\subsection{Light by itself}
+Two further theorems concern light alone and may be of independent interest. If the inertial observers of a metric are given and the energy density is nonnegative for all of them, a linear law of light is Maxwell's law with a possible axion term (\cref{thm:pos}). No symmetry, no causality and no absence of birefringence is assumed. Not all observers are needed: fast ones in four directions suffice, and three directions never do (\cref{prop:four}). If no observers are given, one observer with positive energy and the principle that no motion is special suffice (\cref{thm:rel}): the metric, the speed of light and the Lorentz group are then consequences.
+
+\subsection{The electric charge}
+The charge in Theorem~A is the rotation $J=e_2e_3$, which is the imaginary unit of the Dirac theory in Part~I. It is not the electric charge of electrons and quarks. That charge exists at the second rung of the framework, $\R^{6,6}$, and contains generators that are not rotations. \Cref{sec:electric} determines the directions that each charge of a family allows (\cref{tab:charges}): the electric charge leaves one time and \emph{four} spaces; the hypercharge, or the weak interaction, leaves one time and three. Families that carry the same charges have the same four directions, hence one clock; this covers the three light families of Part~III.
+
+\subsection{What is known, what is not shown}
+That a definite density on spinors requires Lorentzian signature is known in essence. So are the light cone of laws without birefringence, the agreement of the cones of light and matter in quantum field theory, and the leafwise law of gravity. We have not found the theorem on the charge, the theorem on positive energy for all observers in its general form, the relativity principle for the law of light, or the theorem on sources. \Cref{sec:lit} gives the details and \cref{tab:status} the status of each statement.
+
+The assumptions are not consequences of the algebra. That all four directions are used, that the volume of the hidden directions is constant along each leaf, and that empty space is stable at all energies are put in. What follows is that the laws contain no derivative along the hidden times. That the states have no momentum along them does not follow: a law without the derivative allows every value of the momentum. If the laws are leafwise, this momentum, like the hidden times themselves, cannot be observed through light, matter or gravity on a leaf. So the chain explains the form of known laws and predicts no deviation from them (\cref{sec:limits}).
+
+\subsection{Plan}
+\Cref{sec:setting} fixes the notation. \Cref{sec:matter} treats matter, \cref{sec:charge} the charge, \cref{sec:light} light alone, and \cref{sec:order} light with matter. \Cref{sec:outside} lets light depend on the hidden times, and \cref{sec:gravity} adds gravity. \Cref{sec:chain} proves Theorem~A and discusses its assumptions, and \cref{sec:lit} the literature. \Cref{app:weights} treats the weights of light as fields, and \cref{app:checks} describes the computer checks.

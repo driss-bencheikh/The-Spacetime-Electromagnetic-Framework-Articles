@@ -1,0 +1,224 @@
+\section{Light alone: which laws have positive energy}\label{sec:light}
+We now take four directions as given, a real space $M$ of dimension four, and ask what a law of light on $M$ can be. Up to \cref{sec:speed} the inertial observers of a metric $h=\diag(1,-1,-1,-1)$ are given as well. From \cref{sec:free} on they are not.
+
+\subsection{All local linear laws}
+Maxwell's equations $\dive\bB=0$, $\curl\bE=-\partial_t\bB$, $\dive\bD=0$, $\curl\bH=\partial_t\bD$ do not contain a metric. The metric enters through the \emph{law} that connects $(\bD,\bH)$ with $(\bE,\bB)$. A local linear law has $36$ coefficients. We write the field as a complex vector and pair two fields by the law,
+\begin{equation}\label{eq:pair}
+\bF=\bB+i\bE\in\C^3,\qquad \langle F',F\rangle=\bE'\cdot\bD(F)-\bB'\cdot\bH(F)=-\re(\bF'^{\,\top} X\bF)-\re(\bF'^\dagger K\bF),
+\end{equation}
+where $X$ and $K$ are arbitrary complex $3\times3$ matrices, $18+18=36$ real numbers. A change of inertial observer acts by $\bF\mapsto O\bF$ with $O\in SO(3,\C)$, a rotation by a real orthogonal matrix and a boost by a rotation through an imaginary angle. The pairing is the same for all observers, so
+\begin{equation}\label{eq:trafo}
+X\mapsto OXO\T,\qquad K\mapsto\bar OKO\T .
+\end{equation}
+Maxwell's law of the vacuum is $X=1$, $K=0$. The axion term is $X=i\,x_i1$, $K=0$: $\bD=x_i\bB$, $\bH=-x_i\bE$. It has no effect on the field equations if $x_i$ is constant.
+
+\begin{lemma}\label{lem:lag}
+A law comes from a quadratic Lagrangian, $\bD=\partial L/\partial\bE$, $\bH=-\partial L/\partial\bB$, if and only if $X\T=X$ and $K^\dagger=K$. This leaves $12+9=21$ coefficients. In every law, the energy density is
+\begin{equation}\label{eq:w}
+w=\tfrac12(\bE\cdot\bD+\bB\cdot\bH)=\tfrac12\re(\bF^\dagger X\bF)+\tfrac12\re(\bF\T K\bF) .
+\end{equation}
+\end{lemma}
+\begin{proof}
+A Lagrangian exists exactly when the pairing is symmetric, and then $L=\frac12\langle F,F\rangle$. Exchanging $F$ and $F'$ replaces $X$ by $X\T$ and $K$ by $K^\dagger$. For \eqref{eq:w} pair $F$ with the field $F'$ that has $\bE'=\bE$, $\bB'=-\bB$, so $\bF'=-\bar{\bF}$.
+\end{proof}
+For a law with a Lagrangian, $w=\bE\cdot\partial L/\partial\bE-L$. For the other $15$ coefficients, the \emph{skewon} part, $w$ is the energy component of Minkowski's tensor \cite{Hehl}. From the field equations,
+\begin{equation}\label{eq:balance}
+\partial_tw+\dive(\bE\times\bH)=\tfrac12\bigl(\langle\dot F,F\rangle-\langle F,\dot F\rangle\bigr)
+\end{equation}
+if the coefficients are constant. So without a skewon part $w$ is conserved with the energy flux $\bE\times\bH$, and with one it is not in general.
+
+\subsection{Positive energy for every observer}
+\begin{theorem}[Positive energy for all observers]\label{thm:pos}
+Let a local linear law of light, with all $36$ coefficients, have $w\ge0$ for all fields and for every inertial observer of $h$. Then
+\begin{equation}\label{eq:max}
+\bD=x_r\bE+x_i\bB,\qquad\bH=x_r\bB-x_i\bE,\qquad x_r\ge0,
+\end{equation}
+that is, Maxwell's law up to a factor, with an axion term. Conversely \eqref{eq:max} has $w\ge0$ for every observer.
+\end{theorem}
+\begin{proof}
+\emph{Step 1: one condition for all observers.} For the field $\bF=e^{i\theta}\bv$, $\bv$ a real unit vector, in the frame of the observer reached by $O$, put $\bc=O\T\bv$. Then \eqref{eq:trafo} and \eqref{eq:w} give $2w=\re(\bc\T X\bc)+\re(e^{2i\theta}\,\bc^\dagger K\bc)$. As $O$ runs through $SO(3,\C)$, $\bc$ runs through all complex vectors with $\bc\cdot\bc=1$. So
+\begin{equation}\label{eq:cond}
+\re(\bc\T X\bc)\ \ge\ |\bc^\dagger K\bc|\qquad\text{for all }\bc\in\C^3,\ \bc\cdot\bc=1 .
+\end{equation}
+
+\emph{Step 2: null vectors.} Let $\bn\ne0$, $\bn\cdot\bn=0$, and choose $\bu$ with $\bu\cdot\bu=1$, $\bu\cdot\bn=0$. Then $\bc=\bu+s\bn$ is allowed for every $s\in\C$. Divide \eqref{eq:cond} by $|s|^2$ and let $|s|\to\infty$ with $s=|s|e^{i\varphi}$:
+\[
+\re\bigl(e^{2i\varphi}\,\bn\T X\bn\bigr)\ \ge\ |\bn^\dagger K\bn|\qquad\text{for all }\varphi .
+\]
+The average of the left side over $\varphi$ is zero. So $\bn^\dagger K\bn=0$, and then $\bn\T X\bn=0$.
+
+\emph{Step 3: the symmetric part of $X$, and $K$.} For $\bn=(1,\pm i,0)$ we get $X_{11}-X_{22}\pm i(X_{12}+X_{21})=0$. Permuting the axes, the symmetric part of $X$ is $x1$ with $x=x_r+ix_i$. For $K$ write $K=K_1+iK_2$ with Hermitian $K_1,K_2$; both satisfy $\bn^\dagger K_j\bn=0$, since these numbers are real. Let $K_1=R+iA$ with $R$ real symmetric and $A$ real antisymmetric, and $\bn=\mathbf a+i\mathbf b$ with $\mathbf a,\mathbf b$ real and orthonormal. Then $\bn^\dagger K_1\bn=\mathbf a\T R\mathbf a+\mathbf b\T R\mathbf b-2\mathbf a\T A\mathbf b$. This vanishes for $(\mathbf a,\mathbf b)$ and for $(\mathbf a,-\mathbf b)$, so $\mathbf a\T A\mathbf b=0$ for all orthonormal pairs, hence $A=0$, and with $\mathbf d=\mathbf a\times\mathbf b$ the rest is $\tr R-\mathbf d\T R\mathbf d=0$ for all unit vectors $\mathbf d$. So $R$ is a multiple of $1$, and the multiple is zero. The same holds for $K_2$, and $K=0$.
+
+\emph{Step 4: the antisymmetric part of $X$.} Write $\mathbf a\T X\mathbf b=x\,\mathbf a\cdot\mathbf b+\boldsymbol\xi\cdot(\mathbf a\times\mathbf b)$ with $\boldsymbol\xi\in\C^3$. Since $\bar{\bF}\times\bF=-2i\,\bE\times\bB$, \eqref{eq:w} becomes
+\[
+w=\tfrac12x_r(\bE^2+\bB^2)+\im\boldsymbol\xi\cdot(\bE\times\bB),
+\]
+which is nonnegative for all fields if and only if $|\im\boldsymbol\xi|\le x_r$. Another observer has $O\boldsymbol\xi$ in place of $\boldsymbol\xi$, so $|\im O\boldsymbol\xi|\le x_r$ for all $O$. Suppose $\boldsymbol\xi\ne0$. Choose a real unit vector $\mathbf d$ with $\mathbf d\times\boldsymbol\xi\ne0$, and let $\boldsymbol\xi_\perp=\boldsymbol\xi-(\mathbf d\cdot\boldsymbol\xi)\mathbf d\neq0$. The boosts along $\mathbf d$ give
+\[
+O\boldsymbol\xi=(\mathbf d\cdot\boldsymbol\xi)\,\mathbf d+\cosh\zeta\,\boldsymbol\xi_\perp+i\sinh\zeta\;\mathbf d\times\boldsymbol\xi_\perp .
+\]
+For $\zeta\to\pm\infty$ this grows like $\frac12e^{|\zeta|}(\boldsymbol\xi_\perp\pm i\,\mathbf d\times\boldsymbol\xi_\perp)$. Both vectors are null, and they are not both zero, since their sum is $2\boldsymbol\xi_\perp$. A nonzero null vector is not real. So $|\im O\boldsymbol\xi|$ is unbounded, a contradiction. Hence $\boldsymbol\xi=0$.
+
+Now $X=x1$ and $K=0$ are the same for all observers, and $w=\frac12x_r(\bE^2+\bB^2)$. This gives $x_r\ge0$ and the converse.
+\end{proof}
+\checks{cf-1, cf-2, cf-3 for $21$ coefficients; new-1 to new-4 for $36$}
+So Maxwell's vacuum is the only linear law whose energy is positive for everyone. No symmetry of the law, no causality and no absence of birefringence is assumed, and no Lagrangian. Not everyone has to be asked: fast observers in four directions are enough, in three directions never (\cref{prop:four}). For the skewon part the theorem speaks about a density that is not conserved, by \eqref{eq:balance}; a reader who does not want to call it an energy may restrict the statement to the $21$ coefficients with a Lagrangian, where Steps 1 to 3 are the whole proof.
+
+\subsection{Who sees negative energy}\label{sec:speed}
+The simplest laws with a birefringent vacuum have real \emph{weights} $x_1,x_2,x_3$:
+\begin{equation}\label{eq:weights}
+X=\diag(x_1,x_2,x_3),\ K=0:\qquad D_i=x_iE_i,\quad H_i=x_iB_i .
+\end{equation}
+This is a medium with $\eps_i=1/\mu_i=x_i$. Light along the third axis has the squared speeds $x_2/x_1$ and $x_1/x_2$, and the other axes follow by permutation. (In \cite{Art} the triple $x$ is called a clock. Here ``clock'' always means the one direction of time.)
+
+\begin{proposition}\label{prop:speed}
+Let light have positive weights in the frame of one observer. A second observer who moves along the third axis with speed $v$ finds $w\ge0$ for all fields if and only if
+\[
+v^2\le\min\Bigl(\frac{x_1}{x_2},\frac{x_2}{x_1}\Bigr),
+\]
+that is, if they do not overtake the slower of the two polarisations of light on that axis.
+\end{proposition}
+\begin{proof}
+For symmetric $X$ and $K=0$, $2w=\bE\T(\re X)\bE+\bB\T(\re X)\bB$. The boost is the rotation of the plane $(1,2)$ by an imaginary angle $i\zeta$, $v=\tanh\zeta$. It gives $\re X'=\diag(x_1\cosh^2\zeta-x_2\sinh^2\zeta,\ x_2\cosh^2\zeta-x_1\sinh^2\zeta,\ x_3)$.
+\end{proof}
+\checks{cf-4}
+For a uniaxial crystal this rule is due to Fewster, Pfeifer and Siemssen \cite{FPS}. An ordinary crystal is no contradiction: it has a rest frame, and it supplies the energy, as in Cherenkov radiation. \Cref{thm:pos} applies to the vacuum, where no body defines a rest frame.
+
+\begin{remark}[Light that is too fast is excluded too]\label{rem:iso}
+One might expect positivity to exclude only slow light. Take the isotropic law $\bD=\alpha\bE$, $\bH=\beta\bB$, $\alpha,\beta>0$, that is, $X=\frac{\alpha+\beta}2\,1$ and $K=\frac{\beta-\alpha}2\,1$. Its light has the speed $c'$ with $c'^2=\beta/\alpha$ in the rest frame. In \eqref{eq:cond}, $\bc^\dagger\bc\le\frac{1+v^2}{1-v^2}$ for an observer of speed $v$, and the value is attained. So this observer finds $w\ge0$ for all fields if and only if
+\[
+v^2\le\min(c'^2,1/c'^2) .
+\]
+For $c'<1$ the observer overtakes light. For $c'>1$ the hypersurface that the observer calls space ceases to be spacelike for the field when $v>1/c'$, and the energy density on it is no longer positive. These are the two sides on which a theory with Lorentz violation fails for some observer according to Kosteleck\'y and Lehnert \cite{KL}, energy positivity and microcausality. The energy \emph{density}, unlike the energy of a particle, detects both, and this is why \cref{thm:pos} needs no separate assumption of causality.
+\end{remark}
+\checks{cf-13}
+
+\subsection{Without given observers: cones from the law}\label{sec:free}
+We now drop $h$ and every other metric. Given are the space $M$ and a local linear law with a Lagrangian, that is, a quadratic form $G$ on $\Lambda^2M^*$, $L=G(F)$, with $21$ coefficients. In the words of \cref{sec:words}, an observer is a motion $u\in M$ and a space $n\in M^*$ with $n(u)=1$, and the two are independent. Split $F=e+b$ into the electric part $e\in n\wedge M^*$ and the magnetic part $b\in\Lambda^2(\operatorname{ann}u)$, where $\operatorname{ann}u=\{k:k(u)=0\}$. Since $L$ is quadratic, the energy density is
+\begin{equation}\label{eq:energy}
+w=G(e)-G(b).
+\end{equation}
+The mixed term drops out, so positivity for all $F\ne0$ is one condition on $n$ and one on $u$: $n\in N$ and $u\in U$, where
+\[
+N=\{n: G>0\ \text{on}\ n\wedge M^*\setminus0\},\qquad U=\{u: G<0\ \text{on}\ \Lambda^2(\operatorname{ann}u)\setminus0\}.
+\]
+Call a covector $k\ne0$ \emph{light} if there is a plane wave $k\wedge a\ne0$ that solves the field equations, that is, $G(k\wedge a,k\wedge c)=0$ for all $c$.
+
+\begin{theorem}[Cones from the law]\label{thm:cones}
+Suppose that at least one pair $(n_0,u_0)$ sees positive energy, that is, $N$ and $U$ are not empty. Then
+\begin{enumerate}
+\item $N=N_+\cup(-N_+)$ and $U=U_+\cup(-U_+)$ with open, convex, pointed cones $N_+$, $U_+$, and $n(u)>0$ for all $n\in N_+$, $u\in U_+$. So $U_+\subseteq\inn N_+^*$;
+\item $U$ is exactly the set of motions that no light covector annihilates, the motions slower than all light; and the points of $\partial N_+\setminus0$ are light covectors, while those of $N$ are not;
+\item the following are equivalent: \emph{(a)} $U_+=\inn N_+^*$; \emph{(b)} there is no birefringence, that is, every light covector carries two independent polarisations; \emph{(c)} there is a Lorentzian metric $g$ such that $G$ is Maxwell's law of $g$ with a positive factor, plus an axion term. Then $U_+$ is the future cone of $g$, and $g$ is unique up to a factor.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) If $n(u)=0$, choose $c\in\operatorname{ann}u$ independent of $n$; then $n\wedge c$ lies in both spaces, and $G$ would be positive and negative on it. So $n(u)\neq0$ on $N\times U$. Fix $u\in U$ and take $n\in N$ with $n(u)=1$. Then $n\wedge M^*=\{n\wedge a:a\in\operatorname{ann}u\}$. Replace $n$ by $n+k$ with $k\in\operatorname{ann}u$. For fixed $a$ the function $k\mapsto G((n+k)\wedge a)$ is quadratic with leading part $G(k\wedge a)\le0$, hence concave, so the set where it is positive is convex, and so is the intersection over all $a$. For $U$ fix $n$ and replace $u$ by $u+y$, $n(y)=0$: the elements of $\Lambda^2(\operatorname{ann}(u+y))$ are $b-n\wedge i_yb$, on which $G$ is convex in $y$ because $G>0$ on $n\wedge M^*$. So $N_+=\{n\in N:n(u_0)>0\}$ and $U_+=\{u\in U:n_0(u)>0\}$ are convex cones, and they are open by compactness. On the connected set $N_+\times U_+$ the number $n(u)$ has no zero and is positive at $(n_0,u_0)$. Since $U_+$ is open, $N_+$ is pointed, and conversely.
+
+(ii) Let $k(u)=0$, $k\neq0$, $u\in U$, and $n\in N$. On $k\wedge M^*$ the form $G$ is positive at $k\wedge n$ and negative on the plane $k\wedge\operatorname{ann}u$. So it is nondegenerate there, and $k$ is not light. Now let $u\in\partial U_+$, $u\neq0$. Then $u\notin U$, because $U_+$ and $-U_+$ are open and disjoint, and $G$ is negative semidefinite on $\Lambda^2(\operatorname{ann}u)$ with a kernel vector $b\neq0$, and $b=a\wedge c$, because every two-form in three dimensions is decomposable. In the plane of $a,c$ choose $k\ne0$ with $G(b,k\wedge n)=0$ for some $n$ with $n(u)\neq0$, one linear condition. Then $b=k\wedge a'$ is a wave with covector $k$, and $k(u)=0$. The statement about $N_+$ is the definition of light: on $\partial N_+$ the form $G|_{n\wedge M^*}$ is semidefinite with a kernel, and on $N$ it has none.
+
+\emph{Light on a line.} Fix $n\in N_+$, $u\in U_+$ with $n(u)=1$ and $0\ne k\in\operatorname{ann}u$, and let $M(s)$ be the quadratic form $a\mapsto G((n+sk)\wedge a)$ on $\operatorname{ann}u$. It is positive at $s=0$. For large $|s|$ it has signature $(1,2)$, since it is positive at $a=k$, where it does not depend on $s$, and negative on a plane complementary to $k$, where $M(s)/s^2$ tends to $G(k\wedge\cdot\,)<0$. For a kernel vector $a$ at $s_*>0$ the concave function $G((n+sk)\wedge a)$ of $s$ is positive at $0$ and zero at $s_*$, so its derivative there is negative. This says that $M'(s_*)$ is negative definite on the kernel of $M(s_*)$. Hence positive directions are only lost as $s$ grows. It also gives the order of the zero $s_*$ of $\det M$: on a complement of the kernel $M(s_*)$ is invertible, so near $s_*$ the determinant is a factor without zero times the determinant of the Schur complement on the kernel, $(s-s_*)M'(s_*)+O((s-s_*)^2)$, and the order is the dimension of the kernel. So exactly two light covectors, counted with multiplicity, lie on the line for $s>0$, and in the same way two for $s<0$. The first one on each side is on $\partial N_+$. The polynomial $\det M(s)$ has degree at most four, because the entry at $a=k$ is constant, the mixed entries are linear and the others quadratic; so these are all its zeros, and they depend continuously on $k$.
+
+Now let no light covector vanish on the motion $u'$. We show $u'\in U$. Fix $u\in U_+$; we may assume that $u'$ is not a multiple of $u$. Suppose first that $n(u')=0$ for some $n\in N_+$, and choose $0\ne k\in\operatorname{ann}u\cap\operatorname{ann}u'$. The line $n+sk$ lies in $\operatorname{ann}u'$ and contains light covectors, a contradiction. So $n(u')\ne0$ on $N_+$, and after a change of sign $n(u')>0$ for all $n\in N_+$. Fix $n$ with $n(u)=1$, and let $k$ run through a sphere around $0$ in $\operatorname{ann}u$. The first and the second light covectors with $s>0$ on the lines $n+sk$ form two connected sets, by continuity. Together they are, up to positive factors, all light covectors that are positive on $u$. As $u'$ has no zero on them and is positive at those with $k(u')\geq0$, it is positive on all of them. If $u'\notin U_+$, the segment from $u$ to $u'$ would leave $U_+$ at a point annihilated by a light covector; but a light covector has the same sign at both ends of the segment, so it has no zero on it.
+
+(iii) (a)$\Rightarrow$(b). Let $k'$ be light. By (ii) it has no zero on $U_+$, and up to a sign it is positive there. So $k'\in U_+^*$, which is $\overline{N_+}$ by (a), and $k'\in\partial N_+$. Scale $k'(u)=1$; then $k'$ lies on a line as above. Both light covectors with $s>0$ on this line are on $\partial N_+$, which the half-line meets once. So they coincide, and the kernel has dimension two.
+
+(b)$\Rightarrow$(c). Let $\Delta(k)$ be the determinant of $a\mapsto G((n+k)\wedge a)$ on $\operatorname{ann}u$, a polynomial in $k\in\operatorname{ann}u$, positive at $k=0$. On a line $k=sk_1$ its degree in $s$ is at most four. By (b) it has two double zeros $s_-<0<s_+$ there, so $\Delta(sk_1)=C(s-s_-)^2(s-s_+)^2$ with $C>0$. Near $k=0$ the square root of $\Delta$ is analytic, and on every line through $0$ it is a polynomial of degree two; so its homogeneous parts of degree three and more vanish, and it is a quadratic polynomial $\rho(k)$, whose quadratic part is negative definite. The covectors $n+k$ in $N_+$ are those with $\rho(k)>0$ in the component of $0$, an ellipsoid. So $N_+$ is the cone of future timelike covectors of a Lorentzian metric $g$, unique up to a factor, and the light covectors, being the double zeros, are null for $g$. By (i), $U_+\subseteq\inn N_+^*$, the open future cone of $g$. A point of $\partial U_+\setminus0$ is annihilated by a null covector, by (ii), and no timelike vector is. So $U_+$ is open and closed in the future cone, hence equal to it. Every inertial observer of $g$ therefore sees positive energy, and \cref{thm:pos}, applied to $g$, gives (c), with $x_r>0$.
+
+(c)$\Rightarrow$(a). The axion term is $F\wedge F$ up to a factor and vanishes on $n\wedge M^*$ and on $\Lambda^2(\operatorname{ann}u)$. For Maxwell's law of $g$, $N$ and $U$ are the timelike covectors and vectors.
+\end{proof}
+\checks{cf-14, cf-15, cf-16, cf-18, new-8; independent code: cf-20, cf-21}
+
+So a law with one positive observer creates its own causal order: a future cone of motions, a cone of spaces, and a sign that separates past and future. But positivity for one observer does \emph{not} remove birefringence. For that the two cones have to fit together, and in general there is a gap.
+
+\begin{corollary}[The gap]\label{cor:gap}
+Let light have positive weights \eqref{eq:weights} and $r^2=\min(x_1/x_2,x_2/x_1)$. Along the third axis the motions in $U_+$ have speeds $v<r$, while $\inn N_+^*$ reaches the speeds $v<1/r$. The motions with $r\le v<1/r$, faster than the slow light and slower than the fast light, are the gap (\cref{fig:gap}). It is closed on all axes if and only if the weights are equal.
+\end{corollary}
+\begin{proof}
+On the axis the forms split into $2\times2$ blocks: $u=(1,0,0,v)$ gives $x_1-v^2x_2>0$ and $x_2-v^2x_1>0$, and $n=(1,0,0,-s)$ the same conditions on $s$. The reflections of the first and of the second axis preserve the law and $N_+$. Averaging over them moves $n\in N_+$ into the plane of time and the third axis, without changing $n(u)$ for $u$ in that plane. So $u$ is in $\inn N_+^*$ if and only if $1-sv>0$ for all $|s|\leq r$.
+\end{proof}
+\checks{cf-16}
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=1.0,>={Stealth[length=2mm]}]
+\begin{scope}
+\fill[black!7] (0,0)--(-3.0,2.0)--(3.0,2.0)--cycle;
+\fill[black!22] (0,0)--(-1.33,2.0)--(1.33,2.0)--cycle;
+\draw[thick] (0,0)--(1.33,2.0) (0,0)--(-1.33,2.0);
+\draw[thick] (0,0)--(3.0,2.0) (0,0)--(-3.0,2.0);
+\draw[thick,dashed] (0,0)--(2.0,2.0) (0,0)--(-2.0,2.0);
+\draw[->] (0,0)--(0,2.5) node[above] {time};
+\draw[->] (-3.2,0)--(3.4,0) node[below left] {third axis};
+\node at (0.42,1.55) {$U_+$};
+\node[font=\small,rotate=0] at (1.33,2.2) {slow light};
+\node[font=\small] at (3.25,2.2) {fast light};
+\node[font=\small] at (-2.0,2.2) {matter};
+\end{scope}
+\end{tikzpicture}
+\caption{Motions along one axis for unequal weights. Dark: the cone $U_+$, slower than all light. Light grey: the gap, inside the dual $N_+^*$ of the cone of spaces. Dashed: the cone of a charged field of matter with a limit speed between the two. Its fastest charges overtake the slow light and radiate, and the fast light can decay into pairs. \Cref{thm:order} shows that only the closed gap avoids both.}\label{fig:gap}
+\end{figure}
+
+\subsection{The principle of relativity without a metric}
+What replaces the given observers? One can demand that the gap is closed, but this is the absence of birefringence in other words. A better condition is the principle of relativity itself, stated without a metric: \emph{no motion is special}.
+
+\begin{theorem}[Relativity principle]\label{thm:rel}
+Let a law $L=G(F)$ have at least one positive pair $(n_0,u_0)$. Suppose that its symmetries, the linear maps of $M$ that preserve $G$ up to a factor, can carry every motion in $U_+$ to every other. Then $G$ is Maxwell's law of a Lorentzian metric, up to a positive factor and an axion term.
+\end{theorem}
+\begin{proof}
+\emph{The group.} The symmetries form a real algebraic group $\Sigma$, which contains the dilations. The factor is always positive: if a symmetry changed $G$ into a negative multiple, it would carry $u\in U$ to a $u'$ with $G>0$ on $\Lambda^2(\operatorname{ann}u')\setminus0$; but this space meets $\Lambda^2(\operatorname{ann}u)$, where $G<0$, because $\operatorname{ann}u\cap\operatorname{ann}u'$ has dimension at least two. So $\Sigma$ preserves $U$, and a subgroup of index at most two preserves $U_+$. It has finitely many components and is transitive on $U_+$, so the orbits of the identity component $\Sigma_0$ are open, and since $U_+$ is connected there is only one. By the decompositions of Levi--Mostow and Iwasawa $\Sigma_0=TK$, where $K$ is maximal compact and $T$ is closed, connected and solvable and all eigenvalues of its elements are positive. By Lie's theorem $T$ is triangular in a suitable basis of $M$, and it has no compact subgroup except $1$. $K$ fixes a point of $U_+$, the average of an orbit, so $T$ is transitive on $U_+$. By \cref{thm:cones} $U_+$ is open, convex and pointed, so the stabiliser of a point in the automorphism group of $U_+$ is compact and meets $T$ only in $1$. So $T$ is simply transitive, and $\dim T=4$.
+
+The cone $U_+$ is therefore homogeneous. In four dimensions the homogeneous cones are, up to linear maps, the quadrant cone $\R_+^4$, the product of $\R_+$ with the three-dimensional Lorentz cone, and the four-dimensional Lorentz cone \cite{Vinberg,VOCH,Herrington}. This list is all that we take from outside.
+
+\emph{First two cases.} Here $M=V_1\oplus V_2$ with $\dim V_1=1$, and $T$ contains the independent dilations of $V_1$ and $V_2$. For the quadrant cone the identity component of the automorphism group consists of the positive diagonal matrices and has dimension four, so it is $T$. For the product it is $\R_+\times\R_+\times SO_0(1,2)$. The image of $T$ in the simple group $SO_0(1,2)$ is solvable, so its dimension is at most two, and the kernel, which lies in $\R_+\times\R_+$, has dimension two. Let $\theta$ span $\operatorname{ann}V_2$, so that $\Lambda^2M^*=(\theta\wedge M^*)\oplus\Lambda^2(\operatorname{ann}V_1)$. Under the dilation of $V_1$ the three blocks of $G$ have the weights $2$, $1$, $0$, and only one can be present. If it is not the last, $G$ vanishes on $\Lambda^2(\operatorname{ann}V_1)$, which meets $\Lambda^2(\operatorname{ann}u)$ for every $u$, against $U\neq\emptyset$. If it is the last, $G$ vanishes on $\theta\wedge n$, against $N\ne\emptyset$.
+
+\emph{Lorentz cone.} Now $U_+$ is the future cone of a Lorentzian metric $g$, and $T\subset\R_+\times SO_0(1,3)$. Let $T'$ be the image of $T$ in $SO_0(1,3)$. Its dimension is at least three, its elements have positive eigenvalues, and in the basis above it is triangular, so it has a common eigenvector $v$. If $v$ were timelike, $T'$ would lie in the compact group $SO(3)$ and would be $1$. If $v$ were spacelike, $T'$ would be a solvable group in the stabiliser of its line, whose identity component is $SO_0(1,2)$, and would have dimension at most two. So $v$ is null. The stabiliser of a null line in $SO_0(1,3)$ consists of a rotation, a boost and two null rotations, and the positive eigenvalues exclude the rotation. Counting dimensions, $T'$ is the group of the boost and the two null rotations, and $T$ consists of this group and the dilations. $G$ is invariant under the null rotations, which are commutators in $T$, and is an eigenvector of the boost. By \cref{lem:lag} the laws consist of $x$ (two scalars), of the traceless symmetric part of $X$ (ten components, irreducible) and of $K$ (nine components, irreducible). The laws invariant under the null rotations are the two scalars, of boost weight $0$, and the highest weight vectors $\re(\kappa(\boldsymbol\nu\cdot\bF)^2)$ and $|\boldsymbol\nu\cdot\bF|^2$ with a null $\boldsymbol\nu$, of boost weight $2$. A law of weight $2$ depends on the one complex number $\boldsymbol\nu\cdot\bF$, so it has rank at most two and cannot be positive on the three-dimensional $n\wedge M^*$. So $G$ is a combination of the scalars, which are Maxwell's law and the axion term.
+\end{proof}
+\checks{cf-19; independent code: cf-22}
+No metric, no speed of light and no Lorentz group enter the hypothesis; all three come out. Other groups that could have acted, Galilei's included, are excluded by the law together with one positive observer. That there are few homogeneous cones in four dimensions is known \cite{Vinberg,VOCH,Herrington}, and the axiomatic study of relativity through cones is old \cite{Guts}; that the law of light follows with the cone we have not found stated.
+
+\begin{remark}[Which direction is time]\label{rem:axis}
+For real weights \eqref{eq:weights} of any sign, a positive pair exists if and only if $x_1x_2x_3>0$, and then exactly one coordinate direction is the time: the zeroth for $(+,+,+)$, and the $i$th space axis when only $x_i$ is positive. Indeed, on the coordinate spaces $n\wedge M^*$ the form $G$ has the signs $(x_1,x_2,x_3)$, $(x_1,-x_2,-x_3)$ and permutations. If the product is negative, the same argument applies to $-G$, which is then positive on some $n_0\wedge M^*$; every other $n\wedge M^*$ contains $n\wedge n_0$, where $G<0$, so $N$ is empty. So for light, too, positivity chooses the direction of time, here among the four directions of $M$.
+\end{remark}
+\checks{cf-17}
+
+\subsection{How many observers are needed}\label{sec:four}
+\Cref{thm:pos} asks every inertial observer of $h$. Fast observers in a few directions are enough. A direction is a point $\mathbf d$ of the unit sphere.
+
+\begin{proposition}[Four directions]\label{prop:four}
+Let a local linear law of light, with all $36$ coefficients, and a set $D$ of directions be given.
+\begin{enumerate}
+\item Let $D$ contain four directions that do not lie on one circle of the sphere. If for each of them there are observers who move along it with speeds arbitrarily close to $1$ and find $w\ge0$ for all fields, the law is \eqref{eq:max}.
+\item If $D$ lies on one circle, there are laws other than \eqref{eq:max} for which all observers that move along directions of $D$, at any speed, find $w>0$ for all $F\ne0$.
+\end{enumerate}
+\end{proposition}
+So four directions in general position are enough. Three never are, because any three lie on a circle. The reason is geometric. A direction $\mathbf d$ belongs to the light-like vector $k=(1,\mathbf d)$, and the vectors $k$ of four directions span $M$ exactly if the directions do not lie on one circle.
+\begin{proof}
+(i) \emph{One direction.} Two null lines of $\C^3$ are orthogonal to $\mathbf d$, spanned by a vector $\mu$ and by $\bar\mu$. We name them so that the boost $O$ along $\mathbf d$ with rapidity $\zeta$ has the eigenvectors $\mathbf d,\mu,\bar\mu$ with the eigenvalues $1,e^{-\zeta},e^\zeta$. Expand $X$ and $K$ in products of these vectors. By \eqref{eq:trafo} the terms that grow with $\zeta$ are those of $X$ along $\bar\mu\bar\mu\T$, like $e^{2\zeta}$, and along $\bar\mu\mathbf d\T$, $\mathbf d\bar\mu\T$, like $e^\zeta$, and those of $K$ along $\mu\bar\mu\T$, like $e^{2\zeta}$, and along $\mu\mathbf d\T$, $\mathbf d\bar\mu\T$, like $e^\zeta$. In the independent coordinates $p=\mu\cdot\bF$, $q=\bar\mu\cdot\bF$, $r=\mathbf d\cdot\bF$ of the field their part of $2w$ is
+\[
+e^{2\zeta}\re(a\,\bar pq+b\,pq)+e^\zeta\re(a_1\bar pr+a_2\bar rq+b_1pr+b_2rq)
+\]
+with constants $a,\dots,b_2$. Divide $2w\ge0$ by $e^{2\zeta}$ and let $\zeta\to\infty$: the first bracket is nonnegative. It changes its sign with $q$, so it vanishes, and $a=b=0$. Then divide by $e^\zeta$: the second bracket changes its sign with $r$, so it vanishes too. All growing terms are absent. This means
+\begin{equation*}\tag{$*$}
+\mu\T X\mu=\mu\T X\mathbf d=\mathbf d\T X\mu=0,\qquad \bar\mu\T K\mu=\bar\mu\T K\mathbf d=\mathbf d\T K\mu=0,
+\end{equation*}
+twelve real conditions.
+
+\emph{Several directions, $X$.} A vector orthogonal to $\mu$ and $\mathbf d$ is a multiple of $\mu$, so $X\mu=\lambda\mu$ and $X\T\mu=\lambda'\mu$ with complex numbers $\lambda,\lambda'$. Let $\mu_1,\mu_2,\mu_3$ belong to three different directions and $g_{ij}=\mu_i\cdot\mu_j$. Orthogonal null vectors of $\C^3$ are proportional, so $g_{ij}\ne0$ for $i\ne j$, and the three vectors form a basis, since their Gram determinant is $2g_{12}g_{23}g_{31}$. From $\lambda_jg_{ij}=\mu_i\T X\mu_j=\lambda'_ig_{ij}$ we get $\lambda_j=\lambda'_i$ for $i\neq j$. So all these numbers are equal, and $X=x1$.
+
+\emph{Several directions, $K$.} If $(*)$ holds for $K$, it holds for $K^\dagger$, hence for the Hermitian matrices $K_1,K_2$ in $K=K_1+iK_2$. To every Hermitian matrix belongs exactly one real symmetric tensor $S$ on $M$ of trace zero:
+\begin{equation*}\tag{$**$}
+K_{jk}=S_{00}\delta_{jk}-S_{jk}+i\,\eps_{ijk}S_{0i},\qquad \bF^\dagger K\bF=S_{ab}\Theta^{ab},
+\end{equation*}
+where $\Theta$ is the energy--momentum tensor of the field $\bF$ in Maxwell's vacuum. With $\mathbf d=\mathbf e_3$ and $\mu=(1,-i,0)$ one finds $\bar\mu\T K\mu=S(k,k)$ and $\mathbf d\T K\mu=-S(k,\mu)$. So $(*)$ says that $S(k,\cdot)$ vanishes on $k$, $\re\mu$ and $\im\mu$, that is, on all vectors orthogonal to $k$. In other words, $k$ is an eigenvector of $S$. Two light-like vectors that are not parallel are not orthogonal, so they have the same eigenvalue, and on the span of all the vectors $k$ that occur $S$ is a multiple of the metric. This span is smaller than $M$ exactly if all these directions satisfy one equation $a_0-\mathbf a\cdot\mathbf d=0$ with $(a_0,\mathbf a)\ne0$. This is a plane, and it cuts the sphere in a circle. So for four directions that do not lie on one circle $S$ is a multiple of $h$ and has trace zero. Hence $S=0$ for both $K_1$ and $K_2$, and $K=0$. With $X=x1$, $w\ge0$ gives $x_r\ge0$.
+
+(ii) Let $D$ lie on the circle $\bn\cdot\mathbf d=s$ with a real unit vector $\bn$ and $|s|<1$. The vector $a=(a_0,\mathbf a)=(s,\bn)/\sqrt{1-s^2}$ has the square $h(a,a)=-1$ and is orthogonal to $k=(1,\mathbf d)$ for all $\mathbf d\in D$. Take Maxwell's law of the metric $g$ with
+\[
+g^{\mu\nu}=h^{\mu\nu}-c\,a^\mu a^\nu,\qquad g_{\mu\nu}=h_{\mu\nu}+\frac c{1+c}\,a_\mu a_\nu,\qquad c>0 .
+\]
+It is not of the form \eqref{eq:max}. An observer of $h$ with the velocity $u$ has the space $h(u,\cdot)$. By \cref{thm:cones} this observer finds $w>0$ for all $F\ne0$ exactly if both are timelike for $g$. The vector $u$ always is, since $g(u,u)=1+\frac c{1+c}h(a,u)^2$. The covector is if $1-c\,h(a,u)^2>0$. For a motion along $\mathbf d\in D$ with rapidity $\zeta\ge0$ we have $h(a,u)=a_0\cosh\zeta-\mathbf a\cdot\mathbf d\,\sinh\zeta=a_0e^{-\zeta}$. So if $ca_0^2<1$, all these observers find $w>0$.
+\end{proof}
+The light cone of the metric $g$ in (ii) touches that of $h$ along the vectors $k$ of the circle and along no others, because $g(k,k)=\frac c{1+c}h(a,k)^2$ if $h(k,k)=0$. For observers whose directions lie on the circle, the sign of the energy does not distinguish the two metrics if $ca_0^2<1$. Along every other direction $h(a,u)^2$ grows without a bound, and fast observers find negative energies.
+
+In the algebraic classification of tensors \cite{Milson} a light-like direction with $(*)$ is called aligned; here all components of positive boost weight vanish. For the trace-free symmetric part of $X$, which has the symmetries of Weyl's tensor, $(*)$ is the condition for a repeated principal null direction, and such a tensor has at most two of them unless it is zero.
+\checks{new-12}
+The proof uses observers whose speed only approaches that of light. If one evaluates the limit only for a field that is kept fixed in the laboratory, which gives the density on null hypersurfaces, a direction yields eight conditions instead of twelve. Then at least five directions are needed for the $34$ independent conditions, and $\pm\mathbf e_1$, $\pm\mathbf e_2$, $\mathbf e_3$ are enough (new-12).

@@ -1,0 +1,137 @@
+\section{Light outside the four directions}\label{sec:outside}
+So far light was confined to the four directions $W$ of matter. We now let it depend on all six coordinates of the arena and ask whether the coupling to such matter makes the rest harmless.
+
+\subsection{Leaves}
+Let $W=\langle e_1;e_4,e_5,e_6\rangle$ with coordinates $x^\mu=(t,\bx)$. The \emph{normal} directions $W^\perp=\langle e_2,e_3\rangle$ are two times, with coordinates $y=(y^1,y^2)$ and indices $a,b$. The law of matter contains no $\partial_a$, so matter at different $y$ is connected only through other fields. We call a fixed value of $y$ a \emph{leaf}. The gauge principle, applied to the derivatives that occur, couples matter to $A_\mu(x,y)$ only:
+\begin{equation}\label{eq:J}
+J^a=0,\qquad \partial_\mu J^\mu(x,y)=0\ \text{ on every leaf.}
+\end{equation}
+For light we take all laws that are quadratic in $F_{MN}=\partial_MA_N-\partial_NA_M$ and invariant under the Lorentz group of $W$ and the rotations of $W^\perp$. Up to a normalisation and an axion term they are
+\begin{equation}\label{eq:fam}
+L=-\tfrac14F_{\mu\nu}F^{\mu\nu}-\tfrac\kappa2\,\delta^{ab}F_{\mu a}F^{\mu}{}_{b}-\tfrac\lambda2\,F_{12}^2-A_\mu J^\mu ,
+\end{equation}
+with indices $\mu$ moved by $\diag(1,-1,-1,-1)$ and $F_{12}=\partial_{y^1}A_{y^2}-\partial_{y^2}A_{y^1}$. Three cases matter:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+$\kappa=\lambda=1$ & the \emph{arena's law} $-\frac14F_{MN}F^{MN}$ & signature $(3,3)$\\
+$\kappa=-1,\ \lambda=1$ & the \emph{flipped law}: light sees the normal times as spaces & signature $(1,5)$\\
+$\kappa=\lambda=0$ & the \emph{leafwise law}: Maxwell on every leaf & no metric along $y$\\\bottomrule
+\end{tabular}
+\end{center}
+\checks{la-1}
+
+\begin{proposition}[Stable laws]\label{prop:disp}
+Let $\bp\ne0$ be the wave number along $y$, $\bk$ that along $\bx$, and $k_0$ the frequency. For $\kappa\ne0$ the law \eqref{eq:fam} has, up to gauge, four modes: three with $k_0^2=\bk^2-\kappa\,\bp^2$ and one with $k_0^2=\bk^2-(\lambda/\kappa)\,\bp^2$. Hence
+\begin{enumerate}
+\item no mode grows if and only if $\kappa<0,\ \lambda\ge0$, or $\kappa=0$. For $\kappa>0$ modes grow at the rate $\sqrt{\kappa\bp^2-\bk^2}$, which is not bounded;
+\item the energy density is nonnegative for all fields if and only if $\kappa\le0$ and $\lambda\ge0$. For $\kappa>0$ the total energy is unbounded below;
+\item the components $A_a$ have no source and are not felt by matter. If the current and the fields do not depend on $y$, $A_\mu$ obeys Maxwell's equations and the $A_a$ are free. But if the current depends on $y$, then light does: there is no solution with $F_{\mu a}=0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Choose axes with $\bp$ along $y^1$ and the gauge $A_{y^1}=0$. Then $F_{\mu1}=-\partial_{y^1}A_\mu$, so $A_\mu$ obeys Proca's law with the squared mass $-\kappa\bp^2$, three modes. $A_{y^2}$ has the law $-\frac\kappa2\partial_\mu A_{y^2}\partial^\mu A_{y^2}-\frac\lambda2(\partial_{y^1}A_{y^2})^2$, which gives the fourth. This proves (i); for $\kappa=0$ the waves are those of Maxwell on each leaf and $A_{y^2}$ does not propagate. (ii) The energy density is
+\[
+\tfrac12(\bE^2+\bB^2)-\tfrac\kappa2\sum_a\bigl(F_{0a}^2+\textstyle\sum_iF_{ia}^2\bigr)+\tfrac\lambda2F_{12}^2 .
+\]
+For $\kappa>0$ the static fields $A_{y^1}=f(\bx)$ have the energy $-\frac\kappa2\int|\nabla f|^2$ per unit of normal volume. (iii) The first two sentences follow from \eqref{eq:J} and \eqref{eq:fam}. If $F_{\mu a}=0$, the Bianchi identity gives $\partial_aF_{\mu\nu}=0$, and the equation for $A_\nu$ is $\partial^\mu F_{\mu\nu}=J_\nu$, so $\partial_aJ_\nu=0$.
+\end{proof}
+\checks{la-2, la-3}
+So the extra \emph{components} are harmless and the extra \emph{dependence} is not. A current that does not depend on $y$ is a strange kind of matter: every body then exists identically at all values of the two extra times. A particle on one leaf depends on $y$ as strongly as possible.
+
+\subsection{A charge cannot avoid the growth}\label{sec:source}
+That extra times give growing waves is well known. One could still hope that ordinary sources never start them, or that a condition on the initial data removes them. For the wave equation with several times Craig and Weinstein \cite{CW} give such a condition: the data contain only wave numbers outside the growing region. It makes the free problem well posed. With charges present it does not help.
+
+\begin{theorem}[Sources start growing waves]\label{thm:source}
+Let $\kappa>0$ in \eqref{eq:fam}, with any $\lambda$. Let the current be smooth, satisfy \eqref{eq:J}, and vanish outside a bounded region of the six coordinates, and let there be no field before it starts. Then one of the following holds.
+\begin{enumerate}
+\item After the current has ended $F_{\mu\nu}=0$ everywhere: the source has emitted nothing that a charge can feel.
+\item For almost all $(\bk,\bp)$ with $\bk^2<\kappa\bp^2$ the Fourier component of $F_{\mu\nu}$ grows as $e^{\ell t}$ with $\ell=\sqrt{\kappa\bp^2-\bk^2}$.
+\end{enumerate}
+So a source that emits any light that charges can feel starts waves that grow at rates without a bound.
+\end{theorem}
+\begin{proof}
+The equation of $A_\nu$ is $\partial^\mu F_{\mu\nu}+\kappa\,\partial_aF_{a\nu}=J_\nu$. Take its curl in the directions of $W$ and use the Bianchi identity twice. For every $\lambda$ this gives a closed equation for the field that acts on matter:
+\begin{equation}\label{eq:closed}
+(\partial_t^2-\nabla_{\bx}^2+\kappa\nabla_y^2)F_{\mu\nu}=S_{\mu\nu}:=\partial_\mu J_\nu-\partial_\nu J_\mu .
+\end{equation}
+A Fourier component obeys $\ddot F-\ell^2F=S(t;\bk,\bp)$. With $\tilde S(\sigma)=\int e^{-\sigma s}S(s)\,ds$ the solution after the end of the source is
+\begin{equation}\label{eq:ret}
+F(t)=\frac1{2\ell}\Bigl(e^{\ell t}\,\tilde S(\ell)-e^{-\ell t}\,\tilde S(-\ell)\Bigr),\qquad \ell^2=\kappa\bp^2-\bk^2,
+\end{equation}
+and the same with imaginary $\ell$ for $\bk^2>\kappa\bp^2$.
+
+Since the current has compact support, every component of $\tilde S_{\mu\nu}(\sigma;\bk,\bp)$ is an entire function of six complex variables. Suppose that all components vanish at $\sigma=\ell(\bk,\bp)$ for a set of $(\bk,\bp)$ of positive measure in the region $\bk^2<\kappa\bp^2$. They are real analytic there and the region is connected, so they vanish in all of it. The points $(\ell,\bk,\bp)$ are an open piece of the real points of the complex quadric $\sigma^2=\kappa\bp^2-\bk^2$, of full real dimension five. The quadric has rank six, so its smooth part is connected, and a holomorphic function that vanishes on such a piece vanishes on the whole quadric. Hence $\tilde S(\pm\ell)=0$ for all $(\bk,\bp)$, for real and for imaginary $\ell$, and \eqref{eq:ret} is zero. This is (i). Otherwise some component has $\tilde S(\ell)\ne0$ for almost all $(\bk,\bp)$ in the region, which is (ii).
+\end{proof}
+\checks{la-4, la-5, new-6, new-7}
+The theorem treats every Fourier component by itself. Together the growing components need not define a field after any time, however short, because $\ell$ is not bounded; this is the known failure of the initial value problem.
+
+Case (i) is not empty. Let $\chi$ be a smooth function of the six coordinates that vanishes outside a bounded region, and let $A_{x^1}=\partial_{x^2}\chi$, $A_{x^2}=-\partial_{x^1}\chi$, all other components of $A$ being zero. This field solves the equations for the current $J_\nu=(\partial_t^2-\nabla_{\bx}^2+\kappa\nabla_y^2)A_\nu$, which satisfies \eqref{eq:J}, for every $\kappa$ and $\lambda$, and it ends with $\chi$ (new-14). Such currents are exceptional: the transform of their $S_{\mu\nu}$ has to vanish on the whole quadric.
+
+With the arena's metric, $\kappa=\lambda=1$, the source of case (i) has emitted nothing at all, not even in the other components. On the quadric $\tilde S_{\mu\nu}=0$ makes $\tilde J$ a multiple of the wave covector $q$ along $W$; as $q\cdot\tilde J=0$ and $q^2=-\bp^2\ne0$, $\tilde J=0$ there, and with it the source of every component of $F_{MN}$.
+
+\begin{corollary}[No condition on the data]\label{cor:data}
+A condition that excludes growing waves at one time is violated after the next source of case (ii). For a given current and for each $(\bk,\bp)$ with $\bk^2<\kappa\bp^2$ there is one solution that stays bounded for all times,
+\[
+F(t)=-\frac1{2\ell}\int e^{-\ell|t-s|}S(s)\,ds .
+\]
+For a source of case (ii) it is not zero before the source starts: light would have to know the future of the charges.
+\end{corollary}
+\begin{proof}
+The first sentence is \cref{thm:source}. The integral solves the equation and is bounded, and two bounded solutions differ by a bounded solution of $\ddot F=\ell^2F$, which is zero. Before the source starts, the integral is $-e^{\ell t}\tilde S(\ell)/2\ell$, and in case (ii) this is not zero for almost all $(\bk,\bp)$.
+\end{proof}
+\checks{la-6}
+\begin{remark}\label{rem:shake}
+Charges that exist forever are covered by linearity. If a charge is shaken for a while and then returns to its old motion, the difference between its current and that of the undisturbed charge vanishes outside a bounded region, and the theorem applies to the difference of the fields. A charge on a single leaf is also covered, because the transform of a distribution with compact support is entire too. Making the extra times compact does not help such matter. Then $\bp$ is discrete, and the proof applies to every $\bp\ne0$ separately, with the quadric $\sigma^2+\bk^2=\kappa\bp^2$ in the four variables $(\sigma,\bk)$, which is connected too. A current on one leaf has components of the same size at every $\bp$, and $\ell$ is not bounded (compare Part~I, Example~12.3). A current that does not depend on $y$ has only the component $\bp=0$ and excites no growing wave.
+\end{remark}
+
+\subsection{What excludes the arena's law}
+\begin{theorem}[Radiation and decay]\label{thm:stab}
+Let charged particles of mass $m>0$ obey $P^2=m^2$ on $W$, and consider single quanta of \eqref{eq:fam} with $\bp\neq0$ and $F_{\mu\nu}\ne0$.
+\begin{enumerate}
+\item If $\kappa>0$, every moving charge can radiate in empty space, for every wave number $k<2|\mathbf P|$ in its direction of motion and a suitable $\bp$. At a given $\bp$ a charge with momentum $\mathbf P$ can radiate if and only if $|\mathbf P|>\frac12\sqrt\kappa\,|\bp|$. If $\kappa\le0$, no charge can.
+\item If $\kappa<0$, light with $|\kappa|\bp^2>4m^2$ can decay into a particle and an antiparticle. If $\kappa\geq0$, no light can.
+\end{enumerate}
+So neither process occurs, for all $\bp$, if and only if $\kappa=0$.
+\end{theorem}
+\begin{proof}
+The momentum $q$ of the quantum along $W$ has $q^2=-\kappa\bp^2$. The normal momentum $\bp$ has to be conserved, but this forbids nothing: the law of matter does not contain it, so matter takes up any $\bp$ at no cost.
+
+(i) Emission requires $(P-q)^2=m^2$, that is, $2P\cdot q=q^2$. Let $\kappa>0$. For $\bk$ along the motion, with $\alpha=\kappa\bp^2$, this is $f(\alpha)=E\sqrt{k^2-\alpha}-|\mathbf P|k+\frac\alpha2=0$. Here $f(0)=(E-|\mathbf P|)k>0$ and $f(k^2)=k(\frac k2-|\mathbf P|)<0$ for $k<2|\mathbf P|$, so there is a solution with positive frequency. At fixed $\alpha$ the same expression increases with $k$, from $-|\mathbf P|\sqrt\alpha+\frac\alpha2$ at $k=\sqrt\alpha$, where the frequency is zero, to $\infty$, and for other directions of $\bk$ it is larger; so there is a solution with positive frequency if and only if $|\mathbf P|>\frac12\sqrt\alpha$. The final momentum $P-q$ is future directed, since otherwise $q$ would be timelike. Let $\kappa\leq0$. Then $q$ is causal and future directed, so $P\cdot q>0$. For $q^2=0$ this contradicts $2P\cdot q=q^2$. For $q^2>0$ the condition in the rest frame of $P$ is $q^2=2mq_0$, and the final energy $m-q_0$ must be positive. So $q_0<m$ and $q^2=2mq_0>q_0^2\ge q^2$, a contradiction. (ii) Decay requires $q=P+P'$, which is possible if and only if $q^2\ge4m^2$.
+\end{proof}
+\checks{la-7, new-16}
+If the normal times are compact, $\bp$ is discrete and only sufficiently fast charges radiate, but the last statement of the theorem holds as before, since there are fast charges and arbitrarily large $\bp$.
+The two conditions are (S1) and (S2) of \cref{thm:order}, now for light with normal dependence. Without the symmetry assumed in \eqref{eq:fam} they still give: \emph{for every wave of light with $F_{\mu\nu}\neq0$, whatever its dependence on $y$, the part $q$ of its wave covector along $W$ is null for the metric of matter.} For $q$ may not lie in the open cone (S2), and a spacelike $q$ vanishes on some motion of matter (S1). So all light that charges can see moves along the leaves at the limiting speed of matter.
+
+\begin{proposition}[Energy, and what charges cannot feel]\label{prop:shift}
+\begin{enumerate}
+\item Let light propagate on a space $U\supseteq W$ of $\R^{3,3}$ with the law $-\frac14F_{MN}F^{MN}$ of the arena's metric on $U$. If its energy is bounded below, $U=W$.
+\item The law of matter with its coupling is invariant under $A_a\mapsto A_a+\xi_a(x,y)$ for arbitrary functions $\xi_a$. If the law \eqref{eq:fam} of light is required to have the same invariance, then $\kappa=\lambda=0$.
+\item The effective law of light that arises by integrating out the matter field is a sum over the leaves of the four-dimensional effective law of $A_\mu(\cdot,y)$. It contains no $F_{\mu a}$ and no $F_{12}$, to any order in the field.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $W^\perp$ is positive definite. If $U\neq W$, $U$ contains a unit vector of $W^\perp$, and the fields with a single component along it have negative energy as in \cref{prop:disp}(ii), up to a slow cutoff along the normal directions. (ii) $A_a$ does not occur in the law of matter. The shift changes $F_{\mu a}$ by $\partial_\mu\xi_a$ and $F_{12}$ by a curl of $\xi$, which are arbitrary, so neither can occur in $L$. (iii) The operator $\beta\gamma^\mu(\partial_\mu-A_\mu(x,y)Q)+\dots$ contains $y$ only as a parameter. It is a direct sum over the leaves, and the logarithm of its determinant is the sum of the logarithms.
+\end{proof}
+\checks{la-8}
+In (iii) the sum over a continuum of leaves needs a density of leaves, a cutoff that nothing here fixes. The leading term on each leaf is the usual vacuum polarisation, a multiple of $F_{\mu\nu}F^{\mu\nu}$ with the metric of matter. That matter confined to a surface induces a law of light on it is the mechanism of Dvali, Gabadadze and Shifman \cite{DGSh}; there the law in the full space remains, while here there is matter on every leaf.
+
+\subsection{The two laws that remain}\label{sec:options}
+\Cref{tab:options} collects what each requirement leaves of the family \eqref{eq:fam}.
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{6.4cm}L{7.6cm}@{}}\toprule
+requirement & what remains of \eqref{eq:fam}\\\midrule
+no growing waves & $\kappa=0$, or $\kappa<0$ with $\lambda\ge0$\\
+positive energy, any $\kappa$ & $\kappa\leq0$, $\lambda\geq0$\\
+positive energy, with the arena's metric & light on $W$ only\\
+no radiation from a uniformly moving charge & $\kappa\le0$\\
+also no decay of light, for all $\bp$ & $\kappa=0$\\
+what no charge can feel is not physical & $\kappa=\lambda=0$\\
+light arises from loops of matter & $\kappa=\lambda=0$ with the metric of matter\\\bottomrule
+\end{tabular}
+\caption{Each requirement excludes the arena's law $\kappa=\lambda=1$.}\label{tab:options}
+\end{table}
+\paragraph{The leafwise law, $\kappa=0$.} Light and matter live on the same leaves, and different leaves do not know of each other. The coordinate $y$ is a label without observable meaning, so one leaf can be taken as the world. This gives four dimensions without a compact space and without matter that is the same at all $y$. It does not say that the fields have no momentum along $y$, only that this momentum has no effect on a leaf (\cref{sec:limits}).
+
+\paragraph{The flipped law, $\kappa<0$.} Light sees $1+5$ dimensions, matter only $1+3$. The field is stable, the normal components are harmless scalars of positive energy, and a component with $\bp\ne0$ acts like a photon of mass $\sqrt{|\kappa|}\,|\bp|$, with the static potential $e^{-\sqrt{|\kappa|}|\bp|r}/r$. (In the arena's law it is $\cos(\sqrt\kappa\,|\bp|r)/r$.) If the normal directions are not compact, the force between charges on one leaf falls as $1/r^4$ and not as $1/r^2$, against observation; so they must be compact and small. This is the ordinary situation of matter on a brane. The decay in \cref{thm:stab}(ii) is then that of heavy photons, which is no contradiction with experience. So $\kappa<0$ is excluded only if one demands that no light of any normal wave number decays.
+\checks{la-9}
+\paragraph{The second rung.} For $W$ of signature $(1,3)$ in $\R^{6,6}$ the normal space has five times and three spaces. The growth appears as soon as light depends on one of the times with the arena's metric. \Cref{prop:shift}(ii) and (iii) hold unchanged, also for non-abelian fields. Part (i) becomes weaker: light with the arena's metric and positive energy may use $W$ and up to three more spaces. So here too the number of spaces needs more than positivity, as for the electric charge.

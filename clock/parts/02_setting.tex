@@ -1,0 +1,23 @@
+\section{Setting}\label{sec:setting}
+
+\subsection{The arena}
+The \emph{arena} is $V=\R^{3,3}=V^+\oplus V^-$ with the form $\eta$, which is $+1$ on the orthonormal vectors $e_1,e_2,e_3$ and $-1$ on $e_4,e_5,e_6$. We call $V^+=\langle e_1,e_2,e_3\rangle$ the temporal and $V^-=\langle e_4,e_5,e_6\rangle$ the spatial triple. The form $\eta$ also identifies covectors with vectors. A subspace $W\subseteq V$ is \emph{Lorentzian} if $\eta|_W$ is nondegenerate and one of the two signs occurs exactly once.
+
+For $v\in V$ let $\cl v$ be the Clifford element, $\cl v^2=\eta(v,v)=:v^2$. The Clifford algebra is the algebra of real $8\times8$ matrices and acts on $\Sp=\R^8$; the three $\cl{e_i}$ of the temporal triple can be taken symmetric and the other three antisymmetric. We write $e_i$ for $\cl{e_i}$ when a product of generators is meant, and
+\[
+\omega_T=e_1e_2e_3,\qquad \omega_S=e_4e_5e_6,\qquad J=e_2e_3,\qquad \omega_T^2=J^2=-1 .
+\]
+(Parts~I to~III write $T$ for $\omega_T$.) Much of what follows holds for $\R^{p,q}$ and any module of its Clifford algebra, and we say so where it is used. The space $\R^{3n,3n}$ with its module of dimension $8^n$ is called the $n$th \emph{rung}.
+
+\subsection{Spaces, motions and densities}\label{sec:words}
+Several statements below must not presuppose a metric, so we fix words that do not need one. Let $W$ be a real vector space, the directions in which a field propagates.
+\begin{itemize}
+\item A \emph{space} is a hyperplane of $W$ with a side, that is, a covector $n\in W^*\setminus0$ up to a positive factor. The events with $n(x)=\text{const}$ are simultaneous for it.
+\item A \emph{motion} is a direction $u\in W\setminus0$ up to a positive factor, the direction of a world line. It crosses the spaces of $n$ from the past to the future if $n(u)>0$.
+\item A field assigns a density to every $n$. We collect the $n$ for which the density is positive for all nonzero field values in a cone, $N_D$ for matter and $N_+$ for light. These are the spaces on which the field can be prescribed and counted.
+\item An \emph{observer} in a metric theory is a pair of both, a motion $u$ and the space $n=u^\flat$ orthogonal to it. Without a metric the two are independent.
+\end{itemize}
+For an open convex cone $N\subset W^*$ let $N^*=\{u:n(u)\ge0\text{ for all }n\in N\}$ be the dual cone and $\inn N^*$ its interior.
+
+\subsection{Sources and numbering}
+Parts~I, II and~III of the framework \cite{PartI,PartII,PartIII} are cited by the printed numbers of versions 1.0.2, 1.0.0 and 1.0.1. The proofs here are complete without them, except in \cref{sec:electric}, which uses the charges constructed in Part~II, and in \cref{sec:gravity}, which starts from an identity of Part~III. Units have $c=1$ for matter. ``Checks'' refers to the computations described in \cref{app:checks}; they test the statements independently of the proofs and do not replace them.
