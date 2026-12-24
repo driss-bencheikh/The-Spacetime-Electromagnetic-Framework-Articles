@@ -7,9 +7,9 @@ programs that check their statements — Driss Bencheikh, Independent Researcher
 
 | | article | PDF | source and checks |
 |---|---|---|---|
-| 1 | **Displacements and Electromagnetic Fields in Signature (3,3)** — *Two Lorentz structures and the real half-spinors that connect them* | [17 pages](two_readings/two_readings.pdf) | [`two_readings/`](two_readings/), 17 checks |
-| 2 | **One Clock from Three Times** — *Positivity, charge and stability in signature (3,3)* | [42 pages](clock/clock.pdf) | [`clock/`](clock/), 87 checks |
-| 3 | **Rounded Octants of R<sup>3,3</sup>** — *Waves, Charges, Gravity and the Common Clock* | [61 pages](octants/rounded_octants.pdf) | [`octants/`](octants/), 102 checks |
+| 1 | **Displacements and Electromagnetic Fields in Signature (3,3)** — *Two Lorentz structures and the real half-spinors that connect them* | [17 pages](two_readings/two_readings.pdf), [doi:10.5281/zenodo.25615079](https://doi.org/10.5281/zenodo.25615079) | [`two_readings/`](two_readings/), 17 checks |
+| 2 | **One Clock from Three Times** — *Positivity, charge and stability in signature (3,3)* | [41 pages](clock/clock.pdf), [doi:10.5281/zenodo.25615273](https://doi.org/10.5281/zenodo.25615273) | [`clock/`](clock/), 87 checks |
+| 3 | **Turning Octants** — *Waves, Charges, Gravity and the Common Clock in Signature (3,3)* | [60 pages](octants/turning_octants.pdf), [doi:10.5281/zenodo.25615465](https://doi.org/10.5281/zenodo.25615465) | [`octants/`](octants/), 102 checks |
 
 Each article can be read alone; no knowledge of Parts I–III is needed.
 
@@ -22,7 +22,7 @@ All three study the space R<sup>3,3</sup>, with three temporal and three spatial
    one space of real half-spinors, where the action of a field gives the Lorentz force.
 2. **One Clock from Three Times.** Which conditions reduce three times to one? The article examines positive densities of matter, the
    charge, and positive energy and stability for light, and states which assumption each step needs.
-3. **Rounded Octants.** The eight sign triples of the framework, the octants, become points of the continuous group O(3). The article follows
+3. **Turning Octants.** The eight sign triples of the framework, the octants, become points of the continuous group O(3). The article follows
    this through waves, clocks, metrics and pairs of octants. It gives a rule that returns the retarded displacement of a charge from the field and
    its first derivatives. It proves how many derivatives at one point are enough to separate several charges at rest or in uniform motion, and treats the same questions for gravity.
 
@@ -51,7 +51,8 @@ python3 octants/verification/run_all.py
 ```
 
 Every check prints one line `PASS` or `FAIL`; a program ends with status 0 only if all its checks pass. The first takes a few seconds, the other two
-about a minute each. The recorded output is in the files `checks_output.txt`; the two `run_all.py` programs write theirs anew.
+about a minute each. The lists of the checks are in [`clock/verification/CHECKS.md`](clock/verification/CHECKS.md) and
+[`octants/verification/CHECKS.md`](octants/verification/CHECKS.md). The recorded output is in the files `checks_output.txt`; the two `run_all.py` programs write theirs anew.
 
 ## Building the PDFs
 
@@ -76,7 +77,7 @@ Articles and documentation: [CC BY 4.0](LICENSE-CC-BY-4.0.txt). Programs: [MIT](
 
 Please cite the article you use, for example:
 
-> Driss Bencheikh, *Rounded Octants of R<sup>3,3</sup>: Waves, Charges, Gravity and the Common Clock*, preprint, 2026,
-> https://github.com/driss-bencheikh/The-Spacetime-Electromagnetic-Framework-Articles
+> Driss Bencheikh, *Turning Octants: Waves, Charges, Gravity and the Common Clock in Signature (3,3)*, Zenodo preprint,
+> version 1.0.0, 2026, https://doi.org/10.5281/zenodo.25615465
 
 Machine-readable metadata: [`CITATION.cff`](CITATION.cff).
