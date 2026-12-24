@@ -1,0 +1,90 @@
+\section{The octants that a clock distinguishes}\label{sec:clock}
+\subsection{A height function on the octants}
+For a clock $x$ define on the rounded octants
+\[
+f_x(R):=\tr(XR)=\langle\psi_R,B_x\psi_R\rangle ,
+\]
+the two being equal by \cref{os:thm:sphere}(v). On the corner $\sigma$ this is $\sum_i\sigma_ix_i$. We now \emph{vary} the octant and ask where $f_x$ is stationary.
+
+\begin{theorem}[Which octants a clock distinguishes]\label{os:thm:morse}
+\begin{enumerate}
+\item For a rounded octant the following are equivalent: $f_x$ is stationary at $R$; $XR$ is symmetric; the clock boost $D_x$ preserves $N_R$; $\psi_R$ is an eigenvector of $B_x$.
+\item \emph{Cube.} If the numbers $|x_i|$ are nonzero and pairwise different, the stationary octants are exactly the eight corners. All are nondegenerate, and in each chirality the four have $0,1,2,3$ directions in which $f_x$ decreases.
+\item \emph{Sphere.} If $x=c\,(1,1,1)$, $c\neq0$, the stationary octants are the $R$ with $R^2=1$: the two poles and the two spheres of field directions, with the values $3c$ (vacuum), $-c$ (magnetic), $c$ (electric), $-3c$ (full).
+\item If exactly two $|x_i|$ are equal and nonzero and the third is nonzero, there are four isolated corners and two circles.
+\item If the $|x_i|$ are equal but the signs are not, $X=cS$ with $c>0$ and a sign matrix $S$, the stationary octants are the $R$ with $(SR)^2=1$: those of (iii), multiplied by $S$.
+\item The clock flow $\psi\mapsto e^{sB_x/2}\psi/|e^{sB_x/2}\psi|$ carries every rounded octant into a stationary one as $s\to\infty$. On the matrices it is $\dot R=X-RXR$, along which $\dot f_x=\tfrac12\|\dot R\|_F^2$. In case (ii) this is a corner. For $x=c(1,1,1)$, $c>0$, an even octant goes to $\vac$, unless it is magnetic and stays; an odd one goes to the electric octant along its own axis, unless it is
+$\full$ and stays.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Let $R_s=Re^{sA}$ with $A$ antisymmetric. $\frac d{ds}f_x=\tr(XRA)$ vanishes for all $A$ iff $XR$ is symmetric. $D_x(\bt,\bs)=(-X\bs,-X\bt)$ takes $(\bt,-R\bt)$ to $(XR\bt,-X\bt)$, which lies on the graph iff $X=RXR$, that is $R\T X=XR$. If $B_x\psi=\lambda\psi$, then for $v\in N_R$,
+$D_xv\,\psi=\tfrac12(B_xv-vB_x)\psi=0$, so $D_x$ preserves $N_R$; conversely, if it does, $v B_x\psi=B_xv\psi-2D_xv\,\psi=0$ for all $v\in N_R$, so $B_x\psi$ lies on the line of $\psi$. (ii) Let $S=XR$ be symmetric. Then $S^2=SS\T=X^2$, so $S$ commutes with $X^2$ and is diagonal with entries $\pm x_i$; $R$ is a sign matrix.
+At such a point, with $d_i=\sigma_ix_i$, $\frac{d^2}{ds^2}f_x=\tr(XRA^2)=-\sum_{i<j}(d_i+d_j)A_{ij}^2$. No $d_i+d_j$ vanishes. Order the axes so that $|x_1|<|x_2|<|x_3|$. The sign of $d_i+d_j$, $i<j$, is that of $d_j$, so the number of negative directions is
+$\sum_j(j-1)[d_j>0]$, which is $0,1,2,3$ on the four choices of $(\sgn d_2,\sgn d_3)$, and $\sgn d_1$ is then fixed by the chirality. (iii) $XR=cR$ is symmetric iff $R=R\T=R^{-1}$. An orthogonal involution is $\pm1$ or $\pm(2\bu\bu\T-1)$, and
+\cref{os:thm:sphere}(iii) names them; the trace gives the values. (iv) Let $|x_1|=|x_2|=a\neq|x_3|$. Now $S$ commutes with $X^2$ and splits into a symmetric $2\times2$ block of square $a^2$ and $\pm x_3$. The block is $\pm a$ or $a$ times a reflection of the plane, which form a circle. (v) $SR$ is symmetric and orthogonal.
+(vi) $B_x$ is symmetric and diagonal on the corners. The component with the largest eigenvalue among those present dominates, and it is an eigenvector. For $x=c(1,1,1)$ the eigenvalues are $3c,-c$ on $M$ and $c,-3c$ on $M^*$. The planes move with $e^{sD_x}$, and $(\bt,-R\bt)\mapsto(\bt+s\,XR\bt,\,-R\bt-s\,X\bt)$ to first order,
+so $\dot R=X-RXR$. Then $\dot f_x=\tr(X^2-XRXR)$, which is half of $\|X-RXR\|_F^2$.
+\end{proof}
+\checks{os-7, os-15}
+If an $x_i$ is zero, there are more stationary octants: on a block of zeros any orthogonal matrix is allowed.
+
+So the two pictures are not rivals. \emph{The cube is the skeleton of the sphere}: the points at which the clock's function stands still. An unequal clock leaves eight isolated points. The equal clock lets the three electric corners grow together into the sphere of all electric directions, and the three magnetic ones likewise. The placement of the field, $\bE$ on weight one and $\bB$ on weight two, is what the condition $\delta f_x=0$ returns at the equal clock, together with the two poles. In mathematics $\tr(XR)$ is a well-known height function on the orthogonal group; that its stationary set at $X=1$ is $R^2=1$ goes back to Frankel, see \cite{Ramanujam,DynnikovVeselov,MaciasPereira}.
+
+\subsection{The clock flow on displacements and on fields}
+The clock boost acts on the spinors, on $V$, and through $V$ on the field. Here $\cl F=\sum_i(E_ia^+_i+B_ia^-_i)$ is the vector of $V$ that belongs to a field $(\bE,\bB)$; the pairing $F(y,y')$ of the field with two displacements $y,y'\in M$ is $y\T T\cl F\,y'$ up to a constant factor \cite{Displacements}.
+\begin{theorem}[Clock flow]\label{thm:flow}
+Let $x_i>0$ and let the clock boost act on the spinors by $S_s=e^{sB_x/2}$ and on the fields by $\cl F\mapsto S_s\cl FS_s^{-1}=e^{sD_x}\cl F$.
+\begin{enumerate}
+\item On $M$ the axis $b_0$ grows as $e^{\frac s2(x_1+x_2+x_3)}$ and $b_i$ as $e^{\frac s2(x_i-x_j-x_l)}$, $\{i,j,l\}=\{1,2,3\}$. Every displacement with a nonzero time component converges in direction to the octant $\vac$, with an error of order $e^{-s\min_{i<j}(x_i+x_j)}$.
+\item On the fields $B_i\mapsto e^{sx_i}B_i$, $E_i\mapsto e^{-sx_i}E_i$. The electric part decays at least as fast as $e^{-s\min x_i}$, so every field with $\bB\ne0$ converges in direction to the plane $N_{\vac}$ of the purely magnetic fields.
+\item The flow preserves $F(y,y')$, and the limits are compatible: a purely magnetic field exerts no force on a displacement along the time axis.
+\end{enumerate}
+For $s\to-\infty$ the vectors of $M^*$ with a nonzero component along $\full$ converge in direction to $\full$, and the fields with $\bE\ne0$ to purely electric ones.
+\end{theorem}
+\begin{proof}
+$B_x$ has the eigenvalue $\sum_i\sigma_ix_i$ on $\sigma$, which gives (i); the gap between $b_0$ and $b_i$ is $x_j+x_l$. $D_xa^\mp_i=\pm x_ia^\mp_i$ gives (ii). (iii) $B_x$ is symmetric and anticommutes with $T$, so $S_s\T TS_s=T$ and $y\T T\cl Fy'$ is preserved; and $N_{\vac}$ annihilates $\vac$ by definition.
+\end{proof}
+\checks{me-8}
+
+\subsection{Any conversion of times into lengths}
+More general conversion operators are $B_C=\sum_{i,a}C_{ia}e_ie_{a+3}$ with a real matrix $C$. Their eigenvalues are sums $\sum\pm s_i$ of the singular values \cite[Thm~2.7]{PartI}. The rounded octants give the eigenlines.
+\begin{proposition}[The octant of a conversion matrix]\label{os:prop:polar}
+$\langle\psi_R,B_C\psi_R\rangle=\tr(CR)$. Let $C$ be invertible with singular values $s_1,s_2,s_3$. The largest eigenvalue of $B_C$ is $s_1+s_2+s_3$, it is simple, and its line is the rounded octant for which $CR$ is symmetric and positive, that is $R\T=$ the orthogonal
+factor of the polar decomposition $C=(CC\T)^{1/2}R\T$. It is even for $\det C>0$ and odd for $\det C<0$.
+\end{proposition}
+\begin{proof}
+The first formula is \cref{os:thm:sphere}(v). With $C=U\diag(s)W\T$ and $R_1=WU\T$, $\tr(CR_1)=\sum s_i$; for other $R\in O(3)$, $\tr(CR)=\sum_is_i(W\T RU)_{ii}<\sum s_i$. By \cite[Thm~2.7]{PartI} the eigenvalues of $B_C$ are of the form $\sum\pm s_i$, so $\sum s_i$ is the largest; its
+eigenspace is one-dimensional because the joint eigenspaces in the proof there are.
+\end{proof}
+\checks{os-8}
+So every rounded octant is the vacuum of some conversion of times into lengths. On the cube $C$ is diagonal: each time is converted into the length with the same index. On the sphere the conversion may also turn, and the octant is that turn.
+
+\subsection{Stationary octants and wave directions}\label{sec:cover}
+\Cref{os:thm:wave,os:thm:morse} are different conditions. The wave equation does not contain the clock: for $X=\diag(1,2,4)$ all wave directions are still allowed. But the octants that this clock distinguishes take $\bn=(1,0,0)$ to $\pm\bn$ only.
+\begin{proposition}[Directions reached by stationary octants]\label{os:prop:cover}
+Let $C=U\Sigma V\T$ be a singular value decomposition, and for each value $s$ in $\Sigma$, zero included, let $P_s$ be the projector on the coordinates with this value. For unit vectors $\mathbf n$ (frequency) and $\hat\bk$ (wave vector) there is an $R\in O(3)$ with $R\mathbf n=\hat\bk$ and $CR$ symmetric if and only if
+\[
+|P_sU\T\mathbf n|=|P_sV\T\hat\bk|\qquad\text{for every }s .
+\]
+For $C\neq0$, every direction $\hat\bk$ is reached from a given $\mathbf n$ if and only if $CC\T=c^2\,1$ with $c>0$.
+\end{proposition}
+\begin{proof}
+Let $Q=V\T RU$. $CR=U(\Sigma Q)U\T$ is symmetric iff $\Sigma Q$ is. Then $\Sigma^2=(\Sigma Q)(\Sigma Q)\T=(\Sigma Q)\T(\Sigma Q)=Q\T\Sigma^2Q$, so $Q$ preserves the blocks of equal singular values, and with them the lengths. Conversely let the lengths agree. On each block take for $Q$ the identity or the reflection along the difference of the two vectors
+$P_sU\T\mathbf n$ and $P_sV\T\hat\bk$, which exchanges them. This $Q$ is symmetric and commutes with $\Sigma$, and $R=VQU\T$ has the required properties. With two or more blocks the length of $P_sV\T\hat\bk$ varies between $0$ and $1$ with $\hat\bk$, so not every direction is reached.
+\end{proof}
+\checks{os-14}
+For three different singular values the directions reached are the corners of a box, for two equal ones in general two circles, for three equal ones the whole sphere. So \cref{os:fig:box} has a second meaning: it shows what stationary octants reach. For a positive diagonal clock the condition is $x_1=x_2=x_3$. That waves should be represented by stationary octants is an additional assumption; nothing above requires it. If it is made, the equal clock follows from the fact that light goes in all directions.
+
+\subsection{The symmetric clock is a matrix, not a vector}
+One can single out the clock $(1,1,1)$ because it treats the three times alike \cite[Prop.~2.5]{PartI}. That argument uses permutations, the symmetry of the cube. On the sphere the words ``symmetric clock'' cover two different objects.
+\begin{proposition}\label{os:prop:two}
+\begin{enumerate}
+\item No unit vector of $V^+$ is fixed by all rotations of $V^+$; every one is equivalent to every other.
+\item The conversion matrices $C$ with $ACA\T=C$ for all rotations $A$ of the two triples together are the multiples of $1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $SO(3)$ is transitive on the unit sphere. (ii) Schur's lemma: $C$ commutes with the irreducible action of $SO(3)$ on $\R^3$, whose commutant is $\R$.
+\end{proof}
+On the cube $x=(1,1,1)$ and $X=\diag(1,1,1)$ carry the same data. When the frame turns, the first is a vector that turns, the second a matrix that does not. All results that single out equal entries concern the matrix: \emph{times are converted into lengths at the same rate on every axis}. They say nothing in favour of the direction $(1,1,1)$ as the time that is observed.

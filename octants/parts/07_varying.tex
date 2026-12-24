@@ -1,0 +1,177 @@
+\section{Octants that turn from point to point}\label{sec:varying}
+On the cube a sign cannot change continuously. A rounded octant can. An \emph{octant field} is a smooth map $R$ from an open set of $\R^{3,3}$ to $O(3)$. The directions of $N_R$ are spanned by
+\[
+V_a=\partial_{t_a}-\sum_cR_{ca}\,\partial_{x_c},\qquad a=1,2,3 .
+\]
+$\rot(\bn,\varphi)$ is the rotation about $\bn$ by the angle $\varphi$, and $\be_1,\be_2,\be_3$ are the unit vectors of $\R^3$.
+
+\subsection{Fields of octants that fit together}
+We call an octant field \emph{integrable} if through every point there is a three-dimensional surface that is tangent to $N_R$ everywhere. This is the natural condition: on these surfaces the phase of a wave is constant.
+\begin{theorem}[Integrable octant fields]\label{of:thm:kerr}
+\begin{enumerate}
+\item An octant field is integrable if and only if $V_aR=0$ for $a=1,2,3$. The surfaces are then pieces of flat planes $N_R$, and $R$ is constant on each.
+\item Near a given point, the integrable fields are exactly the solutions of
+\begin{equation}\label{of:eq:implicit}
+R=G(\by),\qquad \by=\bt+R\T\bx ,
+\end{equation}
+where $G$ is a smooth map from an open set of $\R^3$ to $O(3)$ with $\det M\ne0$, $M:=1-\partial_{\by}\bigl(G(\by)\T\bx\bigr)$, once the origin of $\bx$ is put at that point.
+\item If the field is defined on all of $\R^{3,3}$, the surfaces are complete planes, and two of them never meet.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $[V_a,V_b]=-\sum_c(V_aR_{cb}-V_bR_{ca})\partial_{x_c}$. This is a spatial vector, and $N_R$ contains no spatial vector except $0$, so by the theorem of Frobenius the field is integrable iff $V_aR_{cb}=V_bR_{ca}$. Put $Q_{abd}=\sum_cR_{cd}V_aR_{cb}$. Integrability says $Q_{abd}=Q_{bad}$. Since
+$R\T R=1$, $Q_{abd}=-Q_{adb}$. Such a $Q$ is zero: $Q_{abd}=Q_{bad}=-Q_{bda}=-Q_{dba}=Q_{dab}=Q_{adb}=-Q_{abd}$. So $V_aR=0$, $R$ is constant on the surface, and its tangent plane does not change. (ii) Along a surface $R$ is constant, so $V_a\by=\be_a-R\T R\be_a=0$. At $\bx=0$, $\partial\by/\partial\bt=1$, so near that point $\by$ labels the surfaces, and $R$ is a function of $\by$. Conversely,
+\cref{of:eq:implicit} can be solved for $\by$ where $\det M\ne0$; on the set of points with a given $\by$, which is a plane parallel to $N_{G(\by)}$, $R$ is constant. (iii) The set of points of the plane on which $R$ keeps its value is open by (i) and closed by continuity. At a common point of two planes $R$ would have two values.
+\end{proof}
+\checks{of-1, of-2}
+The step in (i) uses only that $R$ is orthogonal. For octants, ``fits together'' already implies ``straight''. \Cref{of:thm:kerr} is the real form for signature $(3,3)$ of a known theorem, the generalisation of Kerr's theorem to all even dimensions by Hughston and Mason \cite{HughstonMason}; see also \cite{TaghaviChabert,TaghaviTwistor} and, for six dimensions in Lorentzian signature, \cite{Cunha}. The equation $V_aR=0$ is nonlinear, of the type of $\partial_tv+v\,\partial_xv=0$: a value is carried along a direction that it determines itself. As there, solutions can break down, where $\det M=0$ and neighbouring planes meet.
+
+\begin{theorem}[Waves on a varying octant]\label{of:thm:super}
+Let $R$ be an integrable field \eqref{of:eq:implicit} on an open set where $\det M>0$, and let $F$ be a smooth function on $\R^3$. Then
+\[
+u:=\frac{F(\by)}{\det M}
+\]
+satisfies
+\begin{enumerate}
+\item the wave equation $\Box u=0$, and the Dirac equation $\mathcal D(u\,\psi_R)=0$;
+\item three conservation laws, one for each time: $\ \partial_{t_a}u=\sum_c\partial_{x_c}(R_{ca}\,u)$, $a=1,2,3$.
+\end{enumerate}
+If the field is defined on all of $\R^{3,3}$, then $\int u\,d^3x=\int F(\by)\,d^3y$ at every value of the three times.
+\end{theorem}
+\begin{proof}
+For a constant $R=G(\mathbf w)$, every function $f(\bt+G(\mathbf w)\T\bx)$ satisfies $\Box f=0$, $\mathcal D(f\psi_{G(\mathbf w)})=0$ (\cref{os:thm:wave,os:thm:dirac}) and, by the chain rule, $\partial_{t_a}f=\sum_cG_{ca}\partial_{x_c}f$. Take $f$ to be the distribution $F(\mathbf w)\,\delta^3(\bt+G(\mathbf w)\T\bx-\mathbf w)$ and
+integrate over $\mathbf w$ near the solution $\by$ of \eqref{of:eq:implicit}. The derivative of the argument with respect to $\mathbf w$ is $-M$, so the integral of the distribution is $u$, and with the additional factors $\psi_{G(\mathbf w)}$ or $G(\mathbf w)_{ca}$ it is $u\,\psi_R$ or $u\,R_{ca}$. The equations are linear and survive the integration. For the last
+statement let $\bt$ be fixed. By \cref{of:thm:kerr}(iii) each $\bx$ has one $\by$, and $\bx=R(\by-\bt)$, with $d\bx=R\,(d\by-d(R\T)\bx)=RM\,d\by$. So $\det M\,d^3y=d^3x$.
+\end{proof}
+\checks{of-3, of-5}
+In words: \emph{a varying octant is a superposition of constant ones, one from each plane}. If the clock $\hat n$ is the time that is used, $\bt=\tau\hat n$, then $\partial_\tau u+\dv(\bm u)=0$ with $\bm=-R\hat n$, $|\bm|=1$, and $\bm$ is constant along its own straight lines. This is a gas of particles that move with the speed of light without influencing each other, with the density $u$. Each of the three time axes gives such a gas, and their velocities at each point are perpendicular to each other. That waves can be built in this way is Robinson's theorem \cite{Robinson} and its generalisation \cite{HughstonMason,BerkovitsCherkis}.
+
+\subsection{One clock}
+\begin{theorem}[Regular fields with one clock]\label{of:thm:one}
+Let $R$ be an integrable octant field on all of $\R^{3,3}$ that does not change along the two times perpendicular to a clock $\hat n$. Then the velocity $\bm=-R\hat n$ is the same at all points, and
+\begin{equation}\label{of:eq:phase}
+R=R_0\,\rot\bigl(\hat n,\varphi(s)\bigr),\qquad s=\tau-\bm\cdot\bx,\quad\tau=\hat n\cdot\bt ,
+\end{equation}
+with a constant $R_0$ and a function $\varphi$ of one variable. On the spinor the factor is $e^{\varphi J/2}$ with $J=T\hat n$ up to the sign of $\varphi$, $J^2=-1$.
+\end{theorem}
+\begin{proof}
+A shift of $\bt$ by $\mathbf c\perp\hat n$ shifts $\by$ by $\mathbf c$ and does not change $R$. So $R$ depends on $s=\hat n\cdot\by=\tau+(R\hat n)\cdot\bx=\tau-\bm\cdot\bx$ only. Let two values $s_1,s_2$ have $\bm_1\neq\bm_2$. Choose $\bx$ with $(\bm_1-\bm_2)\cdot\bx=s_2-s_1$ and $\tau=s_1+\bm_1\cdot\bx=s_2+\bm_2\cdot\bx$. At this point $R$ would have
+two values. So $\bm$ is constant, and $R_0^{-1}R$ fixes $\hat n$. The rotations about $\hat n$ of $V^+$ lift to $e^{\varphi J/2}$, because $T\hat n$ is the bivector of the plane perpendicular to $\hat n$.
+\end{proof}
+\checks{of-6}
+Light that comes from different directions, without a singularity and without the hidden times, is not one varying octant. It is a sum of several. What remains is a plane wave with a free phase, the rotation of the two hidden times about the clock. \Cref{sec:matterclock} finds the same rotation as the electric charge of matter. If $\varphi$ is compensated by a potential, this potential is proportional to $d\varphi(s)$, without a field strength.
+
+If the hidden times are given up but singularities are allowed, \cref{of:thm:super} contains solutions $F(s)/(1+\bm'(s)\cdot\bx)$ of the ordinary wave equation, with $s=\tau-\bm(s)\cdot\bx$. Waves of this implicit type have been studied since Smirnov and Sobolev under the name of functionally invariant solutions \cite{Sobolev}.
+
+\subsection{A field without singularity}
+\begin{theorem}[The global octant field]\label{of:thm:cayley}
+Let $Y=1+|\by|^2$ and
+\begin{equation}\label{of:eq:cayley}
+G(\by)=\frac{(1-|\by|^2)\,1+2\by\by\T-2[\by\times]}{Y},
+\end{equation}
+the rotation about $\by$ by $-2\arctan|\by|$. Its spinor is $(b_0+\sum_ky_kb_k)/\sqrt Y$.
+\begin{enumerate}
+\item $\by=\bt+G(\by)\T\bx$ has exactly one solution for every $(\bt,\bx)$, and it is smooth. So \eqref{of:eq:cayley} defines an integrable octant field on all of $\R^{3,3}$.
+\item With $\bz=G(\by)\T\bx$,
+\[
+\det M=\Bigl(1-\frac{2\,\by\cdot\bz}{Y}\Bigr)^2+\frac{4|\bz|^2}{Y^2}>0 .
+\]
+For $\int|F|<\infty$ the wave $u=F/\det M$ is regular everywhere and carries a finite total $\int u\,d^3x$.
+\item At $\bt=0$ the solution is $\by=\bx$: every even octant with a turn of less than $180^\circ$ occurs at exactly one point of space, the vacuum octant at the origin, and the magnetic octants at infinity, $g_{\hat\bx}$ in the direction $\hat\bx$. At the equal clock the octant metric is definite inside the unit sphere, has the signature $(1,2)$ outside and loses rank on it.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $\by\mapsto\bt+G(\by)\T\bx$ is continuous and bounded, so it has a fixed point (Brouwer). Let $\by_1\ne\by_2$ be two of them. The quotient of the two unit spinors, taken as quaternions, has the vector part $\pm(\by_1-\by_2)\pm\by_1\times\by_2$ up to a positive factor. This is not zero, and it is the axis $\mathbf a$ of $G(\by_1)^{-1}G(\by_2)$, so
+$(G(\by_1)-G(\by_2))\mathbf a=0$. Hence $(\by_1-\by_2)\cdot\mathbf a=\bx\cdot(G(\by_1)-G(\by_2))\mathbf a=0$. But $(\by_1-\by_2)\cdot\mathbf a=\pm|\by_1-\by_2|^2$, a contradiction. Smoothness follows from (ii). (ii) Derivatives of a rotation are of the form $\partial_\bv(G\T)\bx=(L\bv)\times\bz$, here with $L=\frac2Y(1+[\by\times])$ up to the sign convention. So
+$M=1+[\bz\times]L$ and $\det M=1+\operatorname{tr}([\bz\times]L)+\bz\T\operatorname{adj}(L)\bz$, as the determinant of $[\bz\times]L$ is zero. The trace is $-4\,\by\cdot\bz/Y$, and $\operatorname{adj}(1+[\by\times])=1+\by\by\T-[\by\times]$ gives the last term $\frac4{Y^2}(|\bz|^2+(\by\cdot\bz)^2)$. It vanishes only for $\bz=0$, where the
+square is $1$. (iii) $G(\bx)\T\bx=\bx$. The octant metric is that of \cref{os:thm:metric} with $h=(1-|\bx|^2)/(1+|\bx|^2)$, and $G\to2\hat\bx\hat\bx\T-1$ at infinity.
+\end{proof}
+\checks{of-4}
+\begin{figure}[t]\centering
+\begin{tikzpicture}[>=Stealth,font=\small,scale=1.05]
+\shade[inner color=blue!35,outer color=blue!10] (0,0) circle (1.2);\fill[orange!15,even odd rule] (0,0) circle (1.2) (0,0) circle (2.5);
+\draw[very thick] (0,0) circle (1.2);\draw[dashed] (0,0) circle (2.5);\fill (0,0) circle (1.6pt);
+\node[anchor=west] at (3.0,1.55) {origin: vacuum octant, $R=1$};
+\node[anchor=west] at (3.0,0.8) {inside, turn below $90^\circ$: metric $(3,0)$};
+\node[anchor=west] at (3.0,0.05) {unit sphere, turn $90^\circ$: rank one};
+\node[anchor=west] at (3.0,-0.7) {outside, turn above $90^\circ$: metric $(1,2)$};
+\node[anchor=west] at (3.0,-1.45) {infinity: magnetic octants, turn $180^\circ$};
+\draw[gray,->] (2.95,1.55)--(0.08,0.06);\draw[gray,->] (2.95,0.8)--(0.75,0.45);\draw[gray,->] (2.95,0.05)--(1.24,0.02);\draw[gray,->] (2.95,-0.7)--(1.75,-0.6);\draw[gray,->] (2.95,-1.45)--(2.15,-1.28);
+\end{tikzpicture}
+\caption{The global field at $\bt=0$. Every rotation by less than $180^\circ$ occurs at exactly one point of space, the half turns only at infinity. The length unit is free: $\by\to\by/\ell$ gives a field of size $\ell$.}\label{fig:lump}
+\end{figure}
+\Cref{of:thm:one,of:thm:cayley} together say where the hidden times matter: with them a regular field of crossing directions exists, without them it does not.
+
+\subsection{Null electromagnetic fields are rounded octants}\label{sec:null}
+A field is null if $\bE\cdot\bB=0$ and $|\bE|=|\bB|$, that is $\lambda=0$.
+\begin{proposition}[Null fields are rotations]\label{of:prop:null}
+Choose the third time axis as the clock. The nonzero null fields correspond one to one to pairs of an amplitude $\varepsilon>0$ and a rotation $R\in SO(3)$:
+\[
+\bE=\varepsilon\,R\be_1,\qquad\bB=\varepsilon\,R\be_2,\qquad\bE\times\bB=\varepsilon^2R\be_3 .
+\]
+The clock goes to the direction of the energy flow, the two hidden times to the directions of $\bE$ and $\bB$. A duality rotation $\bE+i\bB\mapsto e^{i\alpha}(\bE+i\bB)$ is $R\mapsto R\,\rot(\be_3,-\alpha)$, a rotation of the two hidden times about the clock.
+\end{proposition}
+\begin{proof}
+$(\bE,\bB,\bE\times\bB/\varepsilon)/\varepsilon$ is a right-handed orthonormal frame exactly for null fields. $e^{i\alpha}(\be_1+i\be_2)=\rot(\be_3,-\alpha)(\be_1+i\be_2)$.
+\end{proof}
+\checks{of-7}
+So \emph{a null electromagnetic field is a rounded octant with an amplitude}. The energy flow is along $+R\be_3$. In $N_{R'}$ the clock moves along $-R'\be_3$; so the octant whose plane contains the light ray is the odd one, $R'=-R$. The rotation about the clock that acts on matter as the phase of the charge acts on light as duality. This is a correspondence of two actions of one rotation; it does not give light a charge.
+
+Now we use the global field with odd octants, $R'=-G$, in the four-plane of the clock $\be_3$, $\bt=\tau\be_3$. The rays are $\bx=G(\by)(\by+\tau\be_3)$, so
+\begin{equation}\label{of:eq:rays}
+\bx=\by+\tau\,\bm,\qquad\bm=G(\by)\be_3 .
+\end{equation}
+\begin{theorem}[The octant field solves Maxwell's equations]\label{of:thm:hopf}
+With $\by(\tau,\bx)$ from \eqref{of:eq:rays} the field
+\begin{equation}\label{of:eq:hopf}
+\bE+i\bB=\frac{G(\by)(\be_1+i\be_2)}{Y\,\bigl(Y+2\tau(y_3+i)\bigr)}
+\end{equation}
+satisfies Maxwell's equations in empty space, $\dv\bE=\dv\bB=0$, $\partial_\tau\bE=\curl\bB$, $\partial_\tau\bB=-\curl\bE$. It is null and regular everywhere. Its energy density is
+\[
+\tfrac12(|\bE|^2+|\bB|^2)=\frac{(1+|\by|^2)^{-4}}{\det M},
+\]
+the restriction to $\bt=\tau\be_3$ of the solution of $\Box u=0$ in \cref{of:thm:super} with $F=(1+|\by|^2)^{-4}$.
+\end{theorem}
+\begin{proof}
+\emph{Step 1: a solution.} Let $\be$ be a constant complex vector, $w=1+i\tau$, $N=w^2+|\bx|^2$ and
+\[
+\bp=(w^2-|\bx|^2)\,\be+2(\bx\cdot\be)\,\bx-2w\,\bx\times\be,\qquad\bff=\bp/N^3 .
+\]
+From $\dv\bp=6\,\bx\cdot\be$ and $\bx\cdot\bp=N\,\bx\cdot\be$ follows $\dv\bff=0$. Further $\partial_w\bp=2(w\be-\bx\times\be)$, $\curl\bp=2\,\partial_w\bp$, and $w\bp+\bx\times\bp=N(w\be-\bx\times\be)=\tfrac12N\,\partial_w\bp$. Hence
+\[
+\partial_w\bff+\curl\bff=\frac{3\,\partial_w\bp}{N^3}-\frac{6(w\bp+\bx\times\bp)}{N^4}=0 ,
+\]
+that is $\partial_\tau\bff=-i\curl\bff$, which are Maxwell's equations for $\bff=\bE+i\bB$. (The field is the constant field $\be$ after an inversion of the four-space with the coordinates $w,\bx$.)
+
+\emph{Step 2: it is \eqref{of:eq:hopf}.} Take $\be=\be_1+i\be_2$ and write vectors as imaginary quaternions, with a separate commuting $i$. With $Q=w-\bx$ and $\bar Q=w+\bx$ one has $\bp=Q\,\be\,\bar Q$. Let $Q_0=1-\by$. Then $Q_0\be'\bar Q_0=Y\,G(\by)\be'$ for every vector $\be'$. By \eqref{of:eq:rays}, since $G(\by)\by=\by$,
+$Q=Q_0+\tau(i-\bm)$, and $\bm=Q_0\be_3Q_0^{-1}$, $Q_0^{-1}=\bar Q_0/Y$ give $Q=Q_0\bigl(1+\tfrac\tau Y(i-\be_3)(1+\by)\bigr)$. Now $\be_3\be=-i\be$, and the part of $\by$ perpendicular to $\be_3$ gives $\by_\perp\be=(y_1+iy_2)(-1+i\be_3)$, which $(i-\be_3)$ annihilates. So $(i-\be_3)(1+\by)\be=(1-iy_3)\,2i\,\be=2(y_3+i)\be$, that is
+$Q\be=\mu\,Q_0\be$ with $\mu=1+2\tau(y_3+i)/Y$. Conjugation gives $\be\bar Q=\mu\,\be\bar Q_0$. Therefore $\bp=\mu^2Y\,G(\by)\be$. Finally $N=1+2i\tau-\tau^2+|\by+\tau\bm|^2=Y+2\tau(y_3+i)=Y\mu$, as $\by\cdot\bm=y_3$. So $\bff=G(\by)\be/(Y^2\mu)$.
+
+\emph{Step 3.} $\mu\neq0$, since its imaginary part vanishes only at $\tau=0$, where $\mu=1$. $G\be$ is null, and $|G\be|^2=2$, so the energy density is $Y^{-4}|\mu|^{-2}$. For the odd octants $\by$ and $\tau$ enter \cref{of:thm:cayley}(ii) with $\bz=\by+\tau\be_3$; inserting this gives $Y^2\det M=(1-|\by|^2-2\tau y_3)^2+4|\by+\tau\be_3|^2=Y^2+4\tau y_3Y+4\tau^2(1+y_3^2)=Y^2|\mu|^2$.
+\end{proof}
+\checks{of-8, of-9}
+This field is known. It is the electromagnetic knot of Ra\~nada, often called Hopfion \cite{IrvineBouwmeester,Kedia}; its rays \eqref{of:eq:rays} form the Robinson congruence, which is twisted and free of shear \cite{Robinson,Kedia}. A field whose three directions form a rotation at each point has also been studied as a texture with values in $SO(3)$, for a triad of polarised light by Wang and Fan \cite{WangFan}. What the octants add is a short description. At $\tau=0$ the directions of $\bE$, $\bB$ and the flow are the three columns of $G(\bx)$, with the common factor $(1+|\bx|^2)^{-2}$ for the fields. Space carries each octant once, and the three times are the three fields of directions. They are on an equal footing: each of the three time axes, taken as the clock, gives such a knot.
+\begin{corollary}[The octant along a ray]\label{of:cor:ray}
+Along each ray $\bE$ and $\bB$ turn about the ray, in total by $180^\circ$ from $\tau=-\infty$ to $\tau=\infty$. The octant of the field goes from some $R$ to $R\,\diag(-1,-1,1)$.
+\end{corollary}
+\begin{proof}
+$G(\by)$ is constant along the ray, and the phase of $1/\mu$ changes by $\pi$ in total, since $\mu=1+2\tau(y_3+i)/Y$ is a straight line in the complex plane that does not pass through $0$. Use \cref{of:prop:null}.
+\end{proof}
+So the step $\diag(-1,-1,1)$, which on the cube takes the corner $(+,+,+)$ to $(-,-,+)$, is what a ray of the knot does in its whole history. The field with its phase is integrable up to a rotation about the clock. That is the general case for light: for every null solution of Maxwell's equations in empty space the rays are straight and free of shear \cite{Robinson}, and the direction $R\be_3$ is carried along them, while $R$ itself may turn about it.
+
+There is no conflict with \cref{of:thm:one}. The electromagnetic field \eqref{of:eq:hopf} is a solution in the four directions of one clock and does not know the hidden times. The octant field that it is built on, continued to $\R^{3,3}$, does depend on them. The Dirac wave $u\,\psi_R$ of \cref{of:thm:super} and the field \eqref{of:eq:hopf} use the same rays, but they solve two different equations (\cref{os:prop:notmaxwell}).
+
+\subsection{Local rotations of the times}\label{sec:local}
+\begin{proposition}[The octant as a choice of frame]\label{of:prop:gauge}
+\begin{enumerate}
+\item Let $R$ be a field of even octants. There is exactly one local rotation $A$ of the three times that takes it to the vacuum octant at every point, $A=R$. In the turned frame the spinor derivative contains the connection of $R\T dR$, which has no curvature.
+\item With a general connection $\Omega$ for the rotations of the times and the covariant derivative $D$, a field with $D_{V_a}R=0$, $a=1,2,3$, exists on a given integrable family of planes only if the curvature of $\Omega$ vanishes on each plane, $\mathcal F(V_a,V_b)=0$.
+\item If this holds for the planes of all even octants at a point, then $\mathcal F=0$ there.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $A$ acts by $R\mapsto RA\T$ (\cref{os:thm:sphere}(iv)), and $RA\T=1$ has the solution $A=R$. (ii) $0=[D_{V_a},D_{V_b}]R$ is the action of $\mathcal F(V_a,V_b)$ on $R$, up to $D_{[V_a,V_b]}R=0$. The rotations act freely. (iii) The bivectors $V_a\wedge V_b$ of all even octants span all $15$ bivectors: their span is invariant under $\mathfrak{so}(3,3)$, whose adjoint
+representation is irreducible.
+\end{proof}
+\checks{of-10}
+So where local rotations of the times are a symmetry, as in the construction of \cite[Thm~8.14]{PartIII}, an octant field by itself means nothing. Something else has to be compared with it: the directions of space, a norm field on the spinors, or a second octant field. In electromagnetism the comparison is with space, since $R$ takes times to directions of space. Part (iii) shows a difference from four dimensions. There, a curvature that vanishes on all null planes of one chirality is self-dual and need not vanish, which is the starting point of Ward's construction of instantons. In $\R^{3,3}$ it has to vanish.

@@ -1,0 +1,119 @@
+\section{The linear equation: a box inside a sphere}\label{sec:eq}
+\subsection{Three equations and one}
+\begin{theorem}[Cube and sphere of the wave equation]\label{os:thm:wave}
+\begin{enumerate}
+\item A smooth function $u(\bt,\bx)$ on $\R^6$ satisfies the three equations $(\partial_{t_i}^2-\partial_{x_i}^2)u=0$, $i=1,2,3$, if and only if
+\begin{equation}\label{os:eq:eight}
+u(\bt,\bx)=\sum_{\sigma\in\{\pm1\}^3}F_\sigma(t_1+\sigma_1x_1,\;t_2+\sigma_2x_2,\;t_3+\sigma_3x_3)
+\end{equation}
+with smooth functions $F_\sigma$ of three variables. The $\sigma$ wave is constant along the octant plane $N_\sigma$.
+\item For every $R\in O(3)$ and every smooth $F$ on $\R^3$, the function $F(\bt+R\T\bx)$ satisfies the one equation $\Box u:=\sum_i(\partial_{t_i}^2-\partial_{x_i}^2)u=0$. It is constant along $N_R$.
+\item Conversely, let $u=\int d^3\omega\,\big\langle a(\bom,\hat\bk)\,e^{i(\bom\cdot\bt+|\bom|\hat\bk\cdot\bx)}\big\rangle_{\hat\bk\in S^2}$ be a superposition of plane waves of $\Box u=0$, with $a$ continuous
+of compact support. Then
+\[
+u(\bt,\bx)=\int_{SO(3)}F_R(\bt+R\T\bx)\,dR,\qquad F_R(\mathbf y)=\int a(\bom,R\hat\bom)\,e^{i\bom\cdot\mathbf y}\,d^3\omega ,
+\]
+with $dR$ the invariant measure of total mass one. The even rounded octants alone suffice, and so do the odd ones.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) In $\xi_i=t_i+x_i$, $\zeta_i=t_i-x_i$ the equations are $\partial_{\xi_i}\partial_{\zeta_i}u=0$. For one $i$, integration gives $u=u|_{\xi_i=0}+u|_{\zeta_i=0}-u|_{\xi_i=\zeta_i=0}$, a function without
+$\xi_i$ plus one without $\zeta_i$. Restricting to $\xi_i=0$ or $\zeta_i=0$ keeps the other two equations, so the step can be repeated for each $i$ and gives $2^3$ terms; the converse is
+immediate. Along $N_\sigma$, $x_i=-\sigma_it_i$ and $t_i+\sigma_ix_i=0$. (ii) With $\mathbf y=\bt+R\T\bx$, the Laplacian in $\bt$ and the one in $\bx$ are both $\Delta_{\mathbf y}F$, since $R$ is orthogonal; and
+$\bt+R\T(-R\bt)=0$. (iii) $\bom\cdot(\bt+R\T\bx)=\bom\cdot\bt+(R\bom)\cdot\bx$. For fixed $\bom\neq0$ the vector $R\hat\bom$ is uniformly distributed on the sphere when $R$ is on $SO(3)$, so the average over $R$ is the
+average over $\hat\bk$. For the odd ones replace $R$ by $-R$.
+\end{proof}
+\checks{os-3, os-4}
+\begin{figure}[t]\centering
+\begin{tikzpicture}[scale=1.75,>=Stealth,font=\small,
+ x={(0.95cm,-0.16cm)},y={(0.42cm,0.36cm)},z={(0cm,1cm)}]
+\shade[ball color=blue!12,opacity=.45] (0,0,0) circle (1.0cm);
+\draw[blue!50!black] (0,0,0) circle (1.0cm);
+\coordinate (ppp) at (.577,.577,.577);\coordinate (mpp) at (-.577,.577,.577);\coordinate (pmp) at (.577,-.577,.577);\coordinate (ppm) at (.577,.577,-.577);
+\coordinate (pmm) at (.577,-.577,-.577);\coordinate (mpm) at (-.577,.577,-.577);\coordinate (mmp) at (-.577,-.577,.577);\coordinate (mmm) at (-.577,-.577,-.577);
+\foreach \a/\b in {ppp/pmp,pmp/mmp,mmp/mpp,mpp/ppp,pmp/pmm,mmp/mmm,ppp/ppm,ppm/pmm,pmm/mmm} \draw[thick] (\a)--(\b);
+\foreach \a/\b in {mpp/mpm,mpm/ppm,mpm/mmm} \draw[thick,densely dotted] (\a)--(\b);
+\foreach \p in {ppp,pmm,mpm,mmp} \fill[blue!70!black] (\p) circle (1.3pt);
+\foreach \p in {mmm,mpp,pmp,ppm} \draw[fill=white,thick] (\p) circle (1.3pt);
+\node[align=left,anchor=west] at (1.55,0.25,0.62) {\textbf{Cube:} $k_i^2=\omega_i^2$ for each $i$.\\ Eight corners, eight waves $F_\sigma(t_i+\sigma_ix_i)$.};
+\node[align=left,anchor=west] at (1.55,0.25,-0.12) {\textbf{Sphere:} $k_1^2+k_2^2+k_3^2=\omega_1^2+\omega_2^2+\omega_3^2$.\\ Every point, waves $F_R(\bt+R\T\bx)$.};
+\node[align=left,anchor=west] at (1.55,0.25,-0.75) {\textcolor{blue!70!black}{$\bullet$} even octants (vacuum, $\bB$)\quad $\circ$ odd octants ($\bE$, full)};
+\end{tikzpicture}
+\caption{The wave vectors $\bk$ in space that belong to one frequency vector $\bom$ of the three times, drawn for $\bom$ along $(1,1,1)$. The three separate equations allow the corners of a box, the single
+equation allows the sphere through them. For $\bom$ along $(1,1,1)$ the box is a cube.}\label{os:fig:box}
+\end{figure}
+The eight functions are not unique: a part that does not depend on its first argument can be moved between two octants that differ only in the first sign. The cube carries eight functions of three variables, the sphere one function of three variables for every direction $\hat\bk$, that is a function of five variables. The symmetry changes as well.
+
+\begin{proposition}[Symmetry]\label{os:prop:symm}
+The connected group of linear isometries of $\eta$ that preserve the set of solutions of the three equations is the three-dimensional group of the clock boosts $e^{D_x}$, $x\in\R^3$. The connected group of
+linear isometries that preserve $\Box u=0$ is all of $SO_0(3,3)$, of dimension $15$.
+\end{proposition}
+\begin{proof}
+The plane waves that solve the three equations have the covectors $k_i=\pm\omega_i$. A quadratic form that vanishes on all of them, for every choice of the signs, is a combination of the forms $p_i=\omega_i^2-k_i^2$. So such an isometry preserves the span of the $p_i$. The elements of rank two in this span are the multiples of the $p_i$, so a connected group preserves each line $\R p_i$, hence each of the
+planes $(t_i,x_i)$, and there it is a boost. These are the $e^{D_x}$, because $D_xe_i=-x_ie_{i+3}$ and $D_xe_{i+3}=-x_ie_i$.
+\end{proof}
+The same solutions $F(\bt+R\T\bx)$ with $R$ fixed appear, for complex coordinates, in the twistor description of the wave equation \cite{HughstonMason,BerkovitsCherkis}. What matters here is the comparison of the two sets of planes.
+
+\subsection{One clock needs the sphere}
+\begin{corollary}[Waves with one clock]\label{os:cor:oneclock}
+Let a wave have the frequency vector $\bom=\omega\hat n$, that is, let it depend on the times through the clock $\hat n$ only.
+\begin{enumerate}
+\item The three equations allow the wave vectors $\bk=\omega(\pm n_1,\pm n_2,\pm n_3)$ only: for $\hat n=e_1$ two, along one line; for the symmetric clock $\hat n=(1,1,1)/\sqrt3$ the eight diagonals of the cube; for no clock more
+than eight.
+\item The single equation allows $\bk=\omega\hat\bk$ for every direction $\hat\bk$. This is the dispersion relation of light in the four-plane of the clock.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+$k_i^2=\omega^2n_i^2$ for each $i$, against $|\bk|^2=\omega^2$.
+\end{proof}
+Light travels in every direction of space. So if a wave depends on a single clock, the three separate equations cannot be its law; only the sphere has the wave directions of ordinary light. This is a statement about wave vectors, not yet about polarisations.
+
+\subsection{Octants as polarisations}
+\begin{theorem}[An octant is the polarisation of a wave]\label{os:thm:dirac}
+Let $\mathcal D=\sum_i(e_i\partial_{t_i}-e_{i+3}\partial_{x_i})$, so $\mathcal D^2=\Box$.
+\begin{enumerate}
+\item $e_i\partial_{t_i}-e_{i+3}\partial_{x_i}=e_i(\partial_{t_i}-\omega_i\partial_{x_i})$. A spinor field satisfies the three equations $(e_i\partial_{t_i}-e_{i+3}\partial_{x_i})\chi=0$ if and only if $\chi=\sum_\sigma F_\sigma(t_i+\sigma_ix_i)\,|\sigma\rangle$ with $|\sigma\rangle$ the octant $\sigma$.
+\item For every $R\in O(3)$, with $\psi_R$ the spinor annihilated by $N_R$, and every smooth $F$, the field $F(\bt+R\T\bx)\,\psi_R$ satisfies $\mathcal D\chi=0$. Every plane-wave solution of $\mathcal D\chi=0$ is a sum of
+such fields.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $\omega_i=e_ie_{i+3}$ and $e_i^2=1$ give $e_{i+3}=e_i\omega_i$. On the octant $\sigma$ the operator is $\partial_{t_i}-\sigma_i\partial_{x_i}$, which vanishes for all $i$ exactly on functions of the $t_i+\sigma_ix_i$. (ii) $\mathcal D$ applied to $F$ is the vector
+with $\bt$ part $\nabla F$ and $\bs$ part $-R\nabla F$, an element of $N_R$, and $N_R\psi_R=0$. For a null vector $p=(\bom,-\bk)\neq0$, $\ker p$ has dimension four, two in each chirality. The $R\in SO(3)$ with $R\bom=\bk$ form a circle, and by \cref{os:thm:sphere} their spinors
+form a great circle in $M$, which spans the two dimensions; the same holds in $M^*$ with $-R$. For $p=0$ the constant spinors are spanned by the corners.
+\end{proof}
+\checks{os-3}
+On the cube, part (i) is the shortest description of an octant: it is the spinor that a wave moving with the signs $\sigma$ carries. On the sphere the sign triple becomes the rotation that takes the frequency vector to the wave vector. ``Polarisation'' refers to the spinor of the Dirac equation of $\R^{3,3}$. This is not the polarisation of light.
+
+\begin{proposition}[The Dirac equation of $\R^{3,3}$ is not Maxwell's equation]\label{os:prop:notmaxwell}
+Put $\bE$ and $\bB$ directly on their octants, $\chi=\psi(\bE,\bB)$ as in \cref{eq:fieldspinor}, and let $\chi e^{i\omega(\mathbf n\cdot\bt+\hat\bk\cdot\bx)}$ with unit vectors $\mathbf n,\hat\bk$ and $\omega\ne0$ satisfy $\mathcal D\chi=0$. Then
+\[
+(\mathbf n+\hat\bk)\cdot\bE=0,\quad(\mathbf n-\hat\bk)\times\bE=0,\quad(\mathbf n+\hat\bk)\times\bB=0,\quad(\mathbf n-\hat\bk)\cdot\bB=0 .
+\]
+For $\hat\bk\neq\pm\mathbf n$ no nonzero solution is transverse, $\bE\cdot\hat\bk=\bB\cdot\hat\bk=0$. For $\hat\bk=\pm\mathbf n$ one of the two fields has to vanish if both are transverse. So no wave with $\bB=\pm\hat\bk\times\bE\ne0$, $\bE\cdot\hat\bk=0$, is a solution.
+\end{proposition}
+\begin{proof}
+With $a^\pm_i$, $\sum_i(n_ie_i-\hat k_ie_{i+3})=\sum_i\bigl((n_i-\hat k_i)a^+_i+(n_i+\hat k_i)a^-_i\bigr)$. The $a^+$ multiply and the $a^-$ contract in the exterior algebra of the octants. $\bE$ has degree one and $\bB$ degree two, so the results have the degrees $0,2$ and $1,3$, and vanish one by one. If $\hat\bk\ne\pm\mathbf n$, then $\bE\parallel\mathbf n-\hat\bk$ and
+$\bB\parallel\mathbf n+\hat\bk$, and $\hat\bk\cdot(\mathbf n\mp\hat\bk)=\mathbf n\cdot\hat\bk\mp1\ne0$. For $\hat\bk=\mathbf n$ the third equation gives $\bB\parallel\mathbf n$, for $\hat\bk=-\mathbf n$ the second gives $\bE\parallel\mathbf n$.
+\end{proof}
+\checks{os-13}
+Maxwell's equation on the octants \cite[Thm~3.53]{PartI} has a different operator, $\partial_\tau-D$ with $D=\sum_ie_i\partial_i$ the derivative in space. Both act on the same eight-dimensional module, and both lead to a wave equation, $\mathcal D^2=\Box$ and $(\partial_\tau+D)(\partial_\tau-D)=\partial_\tau^2-\Delta$, but they are not the same equation. Other maps of the field into the spinors are not covered by the proposition.
+
+\subsection{Two radii instead of three pairs}
+The word ``round'' can also be taken literally, as spherical coordinates $\bt=s\,\hat\bt$ and $\bx=\rho\,\hat\bx$ in each triple.
+\begin{proposition}[Two radii instead of three pairs]\label{os:prop:radii}
+\begin{enumerate}
+\item If $u$ depends on the radii only and $U=s\rho\,u$, then $\Box u=0$ is $U_{ss}=U_{\rho\rho}$. Angular momenta $l$ in the times and $l'$ in space add $-\frac{l(l+1)}{s^2}U$ on the left and $-\frac{l'(l'+1)}{\rho^2}U$ on the right.
+\item $N_R$ is the set of points with $\rho=s$ and $\hat\bx=-R\,\hat\bt$: a rounded octant is an isometry between the sphere of time directions and the sphere of space directions. The eight octants are the isometries that map each axis to the axis with the same index.
+\item Let $F(\mathbf y)=f(|\mathbf y|)$ with $f$ continuous, and $\Phi'(r)=r\,f(|r|)$. Then
+\[
+\big\langle F(\bt+R\T\bx)\big\rangle_{R\in SO(3)}=\frac{\Phi(s+\rho)-\Phi(s-\rho)}{2s\rho}.
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $\Delta u=\frac1r\partial_r^2(ru)-\frac{l(l+1)}{r^2}u$ in three dimensions. (ii) $|R\bt|=|\bt|$, and an orthogonal matrix that preserves the three axes one by one is diagonal. (iii) $r=|\bt+R\T\bx|$ satisfies $r^2=s^2+\rho^2+2s\rho c$ with $c$
+uniform on $[-1,1]$, so the average is $\frac1{2s\rho}\int_{|s-\rho|}^{s+\rho}rf(r)\,dr$. $\Phi$ is even because $rf(|r|)$ is odd. For $s=0$ or $\rho=0$ the limit is meant.
+\end{proof}
+\checks{os-12}
+The eight waves in $t_i\pm x_i$ have become two waves in $s\pm\rho$. This is d'Alembert's solution once more, now for the one pair of radii.

@@ -1,0 +1,173 @@
+\section{A general field is a pair of octants}\label{sec:pair}
+\subsection{Light part and clock part}
+A null field has one octant. A field that is not null has two, if it has a flow of energy. Recall $\bff=\bE+i\bB$ and $\bff\cdot\bff=|\bE|^2-|\bB|^2+2i\,\bE\cdot\bB$; the dot is always the product without complex conjugation.
+\begin{theorem}[Light part and clock part]\label{oc:thm:pair}
+Let $\bff\neq0$ and let $\lambda=a+ib$ be a root of $\lambda^2=\bff\cdot\bff$.
+\begin{enumerate}
+\item There is exactly one unit vector $\bk$ with $\bff=\lambda\bk+\bg$, $\bk\cdot\bg=0$ and $\bk\times\bg=-i\bg$. It is
+\begin{equation}\label{oc:eq:k}
+\bk=\frac{\bS+a\bE+b\bB}{u+\frac12|\lambda|^2}.
+\end{equation}
+\item If $\bS\neq0$, there are exactly one $\varepsilon>0$ and one $R\in SO(3)$ with
+\begin{equation}\label{oc:eq:pair}
+\bff=R\,\bigl[\varepsilon(\be_1+i\be_2)+\lambda\be_3\bigr],\qquad R\be_3=\bk,\qquad u=\varepsilon^2+\tfrac12|\lambda|^2 .
+\end{equation}
+\item Let $\bS\ne0$, and let $R_+$ and $R_-$ belong to $\lambda\ne0$ and $-\lambda$. Both have the same $\varepsilon$, and
+\[
+R_-=R_+\,\rot(\bc,\theta),\qquad\tan\frac\theta2=\frac{|\lambda|}\varepsilon,\qquad\bc=\frac{(b,-a,0)}{|\lambda|} .
+\]
+The axis $\bc$ is a hidden time. $R_+\bc=R_-\bc$ is the direction of $b\bE-a\bB$, and $\theta$ is the angle between the two light directions $\bk_+$ and $\bk_-$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) \emph{Uniqueness.} $\bg$ is null and perpendicular to $\bk$, so $\bg=\varepsilon(\bp+i\mathbf q)$ with a right-handed orthonormal frame $\bp,\mathbf q,\bk$, or $\bg=0$. Then $\bE=\varepsilon\bp+a\bk$, $\bB=\varepsilon\mathbf q+b\bk$, $u=\varepsilon^2+\frac12|\lambda|^2$ and
+$\bS=\varepsilon^2\bk-\varepsilon a\bp-\varepsilon b\mathbf q$. So $\bS+a\bE+b\bB=(\varepsilon^2+|\lambda|^2)\bk$. \emph{Existence.} Let $N=u+\frac12|\lambda|^2$ and define $\bk$ by \eqref{oc:eq:k}. From $a^2-b^2=|\bE|^2-|\bB|^2$ and $ab=\bE\cdot\bB$ follow $|\bE|^2=u+\frac12(a^2-b^2)$, $|\bB|^2=u-\frac12(a^2-b^2)$,
+$|\bS|^2=u^2-\frac14|\lambda|^4$ and $|a\bE+b\bB|^2=u|\lambda|^2+\frac12|\lambda|^4$. As $\bS$ is perpendicular to both fields, $|\bk|^2N^2=(u+\frac12|\lambda|^2)^2=N^2$. Further $N\bk\cdot\bE=a|\bE|^2+b\,\bE\cdot\bB=a(|\bE|^2+b^2)=aN$ and likewise $\bk\cdot\bB=b$. So $\bg=\bff-\lambda\bk$ is perpendicular to $\bk$, and
+$\bg\cdot\bg=\lambda^2-2\lambda^2+\lambda^2=0$. Hence $\bk\times\bg=\mp i\bg$, and the sign is the upper one, because $\bk\cdot(\operatorname{Re}\bg\times\operatorname{Im}\bg)=\bk\cdot\bS=|\bS|^2/N\ge0$.
+(ii) $|\bS|^2=u^2-\frac14|\lambda|^4$ is positive iff $\varepsilon^2=u-\frac12|\lambda|^2$ is. Then $R$ has the columns $\bp,\mathbf q,\bk$.
+(iii) $\varepsilon$ depends on $|\lambda|$ only. $R_+^{-1}R_-$ takes $(\varepsilon,0,-a)$ to $(\varepsilon,0,a)$ and $(0,\varepsilon,-b)$ to $(0,\varepsilon,b)$. With the unit vector $\mathbf d=(a,b,0)/|\lambda|\perp\bc$, both pairs have equal $\bc$ components, and in the plane of $\mathbf d$ and $\be_3$ they are the multiples
+$a/|\lambda|$ and $b/|\lambda|$ of $(\varepsilon,-|\lambda|)\mapsto(\varepsilon,|\lambda|)$. This is the rotation by $\theta$ about $\mathbf d\times\be_3=\bc$. Finally $R_+(b\varepsilon,-a\varepsilon,0)=b\bE-a\bB$.
+\end{proof}
+\checks{oc-1, oc-2}
+In words: \emph{the light part of a field lies in the images of the two hidden times, the rest in the image of the clock.} A null field has $\lambda=0$ and one octant, as in \cref{of:prop:null}. The six numbers of a general field are the three of $R_+$, the amplitude $\varepsilon$, the angle $\theta$ and the position of $\bc$ in the plane of the hidden times. A duality rotation turns $\bc$ and $R_\pm$ about the clock and leaves $\theta$. In $\R^{3,3}$ the two null planes $N_{R_+}$ and $N_{R_-}$ meet in one line, spanned by the hidden time $\bc$ and its image. The $\bk_\pm$ are the two principal null directions of the field, which are well known \cite{PenroseRindler}, and that every field is composed of two light fields along these directions is also known \cite{Coll}.
+
+\begin{proposition}[What the angle means]\label{oc:prop:angle}
+Let $\bS\neq0$, $\lambda\neq0$.
+\begin{enumerate}
+\item $\bS$ points along the bisector of $\bk_+$ and $\bk_-$, and $|\bS|=\varepsilon^2/\cos\frac\theta2$.
+\item An observer who moves along the bisector with the speed $\cos\frac\theta2$ sees no energy flow. For this observer the two light directions are opposite, $\theta=180^\circ$; as $\varepsilon=0$, the frames across them, and with them the octants, are not determined.
+\item $u^2-|\bS|^2=\frac14|\lambda|^4$, the same for all observers.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) By \eqref{oc:eq:k}, $\bk_++\bk_-=2\bS/N$; and $\bS=R_+(-\varepsilon a,-\varepsilon b,\varepsilon^2)$ has the length $\varepsilon\sqrt{\varepsilon^2+|\lambda|^2}$. (iii) was shown in the proof of \cref{oc:thm:pair}. (ii) The speed $\beta$ in the direction of $\bS$ that removes the flow is given by $2\beta/(1+\beta^2)=|\bS|/u$, and
+with $\beta=\cos\frac\theta2$ both sides are $2\varepsilon^2/(\beta\,(2\varepsilon^2+|\lambda|^2))$, since $|\lambda|^2=\varepsilon^2(1-\beta^2)/\beta^2$. Without flow, $\bk_+=-\bk_-$ by \eqref{oc:eq:k}.
+\end{proof}
+\checks{oc-3}
+So $\theta$ depends on the observer, as every octant with a clock does. Whether it is zero does not: \emph{$\theta=0$ means light, for all observers}. This resembles a particle: a field with $\lambda\neq0$ has a rest observer, light has none, and $\frac12|\lambda|^2$ plays the role of the rest mass, here a density of energy.
+\begin{remark}[Another pair]
+If $\bS\neq0$, $\bff$ is also the sum of two null fields with \emph{opposite} light directions $\pm\hat{\bS}$ in exactly one way, $\bff_{1,2}=\frac12(\bff\pm i\,\hat{\bS}\times\bff)$. Their amplitudes satisfy $2\varepsilon_1\varepsilon_2=\frac12|\lambda|^2$ and $\varepsilon_1^2-\varepsilon_2^2=|\bS|$, and their two octants always differ by a half turn about a hidden time. For the field of a charge the pair of \cref{oc:thm:pair} is the useful one, because one of its directions is the light ray.
+\end{remark}
+
+\subsection{The field of a moving charge}\label{sec:charge}
+A charge $e$ moves on a worldline $\bz(s)$ with the velocity $\bv$, $|\bv|<1$, and the acceleration $\ba$. The light that arrives at $(\tau,\bx)$ left it at the retarded time $s$, $\bx=\bz(s)+r\bn$ with $r=\tau-s$ and $|\bn|=1$. All quantities of the charge are taken at $s$. Put $\kappa=1-\bn\cdot\bv$, $\gamma=(1-|\bv|^2)^{-1/2}$ and $\varrho=\gamma r\kappa$, the distance in the rest frame of the charge. The field is that of Li\'enard and Wiechert \cite{Jackson}, in Heaviside--Lorentz units
+\begin{equation}\label{oc:eq:lw}
+\bE=\frac e{4\pi}\Bigl[\frac{\bn-\bv}{\gamma^2\kappa^3r^2}+\frac{\bn\times((\bn-\bv)\times\ba)}{\kappa^3r}\Bigr],\qquad\bB=\bn\times\bE .
+\end{equation}
+$\bE_T$ is the part of $\bE$ perpendicular to $\bn$.
+\begin{theorem}[The octants of a charge]\label{oc:thm:charge}
+\begin{enumerate}
+\item For the root $\lambda=e/4\pi\varrho^2$ the light direction is the ray from the charge, $\bk_+=\bn$, and
+\[
+\bE+i\bB=\frac e{4\pi\varrho^2}\,\bn+(\bE_T+i\,\bn\times\bE_T).
+\]
+Where $\bE_T\ne0$, the octant $R_+$ takes the clock to $\bn$ and the hidden times to the directions of $\bE_T$ and $\bB$.
+\item The angle of the pair is given by $\tan\frac\theta2=\dfrac{|e|}{4\pi\varrho^2|\bE_T|}$, or $\cos\frac\theta2=\dfrac{|\bB|}{|\bE|}$. The common direction of the two octants is that of $\bB$.
+\item $R_\pm$ and $\theta$ do not depend on the size of the charge. The change $e\to-e$ is a half turn about the clock, $R_\pm\to R_\pm\diag(-1,-1,1)$.
+\item If the charge is momentarily at rest at the time $s$, $\tan\dfrac\theta2=\dfrac1{r\,|\ba|\sin\alpha}$, with the angle $\alpha$ between $\ba$ and $\bn$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) From \eqref{oc:eq:lw}, $\bn\cdot\bE=\frac e{4\pi}\kappa/(\gamma^2\kappa^3r^2)=e/4\pi\varrho^2$ and $\bn\cdot\bB=0$. $\bg=\bE_T+i\,\bn\times\bE_T$ satisfies $\bn\times\bg=-i\bg$. So $\bff\cdot\bff=(\bn\cdot\bE)^2$, and \cref{oc:thm:pair}(i) says that $\bn$ is the only direction. (ii) $\varepsilon=|\bE_T|=|\bB|$, $|\bE|^2=\varepsilon^2+\lambda^2$, and $b=0$ gives $\bc=\mp\be_2$.
+(iii) $\bE_T$ and $\lambda$ are proportional to $e$. For $-e$ the root that belongs to $\bn$ is $-|\lambda|$, and $\bE_T$, $\bB$ change sign. (iv) For $\bv=0$, $\bE_T=-e\,\ba_T/4\pi r$ and $\varrho=r$.
+\end{proof}
+\checks{oc-4}
+Two parts of this are known: that the invariants of the field of a charge in any motion are those of a Coulomb field at the distance $\varrho$, and that there are observers everywhere for whom it is purely electric \cite{Mitskievich}.
+\emph{The charge is visible in the octants as the angle between two of them.} Light alone would have $\theta=0$. The angle shows that there is a charge, where its light comes from and how it is accelerated. It does not show how strong it is; the strength is in the amplitudes.
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[>=Stealth,font=\small]
+\fill[blue!12] (-1.35,-2.1) rectangle (1.35,2.1);\fill[orange!18] (1.35,-2.1) rectangle (5.2,2.1);\fill[orange!18] (-1.35,-2.1) rectangle (-3.2,2.1);
+\draw[dashed] (0,-2.3)--(0,2.45) node[above]{axis of $\ba$: no octant};\draw[thick] (1.35,-2.1)--(1.35,2.1);\draw[thick] (-1.35,-2.1)--(-1.35,2.1);\fill (0,0) circle (2.2pt);
+\draw[very thick,->] (0,0)--(0,0.8) node[right]{$\ba$};\draw[gray,->] (0,0)--(4.7,1.55);\node[gray] at (4.95,1.72) {$\bn$};
+\draw[<->] (0,-1.75)--(1.35,-1.75);\node[anchor=north] at (0.7,-2.1) {$1/|\ba|$};
+\node[align=center] at (0.62,-0.75) {$\theta>90^\circ$};\node[align=center] at (3.3,-0.75) {$\theta<90^\circ$};
+\foreach \x/\y/\t in {0.55/0.18/67.8,2.1/0.69/32.7,3.9/1.29/19.1}{\draw[blue,thick,->] (\x,\y)--++(18.3:0.55);\draw[red!80!black,thick,->] (\x,\y)--++({18.3+2*\t}:0.55);}
+\end{tikzpicture}
+\caption{The two light directions around a charge that is at rest when it emits the light, in a plane through $\ba$. Blue: $\bk_+=\bn$, the ray from the charge. Red: $\bk_-$. The angle between them is $\theta$. It is $90^\circ$ on the cylinder at the distance $1/|\ba|$ (in usual units $c^2/|\ba|$) from the axis.}\label{fig:pair}
+\end{figure}
+The value $\theta=90^\circ$ is reached on a cylinder around the direction of the acceleration at the distance $c^2/|\ba|$ (\cref{fig:pair}). Inside, the Coulomb part is the larger one, outside the light part. A charge at rest without acceleration has $\bE_T=0$: there are two opposite light directions, outward and inward, and no preferred directions for the hidden times.
+
+\begin{proposition}[Along a ray]\label{oc:prop:ray}
+On the ray from the event $(s,\bz(s))$ in the direction $\bn$ the octant $R_+$ turns about the clock only. $\bE_T$ goes monotonically from the direction of $-e\,\bv_T$ near the charge to the direction of the acceleration field far away, by less than $180^\circ$ unless the two are opposite. If the charge is at rest at the time $s$, $R_+$ is constant along the ray. $\theta$ decreases to zero like $1/r$ if the acceleration field does not vanish
+in the direction $\bn$.
+\end{proposition}
+\begin{proof}
+By \eqref{oc:eq:lw}, $r^2\bE_T=\mathbf A_1+r\mathbf A_2$ with fixed vectors perpendicular to $\bn$, $\mathbf A_1$ a positive multiple of $-e\bv_T$. This is a half line. $\lambda r^2$ is constant, so $\tan\frac\theta2=|\lambda|r^2/|\mathbf A_1+r\mathbf A_2|$.
+\end{proof}
+\checks{oc-6}
+If $\mathbf A_1$ and $\mathbf A_2$ are exactly opposite, $\bE_T$ passes through zero once and jumps. This and the knot of light have the same extreme value, a half turn (\cref{of:cor:ray}). The second direction $\bk_-$ behaves differently: for uniform motion it is the light that converges onto the charge, and its rays are straight; for an accelerated charge they are in general not (check oc-10).
+
+\subsection{Gauss's law}\label{sec:gauss}
+\begin{theorem}[The clock part carries the charge]\label{oc:thm:gauss}
+\begin{enumerate}
+\item On the light sphere of an event of the worldline, $|\bx-\bz(s)|=r$ at the time $s+r$, only the clock part has a flux, and $\oint\lambda\,dA=e$. Equal solid angles in the rest frame of the charge carry equal parts of $e$.
+\item Let $\bff=\lambda\bk+\bg$ be any solution of Maxwell's equations in empty space, decomposed as in \cref{oc:thm:pair}, whose direction $\bk$ is constant along its own light rays, $(\partial_\tau+\bk\cdot\nabla)\bk=0$. Then
+\begin{equation}\label{oc:eq:transport}
+\partial_\tau\lambda+\dv(\lambda\bk)=-i\lambda\,(\bk\cdot\curl\bk),\qquad\text{so}\quad\partial_\tau|\lambda|+\dv(|\lambda|\,\bk)=0 .
+\end{equation}
+\item Outside the worldline of a charge in any motion, $\partial_\tau\lambda+\dv(\lambda\bn)=0$ for $\lambda=e/4\pi\varrho^2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $\bn$ is the normal of the sphere. $\lambda r^2=e/4\pi\gamma^2\kappa^2$, and $d\Omega/\gamma^2\kappa^2$ is the solid angle in the rest frame (aberration). (ii) Let $D=\partial_\tau+\bk\cdot\nabla$. We take the product of $\partial_\tau\bff=-i\curl\bff$ with $\bk$. On the left $\bk\cdot\partial_\tau\bff=\partial_\tau\lambda-\bg\cdot\partial_\tau\bk$. On the right $\bk\cdot\curl(\lambda\bk)=\lambda\,\bk\cdot\curl\bk$, and
+the divergence of $\bk\times\bg=-i\bg$ gives $\bk\cdot\curl\bg=\bg\cdot\curl\bk+i\dv\bg=\bg\cdot\curl\bk-i\dv(\lambda\bk)$. Together
+\[
+\partial_\tau\lambda+\dv(\lambda\bk)=-i\lambda\,\bk\cdot\curl\bk+\bg\cdot(\partial_\tau\bk-i\curl\bk).
+\]
+$D\bk=0$ and $|\bk|=1$ give $\partial_\tau\bk=-(\bk\cdot\nabla)\bk=\bk\times\curl\bk$, and $\bg\cdot(\bk\times\curl\bk)=(\bg\times\bk)\cdot\curl\bk=i\bg\cdot\curl\bk$. The last term is zero. For $|\lambda|$ divide by $\lambda$ and take the real part. (iii) $\bk=\bn$ is constant along the rays and is the gradient of $r$ at fixed $s$; more precisely
+$\bn=-\nabla s/\partial_\tau s$, so $\bn\cdot\curl\bn=0$.
+\end{proof}
+\checks{oc-5, oc-7}
+So the clock part behaves as the density of a gas of particles that move with the speed of light along the rays, as in \cref{of:thm:super}. For a charge the gas starts on the worldline. Where the rays are twisted, $\bk\cdot\curl\bk\neq0$, the phase of $\lambda$ changes as well, that is, the common direction $\bc$ turns in the plane of the hidden times.
+
+\begin{theorem}[The rays of a charge in $\R^{3,3}$]\label{oc:thm:lift}
+Let $R(s,\bn)$ be smooth rotations with $R\be_3=\bn$, for the events of the worldline and for $\bn$ in an open set of directions. Then the odd octants $R'=-R$ are an integrable octant field near the points $\bt=\tau\be_3$, $\bx=\bz(s)+r\bn$, $r=\tau-s>0$. Its null planes have the labels $\by=s\be_3+{R'}\T\bz(s)$ and all pass through the event $(s\be_3,\bz(s))$ of the charge. For
+every smooth $F(s,\bn)$ the density
+\[
+\frac{F(s,\bn)}{r^2\kappa}
+\]
+is the restriction to $\bt=\tau\be_3$ of a solution of $\Box u=0$ in $\R^{3,3}$. The clock part $\lambda=e/4\pi\varrho^2$ is of this form, with $F=e/4\pi\gamma^2\kappa$.
+\end{theorem}
+\begin{proof}
+A point $(\bt,\bx)$ lies on the plane of $(s,\bn)$ iff $\Phi:=\bt-s\be_3+{R'}\T(\bx-\bz(s))=0$, which holds for the given points because ${R'}\T\bn=-\be_3$. There, $\partial_s\Phi=-\be_3-{R'}\T\bv$, whose third component is $-(1-\bn\cdot\bv)=-\kappa$ (the derivative of ${R'}\T$ at fixed $\bn$ does not contribute, as ${R'}\T\bn$ is constant), and a change $\delta\bn$ gives $r\,\delta({R'}\T)\bn=-r{R'}\T\delta\bn$, perpendicular
+to $\be_3$ and of length $r|\delta\bn|$. The determinant is $\pm r^2\kappa\neq0$, so $s$ and $\bn$ are smooth functions near these points, constant along the planes. By \cref{of:thm:kerr} the field is integrable. The density is the superposition of the plane waves $F\,\delta^3(\Phi)$, as in the proof of \cref{of:thm:super}.
+\end{proof}
+\checks{oc-8}
+So \emph{a charge is an event where the octants of all directions come together}. By \cref{of:thm:kerr} planes of a smooth field cannot meet, so the field is singular there, as expected.
+
+\begin{proposition}[No smooth octant field around a charge]\label{oc:prop:index}
+There is no continuous choice of $R(\bn)$ with $R\be_3=\bn$ for all directions $\bn$. For the field of a charge there is, on each light sphere, at least one direction with $\bB=0$, where the octant is not defined. If these directions are isolated, their indices add up to $2$. This holds for every charge and every motion.
+\end{proposition}
+\begin{proof}
+$R\be_1$ would be a tangent field of the sphere without zeros. $\bE_T$ is a continuous tangent field on the sphere, so it has a zero, and the theorem of Poincar\'e and Hopf gives the sum. $|\bB|=|\bE_T|$.
+\end{proof}
+\checks{oc-5}
+For a charge at rest with an acceleration the two directions are $\pm\ba$, each of index one. It is the reason why no antenna sends linearly polarised light in all directions \cite{Matzner}. The number $2$ comes from the fact that light goes out in all directions. It is not the electric charge, and it is not a magnetic charge.
+
+\begin{proposition}[The angle is invariant]\label{oc:prop:inv}
+A local rotation $A$ of the times takes $R_+$ and $R_-$ to $R_+A\T$ and $R_-A\T$. It can make $R_+=1$ at every point where the pair is defined. The angle $\theta$ of $R_+\T R_-$ does not change.
+\end{proposition}
+\begin{proof}
+$(R_+A\T)\T R_-A\T=A\,(R_+\T R_-)\,A\T$ is a rotation by the same angle.
+\end{proof}
+\checks{oc-9}
+So there is an invariant statement: \emph{light can be turned to the vacuum octant by a choice of the times, the field of a charge cannot; a rotation by $\theta$ is left over.} The rotation $A$ also turns the clock vector, and the angle still depends on the observer in the sense of \cref{oc:prop:angle}.
+
+\subsection{A charge with twisted rays}\label{sec:twist}
+In \eqref{oc:eq:transport} the phase of $\lambda$ is constant along the rays for every point charge. The simplest field where it is not is the Coulomb field of a charge at an imaginary place,
+\[
+\bff=\frac e{4\pi}\,\frac{\bx-i\ba}{\bigl((\bx-i\ba)^2\bigr)^{3/2}},\qquad\lambda=\frac e{4\pi\,(\bx-i\ba)^2},
+\]
+with a constant vector $\ba$ (here not an acceleration). It is the electromagnetic field of the rotating charged black hole without its gravity \cite{LyndenBell}. It solves the static equations outside the ring $|\bx|=|\ba|$, $\bx\perp\ba$, and has the charge $e$ and the magnetic moment $e\ba$.
+\begin{proposition}[The ring exchanges the two octants]\label{oc:prop:ring}
+$\lambda$ is single-valued. On a closed path once around the ring $\bff$ changes its sign, and the two light directions of \cref{oc:thm:pair} are exchanged, $\bk_+\leftrightarrow\bk_-$.
+\end{proposition}
+\begin{proof}
+$(\bx-i\ba)^2=|\bx|^2-|\ba|^2-2i\,\ba\cdot\bx$ vanishes on the ring and goes once around zero on the path, so its root changes sign, and so does $\bff$. $\lambda$ contains the square only. For $-\bff$ and the unchanged $\lambda$, \eqref{oc:eq:k} gives the direction that $\bff$ has for $-\lambda$.
+\end{proof}
+\checks{oc-7, oc-11}
+The rays of $\bk_+$ are straight and twisted. For the point charge, which is the limit $\ba\to0$, the two octants are the outgoing and the incoming light; for the ring they are two sheets of one field. Newman showed that the fields with a straight, shear-free light direction and $\lambda\ne0$ belong to charges on worldlines in complex space \cite{Newman}.
+\begin{remark}[The knot of light and a charge at the speed of light]
+Give the knot of light of \cref{of:thm:hopf} a size $\ell$ in place of one. For $\ell\to0$ its rays become $\bx=\by+\tau\bm$ with $\bm=2\hat\by\hat y_3-\be_3$. All with $y_3\neq0$ meet the line $\bx=-\tau\be_3$, at $\tau=-|\by|/2\hat y_3$. These are the light rays of a point that moves with the speed of light. So the regular octant field is the smooth version of \cref{oc:thm:lift} for a light-like worldline (check oc-12). The field on the rays is still a pure light field, without a clock part and without a charge.
+\end{remark}

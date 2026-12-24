@@ -1,0 +1,142 @@
+\section{A metric on each octant}\label{sec:metric}
+The sign triple of an octant is a list of eigenvalues, not a metric signature \cite[Intr.]{PartI}. Does an octant nevertheless carry a three-dimensional metric of its own? The metric has to live on the null plane $N_R$, on which $\eta$ vanishes. So something has to be added to $\eta$. This section says what cannot work, gives the metric that a clock defines, and identifies it with the stress of the electromagnetic field.
+
+\subsection{Nothing without a further datum}
+The reflection of $V$ in $e_i$ and the one in $e_{i+3}$ both preserve $\eta$ and $\theta$ and carry $N_\sigma$ to $N_{\sigma'}$, where $\sigma'$ is $\sigma$ with $\sigma_i$ reversed. They generate a group that is transitive on the eight octants.
+\begin{lemma}[No metric without a further datum]\label{lem:nogo}
+Let $\beta$ assign to every octant a symmetric bilinear form $\beta_\sigma$ on $N_\sigma$.
+\begin{enumerate}
+\item[(i)] If $\beta$ is natural under the coordinate reflections, all eight $\beta_\sigma$ are isometric; in particular they have the same signature.
+\item[(ii)] If $\beta_\sigma$ is natural under the whole stabiliser of $N_\sigma$ in $O(3,3)$, then $\beta_\sigma=0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Each reflection is a linear isomorphism $N_\sigma\to N_{\sigma'}$ that carries $\beta_\sigma$ to $\beta_{\sigma'}$, and the group is transitive. (ii) For every $\mu>0$ the map that is $\mu$ on $N_\sigma$ and $1/\mu$ on $N_{-\sigma}$ preserves $\eta$, because both planes are null, and $N_\sigma$. So $\beta_\sigma=\mu^2\beta_\sigma$.
+\end{proof}
+On the sphere the same argument is stronger: the rotations of the temporal triple are transitive on each chirality (\cref{os:thm:sphere}(iv)), so a rule natural under them would give all rounded octants of one chirality isometric metrics.
+
+\subsection{The metric of a clock}
+A clock is such a datum. The form $\tfrac12\eta(\cdot,\theta D_x\cdot)$ on $V$ is symmetric, and we restrict it.
+\begin{theorem}[Metric of an octant]\label{thm:cubemetric}
+On the plane of the octant $\sigma$ the form $g_\sigma(u,v)=\tfrac12\eta(u,\theta D_xv)$ is $\diag(\sigma_1x_1,\sigma_2x_2,\sigma_3x_3)$ in the $h$-orthonormal basis $n^\sigma_i$. The vectors $n^\sigma_i$ are the eigenvectors of $D_x$ on $N_\sigma$, with eigenvalues $\sigma_ix_i$, and the $h$-trace of $g_\sigma$ is the eigenvalue of $B_x$ on the octant. For a positive clock the signature is $(3-N,N)$:
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}\toprule
+octant & content & $g_\sigma$ & signature\\\midrule
+$(+,+,+)$ & vacuum & $\diag(x_1,x_2,x_3)$ & $(3,0)$\\
+$(-,+,+)$, $(+,-,+)$, $(+,+,-)$ & $E_1,E_2,E_3$ & $\diag(-x_1,x_2,x_3)$, \dots & $(2,1)$, axis $1,2,3$\\
+$(+,-,-)$, $(-,+,-)$, $(-,-,+)$ & $B_1,B_2,B_3$ & $\diag(x_1,-x_2,-x_3)$, \dots & $(1,2)$, axis $1,2,3$\\
+$(-,-,-)$ & full & $-\diag(x_1,x_2,x_3)$ & $(0,3)$\\\bottomrule
+\end{tabular}
+\end{center}
+The axis is the one with the odd sign. On a field octant the full isometry group of $g_\sigma$ is conjugate to $O(2,1)$, on the two poles to $O(3)$.
+\end{theorem}
+\begin{proof}
+$D_xn^\sigma_i=-x_ie_{i+3}+\sigma_ix_ie_i=\sigma_ix_in^\sigma_i$. Since $\theta n^\sigma_j=n^{-\sigma}_j$, $h(n^\sigma_i,n^\sigma_j)=\tfrac12\eta(n^\sigma_i,n^{-\sigma}_j)=\delta_{ij}$ by \cref{prop:planes}. So $g_\sigma(n^\sigma_i,n^\sigma_j)=\sigma_jx_j\delta_{ij}$. The trace is $\sum\sigma_ix_i$, and for $x_i>0$ exactly $N$ entries are negative. The last statement is Sylvester's law.
+\end{proof}
+\checks{me-1, me-2}
+Four remarks limit and complete the theorem.
+\begin{enumerate}
+\item If $k$ entries of the clock vanish, every $g_\sigma$ has nullity $k$, and the $2^k$ octants that differ only in those signs carry the same form. On all of $V$ the form $\tfrac12\eta(\cdot,\theta D_x\cdot)$ then has the inertia $(3-k,3-k,2k)$.
+\item If $D_x$ is replaced by $\phi(D_x)$ with an odd increasing function $\phi$, such as $D_x^3$ or $\sinh D_x$, the entries become $\phi(\sigma_ix_i)$ and no signature changes. So the signatures are not an artefact of the linear choice; the sizes are.
+\item The distinguished vector $n^\sigma_k$ is light-like for $\eta$, with equal temporal and spatial parts. It is not one of the times, and $g_\sigma$ is not a restriction of $\eta$. The metric is built from the clock, not from the field.
+\item At the equal clock the metric has a four-dimensional meaning in the half-spinor space: it is, up to sign and scale, the metric that the Minkowski form of $M$ or $M^*$ induces on the hyperplane perpendicular to the spinor \cite{Displacements}.
+\end{enumerate}
+
+\subsection{Rounded octants}
+\begin{theorem}[Metrics on the sphere]\label{os:thm:metric}
+Let $g_R$ be the restriction of $\tfrac12\eta(\cdot,\theta D_x\cdot)$ to $N_R$ in the coordinate $\bt$.
+\begin{enumerate}
+\item $g_R=\sym(XR)$, with trace $f_x(R)$. On the corners this is $\diag(\sigma_ix_i)$.
+\item At the equal clock $X=1$ its eigenvalues are $1,h,h$ on $M$ and $-1,-h,-h$ on $M^*$, where $h=q_0^2-|\bv|^2$ is the Minkowski square of the unit spinor. The eigenvalue $\pm1$ belongs to the axis $\bv$.
+\item At the equal clock an even rounded octant has the signature $(3,0)$ for a turn by less than $90^\circ$, $(1,2)$ for more, and rank one at $90^\circ$. The part of $SO(3)$ with a definite metric has the measure $\tfrac12-\tfrac1\pi\approx0.18$; on the cube it is one corner in four.
+\item For a positive clock, no even octant has a negative definite metric and no odd one a positive definite one. The signature $(2,1)$ occurs on the even sphere if and only if the entries of the clock are not all equal.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $\theta D_x(\bt',-R\bt')=(XR\bt',X\bt')$, so $\tfrac12\eta\big((\bt,-R\bt),(XR\bt',X\bt')\big)=\tfrac12\bt\T(XR+R\T X)\bt'$. (ii) By \cref{os:thm:sphere}(i), $\sym R(q)=h+2\bv\bv\T$ with $h+2|\bv|^2=1$. (iii) $h=\cos\alpha$ for a turn by $\alpha$, and the invariant measure
+has the density $(1-\cos\alpha)/\pi$ in $\alpha\in[0,\pi]$. (iv) If $\sym(XR)$ is negative definite, the real eigenvalues of $XR$ are negative, and the others come in complex pairs, so $\det(XR)<0$; but $\det(XR)=x_1x_2x_3>0$ on the even sphere. For the odd one reverse signs. Equal entries give
+only the signatures of (iii). If $x_1\ne x_2$, take the turn by $\alpha$ about the third axis: $g_R$ has the entry $x_3>0$ and a $2\times2$ block of determinant $x_1x_2\cos^2\alpha-\tfrac14(x_1-x_2)^2\sin^2\alpha$, negative near $\alpha=90^\circ$. So the signature there is $(2,1)$.
+\end{proof}
+\checks{os-5, os-6}
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[>=Stealth,font=\small,xscale=1.0]
+\draw[thick] (0,0)--(12,0);
+\foreach \x/\l in {0/$0^\circ$,6/$90^\circ$,12/$180^\circ$} {\draw (\x,.1)--(\x,-.1); \node[below] at (\x,-.12) {\l};}
+\node[above] at (0,1.05) {pole};\node[above] at (12,1.05) {field sphere};\node[above] at (6,1.05) {light-like spinors};
+\fill[blue!25] (0,.15) rectangle (5.95,.55);\fill[orange!35] (6.05,.15) rectangle (12,.55);
+\node at (3,.35) {$(3,0)$};\node at (9,.35) {$(1,2)$};\draw[very thick] (6,.1)--(6,1);
+\node[anchor=east] at (-.4,.35) {even};
+\fill[blue!25] (0,.6) rectangle (5.95,1.0);\fill[orange!35] (6.05,.6) rectangle (12,1.0);
+\node at (3,.8) {$(0,3)$};\node at (9,.8) {$(2,1)$};\node[anchor=east] at (-.4,.8) {odd};
+\fill[blue!70!black] (0,.35) circle (2pt) (0,.8) circle (2pt) (12,.35) circle (2pt) (12,.8) circle (2pt);
+\node[below] at (6,-.55) {turn $\alpha$ about $\bv$ ($\vac$ and $\full$ at $0^\circ$, $\bB$ and $\bE$ at $180^\circ$)};
+\end{tikzpicture}
+\caption{The signature of the octant metric at the equal clock along a line from a pole to the field sphere. The cube sees only the two ends (dots). At $90^\circ$ the metric loses rank; these are the light-like spinors of the Minkowski space $M$.}\label{fig:sig}
+\end{figure}
+On the cube the eight signatures look like eight separate facts. On the sphere they are four regions, separated by the light cone of $M$ (\cref{fig:sig}). Part~(iv) is a further test for the equal clock: it is the only positive clock for which the signature depends on nothing but the causal type of the spinor.
+
+\subsection{Duality}
+\begin{proposition}[Duality and the octant metric]\label{prop:dualmetric}
+Let $G$ be the quarter turn of \cref{sec:sphere}.
+\begin{enumerate}
+\item $G$ maps $N_\sigma$ to $N_{-\sigma}$ and $G^*g_{-\sigma}=-g_\sigma$: duality keeps the null cone of the metric and reverses its sign, $(2,1)\leftrightarrow(1,2)$. More generally $G^*g_{-R\T}=-g_R$.
+\item The metric weighted by chirality, $\tilde g_\sigma=\Gamma_\sigma g_\sigma$, is invariant, $G^*\tilde g_{-\sigma}=\tilde g_\sigma$.
+\item Let $R_\alpha=\cos\alpha+\sin\alpha\,G$. The form $\tfrac12\eta(\cdot,\theta D_x\cdot)$ on the rotated plane $R_\alpha N_\sigma$ is $\cos2\alpha\,g_\sigma$, and $\eta$ is $2\sin2\alpha\,\diag(\sigma)$ there. So the rotated plane is null only for $\alpha\in\frac\pi2\mathbb Z$.
+\item A mixture $\psi(\bE,\bB)$ with $\bE,\bB\ne0$ is never pure. Its annihilator has dimension two if $\bE\perp\bB$ and is zero otherwise.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $G$ is an anti-isometry and commutes with $\theta D_x$, because it anticommutes with both factors; and $G$ maps $N_R$ to $N_{-R\T}$ by \cref{os:prop:dual}. (ii) The antipode changes $N$ to $3-N$ and reverses $\Gamma=-(-1)^N$. (iii) $R_\alpha n^\sigma_i=\cos\alpha\,n^\sigma_i+\sin\alpha\,\sigma_in^{-\sigma}_i$. Both planes are null, so $\eta(R_\alpha n^\sigma_i,R_\alpha n^\sigma_j)=2\cos\alpha\sin\alpha(\sigma_i+\sigma_j)\delta_{ij}$. For the other form the planes are orthogonal to each other, since $h(n^\sigma_i,n^{-\sigma}_j)=\tfrac12\eta(n^\sigma_i,n^\sigma_j)=0$, and the diagonal parts are $\sigma_ix_i$ and $-\sigma_ix_i$. (iv) A vector of $V$ exchanges the chiralities, so it annihilates the mixture only if it annihilates both parts. By \cref{os:thm:sphere}(iii) the two planes meet in the kernel of $(1-2\hat\bE\hat\bE\T)+(1-2\hat\bB\hat\bB\T)$, which is the plane of $\bE$ and $\bB$ if they are perpendicular and zero if not, since the eigenvalues of $\hat\bE\hat\bE\T+\hat\bB\hat\bB\T$ are $0$ and $1\pm\hat\bE\cdot\hat\bB$.
+\end{proof}
+\checks{me-3}
+Between the quarter turns there is no octant plane. Continuous duality invariance returns one step later, in a quadratic tensor.
+
+\subsection{Every direction of the field, and the stress}
+\begin{proposition}[Pure fields]\label{prop:pure}
+Let $x$ be a positive clock and $\bu$ a unit vector, $H=1-2\bu\bu\T$. Weighted by chirality, the metrics of the electric and of the magnetic octant along $\bu$ are the same,
+\[
+\sM_\bu=\tfrac12(XH+HX)=X-X\bu\bu\T-\bu\bu\T X .
+\]
+\begin{enumerate}
+\item $\sM_\bu$ has the signature $(2,1)$, with $\sM_\bu\bu=-(\bu\T X\bu)\,\bu$ and $\bw\T\sM_\bu\bw=\bw\T X\bw$ for $\bw\perp\bu$.
+\item At the equal clock $\sM_\bu=1-2\bu\bu\T$, twice the Maxwell stress of a unit field along $\bu$: tension along the field, pressure across it.
+\item The clock boost preserves the plane if and only if $X\bu\parallel\bu$. So all field planes are preserved if and only if $X=c\,1$.
+\item If $\sM_\bu=1-2\bu\bu\T$ for the three coordinate axes, then $X=1$. For a single other direction this fails: $X=\diag(\frac32,\frac12,1)$ and $\bu=(1,1,0)/\sqrt2$ give $\sM_\bu=1-2\bu\bu\T$, although the plane is not preserved.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+By \cref{os:thm:sphere}(iii) the matrices are $R=H$ (electric, $\Gamma=1$) and $R=-H$ (magnetic, $\Gamma=-1$), and $g_R=\sym(XR)$. (i) $H\bu=-\bu$ and $HX\bu=X\bu-2(\bu\T X\bu)\bu$ give the first formula; for $\bw\perp\bu$, $H\bw=\bw$ and $\bw\T\sM_\bu\bu=0$. So $\sM_\bu$ is block diagonal with one negative entry and the positive block of $X$. (ii) is $X=1$. (iii) is \cref{os:thm:morse}(i): $XH$ is symmetric iff $X$ commutes with $\bu\bu\T$. (iv) At $\bu=e_i$ the diagonal entries of $\sM_\bu$ are $-x_i$ and $x_j$. In the example $X=1+\frac12D$ with $D=\diag(1,-1,0)$, and $D\bu\bu\T+\bu\bu\T D=D$, so the correction $\frac12D-\frac12D$ vanishes.
+\end{proof}
+\checks{me-4}
+\begin{proposition}[Any field]\label{prop:stress}
+For the field spinor \eqref{eq:fieldspinor} put $\sM_{ij}:=\psi\T\Gamma e_ie_{j+3}\psi$. Then
+\[
+\sM=(|\bE|^2+|\bB|^2)\,1-2\bE\bE\T-2\bB\bB\T,\qquad\tfrac12\psi\T\psi=u,\qquad-\tfrac12\psi\T e_i\psi=(\bE\times\bB)_i .
+\]
+So the three bilinears are twice the Maxwell stress, the energy density and the energy flow. $\sM$ is invariant under the continuous duality rotation $\bff\mapsto e^{i\alpha}\bff$. It is the only symmetric tensor quadratic in $(\bE,\bB)$, covariant under rotations and invariant under the quarter turn, that agrees with $|\bE|^2\sM_{\hat\bE}$ and $|\bB|^2\sM_{\hat\bB}$ at the equal clock on pure fields.
+\end{proposition}
+\begin{proof}
+In diagonal matrix elements on a fixed weight, $e_ie_{j+3}=(a^+_i+a^-_i)(a^+_j-a^-_j)$ acts as $a^-_ia^+_j-a^+_ia^-_j=\delta_{ij}-a^+_ja^-_i-a^+_ia^-_j$; the other terms change the weight by two, and for the same reason electric and magnetic parts do not mix. On $\sum E_kf_k$, $\langle a^-_i\psi,a^-_j\psi\rangle=E_iE_j$, which gives $|\bE|^2\delta_{ij}-2E_iE_j$. On $\sum B_kg_k$ it is $|\bB|^2\delta_{ij}-B_iB_j$, which gives $-|\bB|^2\delta_{ij}+2B_iB_j$, and $\Gamma=-1$. The norm is clear. $e_i$ changes the weight by one, so $\psi\T e_i\psi=-2\sum_mB_m\langle g_m,a^+_i\sum_kE_kf_k\rangle=-2\sum\epsilon_{ikm}E_kB_m$. $\bE\bE\T+\bB\bB\T=\operatorname{Re}\bff\bff^\dagger$ does not change with the phase of $\bff$. Two tensors with the stated properties differ by a term bilinear in $\bE$ and $\bB$; the quarter turn makes it alternating, so it is a covariant linear map from vectors, $\bE\times\bB$, to symmetric tensors. The only candidate is zero: the rotations about an axis leave $\diag(a,a,b)$ on it, and this does not change sign when the axis is reversed.
+\end{proof}
+\begin{corollary}[Spectrum]\label{cor:spectrum}
+Let $\Delta\ge0$ with $\Delta^2=(|\bE|^2-|\bB|^2)^2+4(\bE\cdot\bB)^2=|\lambda|^4$. The eigenvalues of $\sM$ are $2u,\ \Delta,\ -\Delta$, and $\sM^2=\Delta^2\,1+4\bS\bS\T$. So $\sM$ has the signature $(2,1)$ for every non-null field, and rank one for every nonzero null field.
+\end{corollary}
+\begin{proof}
+$\bE\bE\T+\bB\bB\T=AA\T$ with the $3\times2$ matrix $A=[\bE\ \bB]$ has the eigenvalue $0$ along $\bS$, or on a larger space, and the two eigenvalues of $A\T A$, whose sum is $2u$ and whose difference is $\Delta$. With $\mu$ one of them, $2u-2\mu=\mp\Delta$. In the same eigenbasis $\sM^2-\Delta^2$ has the entry $4u^2-\Delta^2=4|\bS|^2$ along $\bS$ and zero elsewhere.
+\end{proof}
+\checks{me-5, me-6}
+The octant metrics are thus the values of the electromagnetic stress on fields of a single direction. This is an identity of algebra in the chosen frame; it derives no new stress law and no equation for the clock.
+
+For a clock with unequal entries the pure forms can still be added with the weights of the two fields. This gives $\sM_X:=|\bE|^2\sM_{\hat\bE}+|\bB|^2\sM_{\hat\bB}=\tfrac12(X\sM+\sM X)$. The extension is a choice, but it leads to one more test of the equal clock.
+\begin{proposition}[Isotropy of the clock]\label{prop:isotropy}
+For a positive clock the following are equivalent: (1) $X=c\,1$ with $c>0$; (2) $\sM_X$ has rank one for every nonzero null field; (3) $\sM_X$ is nondegenerate for every non-null field.
+\end{proposition}
+\begin{proof}
+(1)$\Rightarrow$(2),(3) is \cref{cor:spectrum}. (2)$\Rightarrow$(1): for a null field, $\sM=2u\,\bn\bn\T$ with a unit vector $\bn$, and $\sM_X=u\,((X\bn)\bn\T+\bn(X\bn)\T)$, which has rank two unless $X\bn\parallel\bn$. Every unit vector occurs as $\bn$, so $X=c\,1$. (3)$\Rightarrow$(1): suppose $X$ has two different eigenvalues $a\pm b$, $0<b<a$, with unit eigenvectors $p,q$, and the third eigenvalue $d$ with eigenvector $k$. Put $n=(p+q)/\sqrt2$, $w=(p-q)/\sqrt2$, $\bE=k$, $\bB=\sqrt r\,w$ with $0<r<1$. This field is non-null, and in the basis $(n,w,k)$
+\[
+\sM=\diag(1+r,1-r,r-1),\qquad\sM_X=\begin{pmatrix}a(1+r)&b&0\\b&a(1-r)&0\\0&0&-d(1-r)\end{pmatrix}.
+\]
+The upper block has the determinant $a^2(1-r^2)-b^2$, which vanishes at $r=\sqrt{1-b^2/a^2}$. This contradicts (3).
+\end{proof}
+\checks{me-7}
+The equal clock has now appeared four times: as the clock whose stationary octants fill the field spheres and reach every direction (\cref{sec:clock}), as the only one with a signature that depends on the causal type alone (\cref{os:thm:metric}(iv)), as the only one that preserves all field planes (\cref{prop:pure}(iii)), and as the only one with these rank properties. These are characterisations. None of them derives it.
