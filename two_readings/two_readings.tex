@@ -1,0 +1,521 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.6cm]{geometry}
+
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,tikz}
+\usetikzlibrary{arrows.meta}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}\usepackage[capitalise,noabbrev]{cleveref}
+\hypersetup{pdftitle={Displacements and electromagnetic fields in signature (3,3)},pdfauthor={Driss Bencheikh},pdfsubject={Mathematical physics},pdfkeywords={split signature, Clifford algebras, half-spinors, Lorentz subalgebras, electromagnetic field, premetric electrodynamics}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newtheorem{proposition}{Proposition}[section]\newtheorem{theorem}[proposition]{Theorem}\newtheorem{corollary}[proposition]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[proposition]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[proposition]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\diag}{\operatorname{diag}}\newcommand{\curl}{\nabla\times}\newcommand{\dive}{\nabla\!\cdot}
+\newcommand{\Hom}{\operatorname{Hom}}\newcommand{\so}{\mathfrak{so}}\newcommand{\slf}{\mathfrak{sl}}
+\newcommand{\Fh}{\widehat F}\newcommand{\bE}{\mathbf E}\newcommand{\bB}{\mathbf B}\newcommand{\bc}{\mathbf c}\newcommand{\bb}{\mathbf b}
+\newcommand{\lo}{\mathfrak l}\newcommand{\rdis}{\rho_{\rm dis}}\newcommand{\rfie}{\rho_{\rm field}}
+\setlength{\emergencystretch}{3em}
+\usepackage{etoolbox}
+\AtBeginEnvironment{theorem}{\renewcommand{\labelenumi}{(\roman{enumi})}}
+\AtBeginEnvironment{proposition}{\renewcommand{\labelenumi}{(\roman{enumi})}}
+\AtBeginEnvironment{corollary}{\renewcommand{\labelenumi}{(\roman{enumi})}}
+\title{\bfseries Displacements and Electromagnetic Fields\\ in Signature $(3,3)$\\[6pt]
+\large\mdseries Two Lorentz structures and the real half-spinors that connect them}
+\author{Driss Bencheikh\\[2pt]\normalsize Independent Researcher, Tangier, Morocco}
+\date{22 December 2026}
+\begin{document}\maketitle
+
+\begin{abstract}
+\noindent A vector of the split space $\R^{3,3}$ can be read as a displacement, with three temporal and three spatial components, or as an electromagnetic field strength $(\bE,\bB)$.
+The two readings use different Lorentz subalgebras of $\so(3,3)$, and no nonzero equivariant linear map joins them. We prove that there are no other readings: the real half-spinor space $M\cong\R^4$ restricts to a Lorentz subalgebra either as a Weyl spinor
+(displacement type) or as a four-vector (field type), and under $SL(4,\R)$ the subalgebras form three conjugacy classes. We then determine the maps between the readings. No equivariant map, linear or not, takes a single displacement to a nonzero field; the bilinear maps from pairs are the wedge product up to duality rotation and scale.
+A field gives no four-vector, only functions of its two invariants in the two surplus directions; on null fields there is one four-vector map up to a constant, the root of the energy--momentum tensor. On $M\oplus M^*$ a field acts by Clifford multiplication, which with the metric gives the Lorentz force.
+We relate the sign triples of the eight weight lines to induced quadratic forms, state when eight weighted forms come from one spacetime metric, and give first-order operators that intertwine the two actions on eight components. The physical laws are the standard ones, and no new prediction is made.
+\end{abstract}
+\noindent\textbf{Keywords:} split signature; Clifford algebras; real half-spinors; Lorentz subalgebras; electromagnetic field; premetric electrodynamics.\\
+\textbf{MSC 2020:} 15A66, 17B10, 78A25, 83A05.
+
+\section{Introduction}
+\subsection{The question}
+Take six real numbers with the quadratic form of signature $(3,3)$. They can be the components of a displacement in a space with three temporal and three spatial directions, in which case a choice of one time
+direction leaves a Lorentzian four-plane. They can also be the components of an electromagnetic field, $|\bB|^2-|\bE|^2$ being an invariant of signature $(3,3)$. Both readings occur
+in work on split signature: the first in theories with several times, the second in the geometry of two-forms on a four-dimensional spacetime.
+
+Each reading comes with a Lorentz group inside $SO(3,3)$. In the first reading six components transform as a four-vector and two scalars, in the second as an antisymmetric tensor. Earlier work of the
+author \cite{PartI,PartII,PartIII} adopted both readings side by side and showed that no Lorentz-equivariant linear map joins them. That leaves three questions, which this paper answers.
+\begin{enumerate}
+\item Are these the only two readings, or two examples among many?
+\item If no linear map joins them, what is the simplest relation that does, and is it unique?
+\item Is there one space on which both Lorentz algebras act, so that the relation of the readings can be written as an identity rather than as an analogy?
+\end{enumerate}
+
+\subsection{Results}
+\begin{itemize}
+\item \emph{Classification} (\cref{thm:class}). There are two module types and three connected conjugacy classes. Every subalgebra of $\so(3,3)$ isomorphic to $\so(1,3)$ is of displacement type or of field type; under $SL(4,\R)$ the field type is one class, and the displacement type is two, whose four-planes have signature $(1,3)$ and $(3,1)$.
+\item \emph{Maps between the readings} (\cref{thm:rel,thm:back}). No equivariant map, linear or not, takes one displacement to a nonzero field. Bilinear maps from pairs of displacements to fields are the products $y\wedge y'$ and their duals, and nothing else. A continuous equivariant map from fields to displacements has no component along the
+four-vector; what remains is a function of the two Maxwell invariants with values in the two fixed directions. On null fields there is one four-vector map up to a constant.
+\item \emph{The connecting space} (\cref{sec:spinors}). The real half-spinor space $M\cong\R^4$ is a Weyl spinor for one type of algebra and a four-vector for the other. Clifford multiplication by a field on $M$, followed by raising the index, is the Lorentz force.
+\item \emph{Weight lines and metrics} (\cref{sec:metric}). The null three-planes attached to vectors and covectors of $M$, and their signatures for non-null vectors, are Harnett's \cite{Harnett}. We identify the sign triples of the eight weight lines with these signatures, relate them to hyperplane metrics, add the light-like case, and characterise when eight weighted forms of this kind are induced by one spacetime metric.
+\item \emph{One operator and three limits} (\cref{sec:operator,sec:conv}).
+\end{itemize}
+
+\subsection{What is standard and what is added}
+Several ingredients are classical. Two-forms on $\R^4$ with the wedge product form a space of signature $(3,3)$, the setting of the Klein quadric, and $SL(4,\R)$ covers the connected group $SO_0(3,3)$. The natural representation of the Clifford algebra of bivectors of a
+four-dimensional space on the space plus its dual is described by Harnett \cite{Harnett}. That article also shows that vectors and covectors are the pure spinors, determines their totally null three-planes, gives the signatures of the planes of vectors under a metric, and proves that the Hodge operator exchanges the planes of a vector and of its metric dual.
+Conformal classes of metrics with an orientation correspond one to one to dual operators \cite{Harnett91}; see also Urbantke \cite{Urbantke} for metrics obtained from two-forms. Harnett's article \cite{Harnett} does not treat the Lorentz subalgebras of $\so(3,3)$, a displacement reading, or the electromagnetic field.
+Delphenich \cite{Delphenich} discusses these structures in premetric electrodynamics, whose general theory is in \cite{HehlObukhov}. Krasnov \cite{Krasnov} embeds the Lorentz group in $SO(3,3)$ so that a real half-spinor becomes a charged Weyl fermion, which is a displacement structure in the sense used here, and Wesley, Singh and Isidro
+\cite{WSI} study an $SO(3,3)$ BF theory in six dimensions. That absence of birefringence selects a light cone is a theorem of L\"ammerzahl and Hehl \cite{LH}, made general by Favaro and Bergamin \cite{FB}. Li and Horsley \cite{LiHorsley} write Maxwell's equations as an $8\times8$ Dirac equation and find that the same operator admits an electronic and an electromagnetic transformation law. The Lorentz force, Maxwell's equations and the
+Li\'enard--Wiechert field are those of the textbooks \cite{Jackson}.
+
+Part of the material is in the author's earlier work. Part I \cite{PartI} contains the two embeddings and the vanishing of linear maps between them, and the two-parameter family of maps $\Lambda^2U\to V_F$ (Theorem~3.15); the vanishing of continuous four-vector functions of a field, by the stabiliser argument used below (Section~3.8.4);
+the identification $V\cong\Lambda^2M^*$ and the four-vector structure of $M$ under the field algebra (Theorem~3.84); the fact that positive and negative planes are distinct $SL(4,\R)$ orbits (Proposition~12.7); and the sourced Maxwell equations as one equation on the octants (Theorem~3.53). \Cref{tab:new} separates these from what is added here.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{3.5cm}L{5.4cm}L{5.8cm}@{}}\toprule
+subject & established & in this paper\\\midrule
+Lorentz algebras in $\so(3,3)$ & the two examples and the two orbits of definite planes \cite{PartI}; the Weyl restriction \cite{Krasnov} & completeness of the list; three classes under $SL(4,\R)$\\[2pt]
+displacements to fields & no linear map; the maps $\Lambda^2U\to V_F$ \cite{PartI} & no map from one displacement, linear or not; all bilinear maps on $V_D=U\oplus P$\\[2pt]
+fields to displacements & no continuous four-vector function of a field \cite{PartI} & all continuous maps into $U\oplus P$; the four-vector map on null fields and its uniqueness\\[2pt]
+Clifford action on $M\oplus M^*$ & Harnett's representation \cite{Harnett} & its use for the Lorentz force and as the link of the two readings\\[2pt]
+sign triples and metrics & null three-planes of vectors and covectors, their signatures and their exchange by the Hodge operator \cite{Harnett}; closure relation \cite{HehlObukhov} & the triples of weights as these signatures; the light-like case; the criterion on the weights $x_i$, also for the eight restrictions alone\\[2pt]
+operators $\partial_t\mp D$ & Maxwell's equations on eight components \cite{PartI,LiHorsley}, with two transformation laws \cite{LiHorsley} & the covariance identity for an arbitrary commuting factor\\\bottomrule
+\end{tabular}
+\caption{Established results and the additions of this paper. The third column records what we have not found stated in the works cited; it is not a claim that a search of the whole literature was exhaustive.}\label{tab:new}
+\end{table}
+
+\paragraph{Conventions.} Units have $c=1$. A four-dimensional real space $M$ has basis $b_0,\dots,b_3$ and dual basis $c^0,\dots,c^3$; the metric $h=\diag(1,-1,-1,-1)$ is introduced where it is used. A two-form is $F=\tfrac12F_{\mu\nu}c^\mu\wedge c^\nu$ with
+\begin{equation}\label{eq:F}
+F_{0k}=E_k,\qquad F_{jk}=-\sum_i\epsilon_{jki}B_i ,
+\end{equation}
+so that $\bE,\bB$ are the textbook fields, $F=dA$ with $A^\mu=(\varphi,\mathbf A)$, and $\tfrac12F_{\mu\nu}F^{\mu\nu}=|\bB|^2-|\bE|^2$. We write $V:=\Lambda^2M^*$ and normalise the wedge pairing by $\eta(F,F)=-\bE\cdot\bB$; it has signature $(3,3)$. A field is \emph{simple} if it is null for $\eta$, $\bE\cdot\bB=0$, and \emph{null} if in addition $|\bE|=|\bB|$; a purely electric field is simple and not null.
+The letter $U$ denotes a four-vector subspace of $V$, written $E$ in Part I \cite{PartI}, and $E_i$, $B_i$ are always field components. Latin indices run over $1,2,3$ and $(k,i,j)$ denotes a cyclic permutation. For a vector $v$, the covector $v^\flat=h(v,\cdot)$ is $v$ with its index lowered: $(v^\flat)_\mu=h_{\mu\nu}v^\nu$. Part I \cite{PartI} uses the frame variable $\bB_{\rm I}=-\bB$ with the same $\bE$, and takes $|\bB|^2-|\bE|^2$ as the form of $\R^{3,3}$ in the field reading. A duality rotation by an eighth of a turn carries that form to a multiple of $\bE\cdot\bB$ and commutes with the field algebra
+(Part I, Theorem~3.84), so both choices describe the same pair of a quadratic space and a Lorentz algebra. All formulas below are in textbook variables.
+
+\section{There are exactly two readings}\label{sec:class}
+\subsection{Classification}
+The group $GL(4,\R)$ acts on $M$ and on $V=\Lambda^2M^*$. An element $g$ multiplies the wedge pairing by $(\det g)^{-1}$; $SL(4,\R)$ therefore acts on $V$ by isometries, with kernel $\pm1$, and this identifies $\slf(4,\R)$ with $\so(3,3)$ and $SL(4,\R)$ with $\mathrm{Spin}_0(3,3)$. The spaces $M$ and $M^*$ are the two half-spinor
+modules. An element with $\det g=-1$ reverses the sign of $\eta$ and exchanges the positive and the negative triple.
+
+There are two module types and three connected conjugacy classes.
+
+\begin{definition}
+Let $\lo\subset\so(3,3)$ be a subalgebra isomorphic to $\so(1,3)$. It is of \emph{displacement type} if $V$ restricted to $\lo$ contains a nonzero invariant vector, and of \emph{field type} if $V$ is irreducible under $\lo$.
+\end{definition}
+
+\begin{theorem}[Classification]\label{thm:class}
+\begin{enumerate}
+\item Every subalgebra $\lo\cong\so(1,3)$ of $\so(3,3)$ is of one of the two types.
+\item If $\lo$ is of field type, $M$ is the four-vector module, $V$ is the module of antisymmetric tensors, and $\lo=\so(h)$ for a Lorentzian metric $h$ on $M$, unique up to a nonzero factor.
+\item If $\lo$ is of displacement type, $M$ is the Weyl spinor module $\C^2$ regarded as a real space, and $V=U\oplus P$, where $U$ is a four-vector module and $P$ is a definite plane of invariant vectors. $\lo$ is the algebra of all infinitesimal
+rotations of $U$, and $U$ has signature $(1,3)$ or $(3,1)$.
+\item Under conjugation by $SL(4,\R)$ there are exactly three classes: the field class, and the two displacement classes distinguished by the signature of $U$. An element of determinant $-1$ preserves the field class and exchanges the other two.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The irreducible real modules of $\so(1,3)$ are the real forms of $(j,j)$, of dimension $(2j+1)^2$, and the real spaces underlying $(j,k)$ with $j\ne k$, of real dimension $2(2j+1)(2k+1)$. Those of dimension at most four are the trivial module, $(\tfrac12,0)_{\R}=\C^2$ and $(\tfrac12,\tfrac12)$, the last two of
+dimension four. The inclusion $\lo\subset\slf(4,\R)$ is a nontrivial module of dimension four, so $M$ is one of these two.
+
+\emph{Vector case.} $M=(\tfrac12,\tfrac12)$ carries an invariant symmetric form of Lorentzian signature, unique up to scale because the module is irreducible after complexification, and $\lo=\so(h)$ by dimension. $\Lambda^2M^*=(1,0)_{\R}$ is irreducible of real dimension six.
+
+\emph{Spinor case.} Let $\varepsilon$ be the invariant complex area form of $\C^2$. Every real two-form on $\C^2$ is the sum of its real $(2,0)+(0,2)$ part and its $(1,1)$ part. The former are the forms $\operatorname{Re}(\bar c\,\varepsilon)$, $c\in\C$, which are invariant and span a plane $P$; the latter are the imaginary parts of Hermitian forms and span a four-vector module $U$. The wedge
+product of a form in $P$ with one in $U$ has type $(3,1)+(1,3)$ and vanishes, so $U=P^\perp$. On $P$ the square is $\tfrac12|c|^2\,\varepsilon\wedge\bar\varepsilon$, which is definite. As $\eta$ has signature $(3,3)$, $U$ has signature $(1,3)$ if $P$ is positive and $(3,1)$ if $P$ is negative. $\lo$ acts faithfully on $U$ by
+$\so(U)$, which has the same dimension. This proves (i)--(iii).
+
+\emph{Conjugacy.} Let $\lo,\lo'$ have the same type and choose an isomorphism between them. It makes $M$ into two modules of the same type, which are equivalent, so $\lo'=g\lo g^{-1}$ with $g\in GL(4,\R)$; a positive scale brings $\det g$ to $\pm1$. In the vector case the reflection $\diag(1,-1,-1,-1)$ of an $h$-orthonormal basis normalises $\lo$ and has
+determinant $-1$, so $g$ can be taken in $SL(4,\R)$. In the spinor case an element of the normaliser induces an automorphism of $\slf(2,\C)$ over $\R$, which is inner or the composition of an inner one with complex conjugation; the element is therefore complex linear or antilinear on $\C^2$. A complex linear map has real determinant
+$|\det_{\C}|^2>0$, and complex conjugation on $\C^2$ has determinant $(+1)^2(-1)^2=1$. So the normaliser has only positive determinants, and the $GL(4,\R)$ class splits into two classes under $SL(4,\R)$. An element of determinant $-1$ reverses $\eta$ and so exchanges signature $(1,3)$ with $(3,1)$.
+\end{proof}
+
+\begin{corollary}[Parameters]\label{cor:param}
+The displacement algebras of one class correspond one to one to the four-planes $U\subset\R^{3,3}$ of the given signature, an eight-dimensional family. The field algebras correspond one to one to the Lorentzian metrics on $M$ up to a nonzero factor, a nine-dimensional family, and equally to the pairs $\pm G$ of operators on $V$ that are the Hodge
+star of such a metric.
+\end{corollary}
+\begin{proof}
+The first two statements are (ii) and (iii) of the theorem; the dimensions are $4\cdot2$ and $10-1$. The commutant of the irreducible module $(1,0)_{\R}$ is $\C$, and its two square roots of $-1$ are $\pm\star$. Conversely the Hodge star determines the metric up to a factor, and a change of orientation reverses its sign \cite{Harnett91}.
+\end{proof}
+
+A choice of time is thus a choice of structure of the first kind: fixing a positive unit vector $\hat n$ and the negative triple $V^-$ gives $U=\R\hat n\oplus V^-$. A choice of duality rotation $G$ is a choice of the second kind. The two types also differ in their centralisers. The centraliser of a displacement algebra in $\so(3,3)$ is the rotation algebra
+$\so(2)$ of the plane $P$, which on $M=\C^2$ is multiplication by $i$; the centraliser of a field algebra in $\so(3,3)$ is zero, and its complex unit $G$ acts on $V$ but is not an element of $\so(3,3)$. The theorem classifies single subalgebras. The relative position of a displacement and a field algebra, and an identification of the two, are further data.
+
+\subsection{All maps between the readings}
+Let $\lo_D$ and $\lo_F$ be a displacement and a field algebra, and identify them by any isomorphism $\phi:\lo_D\to\lo_F$. Write $V_D=U\oplus P$ and $V_F$ for $V$ with the two actions, and $M_F$ for $M$ as a four-vector module of $\lo_F$ with metric $h$. All three integrate to actions of the connected Lorentz group $L=SO_0(1,3)$. The results below do not depend on the choice of
+$\phi$, because an automorphism of $\so(1,3)$ does not change the types of the modules that occur.
+
+\begin{proposition}\label{prop:j}
+There is a nonzero $L$-equivariant linear map $j:V_D\to M_F$, unique up to a real factor. It vanishes on $P$, and its restriction $j_U$ to $U$ is a conformal isomorphism onto $(M,\pm h)$.
+\end{proposition}
+\begin{proof}
+$U$ and $M_F$ are both of type $(\tfrac12,\tfrac12)$, which has real commutant $\R$, and $P$ is trivial. An invariant metric on the image is a multiple of $h$.
+\end{proof}
+
+\begin{theorem}[From displacements to fields]\label{thm:rel}
+\begin{enumerate}
+\item Every $L$-equivariant map $V_D\to V_F$, linear or not and without any assumption of continuity, is zero.
+\item There is no nonzero symmetric bilinear equivariant map $V_D\times V_D\to V_F$.
+\item Every bilinear equivariant map $V_D\times V_D\to V_F$ is, with $y,y'$ the components in $U$,
+\[
+(Y,Y')\longmapsto \lambda\,e^{\alpha\star}\bigl((j_Uy)^\flat\wedge(j_Uy')^\flat\bigr),\qquad \lambda\ge0,\ \alpha\in\R .
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) The image of $Y=y+p$ is fixed by the stabiliser of $Y$, which is that of $y$. We show that this group fixes no nonzero two-form. If $y$ is timelike or spacelike, it contains a copy of $SO(3)$ or $SO_0(1,2)$, under which the two-forms split into two irreducible three-dimensional modules. If $y$ is light-like, it contains the null rotations about
+$y$, which fix only the two-forms $y^\flat\wedge q$ with $q$ transverse, and the rotations about the direction of $y$, which turn $q$ and fix none of these except zero. If $y=0$ it is $L$, and $V_F$ is irreducible and not trivial. (ii) A symmetric bilinear map is determined by its
+quadratic map $Y\mapsto\beta(Y,Y)$, which is zero by (i). (iii) By (ii) the map is alternating. $\Lambda^2V_D=\Lambda^2U\oplus2U\oplus(0,0)$ contains $V_F=(1,0)_{\R}$ once, in $\Lambda^2U$, and its commutant is $\C$, acting by $\lambda e^{\alpha\star}$.
+\end{proof}
+On $\Lambda^2U$ part (iii) is the type rule of Part I; the theorem extends it to $V_D$. The field is blind to the two surplus components. For a fixed angle $\alpha$ the values are the fields that become simple after a duality rotation by $-\alpha$. So with $\alpha=0$ a field with $\bE\cdot\bB\ne0$ is not the product of two displacements, and to reach every field the angle must vary with it.
+
+\begin{theorem}[From fields to displacements]\label{thm:back}
+Let $z=\bB+i\bE$ and $q(F)=z\cdot z=|\bB|^2-|\bE|^2+2i\,\bE\cdot\bB$, and let $\mathcal N$ be the cone of nonzero null fields, $q=0$, $F\ne0$.
+\begin{enumerate}
+\item The continuous $L$-equivariant maps $V_F\to V_D=U\oplus P$ are the maps
+\[
+F\longmapsto\bigl(0,f(q(F))\bigr),\qquad f:\C\to P\ \text{continuous},
+\]
+and $f$ is determined by the map. In particular every continuous equivariant map $V_F\to U$ is zero.
+\item The equivariant maps $\mathcal N\to M_F\oplus P$ are $F\mapsto(\kappa\,k_F,p_0)$ with constants $\kappa\in\R$, $p_0\in P$ ($U$ being identified with $M_F$ by $j_U$), where
+\[
+k_F=\frac1{|\bE|}\bigl(|\bE|^2,\ \bE\times\bB\bigr),\qquad T^{\mu\nu}(F)=k_F^\mu k_F^\nu ,
+\]
+with $T^{\mu\nu}$ the energy--momentum tensor.
+\item A map of (ii) extends to a continuous equivariant map on $V_F$ if and only if $\kappa=0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Let $F$ be a field that is not null. By a Lorentz transformation $\bE$ and $\bB$ become parallel to one direction $\mathbf n$ (one of them may vanish). The boosts along $\mathbf n$ and the rotations about $\mathbf n$ then fix $F$, so they fix its image. A vector of $U$ fixed by the boosts lies in the plane orthogonal to the time axis and to $\mathbf n$, a
+vector fixed by the rotations in the plane of the time axis and $\mathbf n$; so the component in $U$ is zero. The fields that are not null are dense in $V_F$, and continuity gives the claim for $U$.
+
+The component in $P$ is an invariant function $g$ of $F$. On $z\in\C^3$ the group $L$ acts as $SO(3,\C)$, which is transitive on each set $\{z\cdot z=w,\ z\ne0\}$, by Witt's theorem; a reflection that fixes $z$ corrects the determinant if needed. So $g$ is constant on each such set. The set with $w=0$ has $0$ in its closure, so there $g$ equals $g(0)$. Hence $g=f\circ q$ for a function
+$f$ on $\C$. The map $s(w)=\bigl(\tfrac{w+1}2,\tfrac{w-1}{2i},0\bigr)$ is continuous and satisfies $s(w)\cdot s(w)=w$, so $f=g\circ s$ is continuous and determined by $g$. Conversely every such map is equivariant.
+
+(ii) $L$ acts transitively on $\mathcal N$, as just shown. So the component in $P$ is constant, and the component in $M_F$ is determined by its value at one point. At $F_0$ with $\bE=\mathbf e_1$, $\bB=\mathbf e_2$, one has $F_0=k^\flat\wedge p$ with $k=b_0+b_3$ and $p$ transverse. The null rotations about $k$ fix $k$ and change $p$ by a multiple of $k^\flat$, so
+they fix $F_0$; the vectors they fix are the multiples of $k$. So the image of $F_0$ is $\kappa k$. The map exists: for a null field $T^{\mu\nu}=k^\mu k^\nu$ with $k^0=|\bE|>0$ because $T^{00}=|\bE|^2$ and $T^{0i}=(\bE\times\bB)_i$, and the future-directed root of an equivariant tensor is equivariant. (iii) By (i) the extension has no four-vector component, and a constant $p_0$ extends.
+\end{proof}
+The argument for $U$ is that of Part I, Section~3.8.4. Continuity is needed here, in contrast to \cref{thm:rel}(i): the map equal to $k_F$ on $\mathcal N$ and to zero elsewhere is equivariant. The target matters: $F\mapsto(|\bB|^2-|\bE|^2)\,p$ with a fixed $p\in P$ is continuous, equivariant and not zero. So a field can determine the two surplus components of a displacement, through its two invariants, but never its spacetime components, unless the field is null. In that case the four-vector is its direction of propagation, scaled by its
+amplitude. \Cref{sec:conv} shows where this map occurs in familiar limits.
+
+\section{The half-spinor space connects the readings}\label{sec:spinors}
+\subsection{One space, two roles}
+By \cref{thm:class} the same four-dimensional space $M$ is a Weyl spinor for a displacement algebra and a four-vector for a field algebra. The passage $M\mapsto\Lambda^2M^*$ gives the displacement reading of $V$ in the first case and the field reading in the second; the second is Theorem~3.84 of Part I \cite{PartI}. The output of the first is a possible input of the second, through the map $j$ of \cref{prop:j}:
+\begin{equation}\label{eq:chain}
+\text{Weyl spinor }M_D\ \xrightarrow{\ \Lambda^2\ }\ U\oplus P\ \xrightarrow{\ j\ }\ \text{four-vector }M_F\ \xrightarrow{\ \Lambda^2\ }\ \text{field strength }V_F .
+\end{equation}
+
+For $U=\R\hat n\oplus V^-$ and an orthonormal basis $s_1,s_2,s_3$ of $V^-$ matched to the generators by $\phi$, the map is $j(t\,\hat n+\sum_ax^as_a)=t\,b_0+\sum_ax^ab_a$ up to scale. The scale carries the unit of length. The map $j$ depends on the choices of $\lo_D$, $\lo_F$ and $\phi$, and none of the statements below derives them.
+
+\subsection{Clifford multiplication and the Lorentz force}
+On $S:=M\oplus M^*$ let a two-form $F$ act by
+\begin{equation}\label{eq:cliff}
+\Fh\,y=i_yF=\sum_{\nu,\mu}y^\nu F_{\nu\mu}\,c^\mu,\qquad \Fh\,\xi=\sum_{\nu,\mu}\xi_\nu\widetilde F^{\nu\mu}\,b_\mu,\qquad \widetilde F^{\nu\mu}=\tfrac12\epsilon^{\nu\mu\alpha\beta}F_{\alpha\beta},
+\end{equation}
+for $y\in M$, $\xi\in M^*$, with the sign of $\epsilon$ such that $\widetilde F^{0k}=B_k$ and $\widetilde F^{jk}=-\sum_i\epsilon_{jki}E_i$. No metric enters.
+
+\begin{proposition}[Harnett's representation]\label{prop:cliff}
+$\Fh^2=-(\bE\cdot\bB)\,1$. So $F\mapsto\Fh$ generates the Clifford algebra $Cl(3,3)\cong M_8(\R)$ on $S$, and it is equivariant under $SL(4,\R)$.
+\end{proposition}
+\begin{proof}
+For an antisymmetric $4\times4$ matrix and its dual, $\sum_\mu F_{\nu\mu}\widetilde F^{\mu\lambda}$ is a multiple of $\delta_\nu^\lambda$. Its value is the entry $\nu=\lambda=0$, $\sum_kF_{0k}\widetilde F^{k0}=-\bE\cdot\bB$. Equivariance holds because $\epsilon$ is invariant under $SL(4,\R)$. The form $-\bE\cdot\bB$ has signature $(3,3)$, and $Cl(3,3)$ is simple of dimension $64$, so its unital representation on $S$ is faithful and has image $M_8(\R)$.
+\end{proof}
+
+\begin{theorem}[Lorentz force]\label{thm:force}
+Let $h$ be the metric of a field algebra and let $u\in M$ be the four-velocity of a charge $e$ of mass $m$. Clifford multiplication takes $u$ to the covector $\Fh\,u$, and in terms of it the Lorentz force law is
+\[
+m\,\frac{du}{d\tau}=-e\,h^{-1}(\Fh\,u),\qquad\text{that is}\quad m\,\dot u^0=e\,\bE\cdot\mathbf u,\quad m\,\dot{\mathbf u}=e\,(u^0\bE+\mathbf u\times\bB).
+\]
+In particular, for the timelike $b_0$, $\Fh\,b_0=\sum_kE_kc^k$ is, up to the metric, the force on an electric charge at rest, and $\Fh\,c^0=\sum_kB_kb_k$ the force on a magnetic charge at rest.
+\end{theorem}
+\begin{proof}
+The law is $m\,\dot u_\mu=eF_{\mu\nu}u^\nu=-e\,(i_uF)_\mu$. In components $-(i_uF)_0=\sum_kF_{0k}u^k=\bE\cdot\mathbf u$. Raising the index of the $k$th component, $+(i_uF)_k=u^0E_k+\sum_ju^jF_{jk}=u^0E_k-\sum_{j,i}\epsilon_{jki}u^jB_i=u^0E_k+(\mathbf u\times\bB)_k$. The last statement evaluates \cref{eq:cliff} on $b_0$ and $c^0$; a magnetic charge
+couples to the dual field.
+\end{proof}
+The force law is an input here; what the theorem adds is that the operator in it is Clifford multiplication. The compatibility of the two readings can now be stated without analogy. The displacement reading supplies vectors of $M$ through $j$, the field reading supplies the Clifford operators on $M$, and the action of the second on the first, with the index raised by $h$, is the law by which a field moves a charge.
+
+\section{Weight lines, hyperplane metrics and clocks}\label{sec:metric}
+\subsection{The eight weight lines}
+Let $a^+_i$ be the operator $\Fh$ of the unit field $E_i=1$ and $a^-_i$ that of $B_i=-1$, all other components zero. Then $\{a^+_i,a^-_j\}=\delta_{ij}$ and the others anticommute, by \cref{prop:cliff}. The vectors $e_i=a^+_i+a^-_i$ and $e_{i+3}=a^+_i-a^-_i$ satisfy $e_i^2=1$, $e_{i+3}^2=-1$, and
+\begin{equation}\label{eq:poles}
+\omega_i=e_ie_{i+3}=a^-_ia^+_i-a^+_ia^-_i ,\qquad i=1,2,3,
+\end{equation}
+are commuting involutions. They span a maximally split Cartan subalgebra of $\so(3,3)$, and their joint eigenlines in $S$ are the eight weight lines. We label each by its triple of signs $\sigma=(\sigma_1,\sigma_2,\sigma_3)$ and call it an \emph{octant}. From \cref{eq:cliff},
+\begin{equation}\label{eq:octants}
+\begin{aligned}b_0&:(+,+,+),&\qquad b_k&:\ +\text{ at }k,\ -\text{ elsewhere},\\ c^0&:(-,-,-),&\qquad c^k&:\ -\text{ at }k,\ +\text{ elsewhere}.\end{aligned}
+\end{equation}
+So the octants are the four axes of a frame of $M$ and the four covectors of the dual frame, that is the four coordinate hyperplanes. Opposite triples belong to an axis and to the hyperplane complementary to it. In the projective space of $M$ this is Harnett's tetrahedron \cite{Harnett}, whose vertices, faces and edges are the axes, the hyperplanes and the six coordinate planes. In \cref{thm:force} the electric components of a field appear on the octants $c^k$ and the magnetic ones on their opposites $b_k$.
+
+\subsection{Sign triples are signatures}
+For a nonzero element $\psi$ of $M$ or $M^*$ let $N_\psi=\{F:\Fh\psi=0\}\subset V$, a space of dimension three that is totally null for $\eta$: all its fields are simple. Harnett \cite{Harnett} works with bivectors, $\Lambda^2M$ in place of $\Lambda^2M^*$, so that vectors and covectors change places. In that form part (i) of the next theorem without the force, and the signatures of part (iii) for $\psi\in M^*$ and $a$ not light-like, are found there. The proof is short and we give it in full.
+
+\begin{theorem}[The metric of an octant]\label{thm:hyper}
+Let $h$ be a Lorentzian metric on $M$, $\psi$ as above, and $a\in M$ the vector $\psi$ itself or the vector $h^{-1}\psi$.
+\begin{enumerate}
+\item If $\psi\in M^*$, $N_\psi$ consists of the fields $F=a^\flat\wedge w^\flat$; if $\psi\in M$, of their duals $\star(a^\flat\wedge w^\flat)$; in both cases with $w\in M/\R a$. For $\psi\in M$ and $a$ timelike these are the fields that exert no force on a charge with velocity along $a$.
+\item On $N_\psi$,
+\[
+\tfrac12F_{\mu\nu}F^{\mu\nu}=\pm\bigl(h(a,a)\,h(w,w)-h(a,w)^2\bigr),\qquad+\text{ for }\psi\in M^*,\ -\text{ for }\psi\in M .
+\]
+If $h(a,a)\ne0$ this is $\pm h(a,a)$ times the metric that $h$ induces on the hyperplane $a^\perp$.
+\item Its signature (plus, minus, zero) is
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+$\psi$ & $a$ timelike & $a$ spacelike & $a$ light-like\\\midrule
+in $M$ & $(3,0,0)$ & $(1,2,0)$ & $(1,0,2)$\\
+in $M^*$ & $(0,3,0)$ & $(2,1,0)$ & $(0,1,2)$\\\bottomrule
+\end{tabular}
+\end{center}
+\item For an $h$-orthonormal frame, the form on the plane of the octant $\sigma$ is $\diag(\sigma_1,\sigma_2,\sigma_3)$ in the field components that span the plane.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $\Fh\xi=0$ means that $\xi$ contracted with $\widetilde F$ vanishes, equivalently $\xi\wedge F=0$, equivalently $F=\xi\wedge w^\flat$. $\Fh y=0$ means $i_yF=0$, and $i_yF=0$ if and only if $y^\flat\wedge\star F=0$. The force statement is \cref{thm:force}. (ii) For $F_{\mu\nu}=a_\mu w_\nu-a_\nu w_\mu$ the contraction is $h(a,a)h(w,w)-h(a,w)^2$; the
+star changes the sign of $F_{\mu\nu}F^{\mu\nu}$. If $h(a,a)\ne0$, every class in $M/\R a$ has a representative $w\perp a$. (iii) If $a$ is timelike, $a^\perp$ is negative definite. If $a$ is spacelike, $h(a,a)<0$ and $a^\perp$ has signature $(1,2)$. If $a$ is light-like the form is $-h(a,w)^2$ on $M/\R a$, of rank one. (iv) By \cref{eq:cliff}, $a^-_i$ kills the octants with $\sigma_i=+$ and $a^+_i$ those with $\sigma_i=-$. So
+$N_\sigma$ is spanned by the $B_i$ with $\sigma_i=+$ and the $E_i$ with $\sigma_i=-$, on which $|\bB|^2-|\bE|^2$ is $\sum_i\sigma_i(\cdot)^2$.
+\end{proof}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lllll@{}}\toprule
+octant & triple & fields in its plane & metric & hyperplane $a^\perp$\\\midrule
+$b_0$ & $(+,+,+)$ & $B_1,B_2,B_3$ & $(+,+,+)$ & space\\
+$b_k$ & $+$ at $k$ only & $B_k,E_i,E_j$ & $+$ on $B_k$, $-$ on $E_i,E_j$ & time and $x_i,x_j$\\
+$c^k$ & $-$ at $k$ only & $E_k,B_i,B_j$ & $-$ on $E_k$, $+$ on $B_i,B_j$ & time and $x_i,x_j$\\
+$c^0$ & $(-,-,-)$ & $E_1,E_2,E_3$ & $(-,-,-)$ & space\\\bottomrule
+\end{tabular}
+\caption{The eight octants. Each of the four coordinate hyperplanes occurs twice, with opposite overall sign. The odd sign of a mixed triple sits on the time direction of its hyperplane.}\label{tab:oct}
+\end{table}
+
+The triples are eigenvalues of the involutions in \cref{eq:poles}, and as such say nothing about distances. \Cref{thm:hyper} gives them a second meaning, once a metric $h$ and an orthonormal frame are chosen: they are the signs of the Maxwell form $|\bB|^2-|\bE|^2$ on the annihilator planes. This form is the hyperplane metric multiplied by $-h(a,a)$ for the octants $b_\mu$ and by $+h(a,a)$ for the
+octants $c^\mu$. For instance $b_0^\perp$ is negative definite and the plane of $b_0$, spanned by $B_1,B_2,B_3$, is positive definite. The ordered triple says more than the signature, since it also names the direction that carries the odd sign.
+
+\subsection{When eight weighted forms come from one spacetime}
+The Cartan element $\sum_ix_i\omega_i$ has a companion quadratic form on $V$ that treats the three planes $(E_i,B_i)$ with different weights,
+\begin{equation}\label{eq:qx}
+q_x(F)=\sum_{i=1}^3x_i\,(B_i^2-E_i^2),\qquad x\in\R^3,\ x_i\ne0 ,
+\end{equation}
+and induces on the plane of the octant $\sigma$ the metric $\diag(\sigma_1x_1,\sigma_2x_2,\sigma_3x_3)$. We call $x$ a clock, since by the next theorem it selects a time axis. For positive $x$, $-\tfrac12q_x$ is the Lagrangian density of a medium with $\varepsilon_i=1/\mu_i=x_i$.
+
+\begin{theorem}[Clocks]\label{thm:clock}
+\begin{enumerate}
+\item $q_x$ is a multiple of $\tfrac12F_{\mu\nu}F^{\mu\nu}$ for some nondegenerate metric on $M$ if and only if $|x_1|=|x_2|=|x_3|$.
+\item Let $x=\chi\sigma$ with $\chi>0$ and $\sigma\in\{\pm1\}^3$. The metric is then Lorentzian and diagonal in the basis $b_\mu$, unique up to a factor. Its timelike axis is the octant $\sigma$ if $\sigma_1\sigma_2\sigma_3=1$ and the octant $-\sigma$ if $\sigma_1\sigma_2\sigma_3=-1$, and the multiple has the sign $\sigma_1\sigma_2\sigma_3$.
+\item For positive $x$, light travelling along the $i$th axis has the squared speeds $x_l/x_j$ and $x_j/x_l$ for its two polarisations, $\{i,j,l\}=\{1,2,3\}$. Birefringence is absent on all three axes only if $x_1=x_2=x_3$.
+\item Let $g$ be a nondegenerate metric on $M$ and $c\ne0$ such that $c\,q_x$ agrees with the form $\tfrac12F_{\mu\nu}F^{\mu\nu}$ of $g$ on each of the eight octant planes. Then $|x_1|=|x_2|=|x_3|$, and the two forms agree on all of $V$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Write $q_x(F)=\eta(F,J_xF)$. As $\eta(F,F)=-\bE\cdot\bB$, $J_x$ maps $(E_i,B_i)$ to $-2\,(x_iB_i,-x_iE_i)$, and $J_x^2=-4x_i^2$ on the $i$th plane. If $q_x$ comes from a metric, $J_x$ is a multiple of its Hodge star, whose square is a multiple of the identity, so the $x_i^2$ are equal. The converse is
+(ii). (ii) Let $h_a$ be diagonal in $b_\mu$ with the single positive entry at the axis $a$. Then $\tfrac12F_{\mu\nu}F^{\mu\nu}$ is the sum of the squares of the $F_{\mu\nu}$, $\mu<\nu$, with sign $-$ when $a\in\{\mu,\nu\}$ and $+$ otherwise. For $a=0$ this is $\sum_i(B_i^2-E_i^2)$, the triple $(+,+,+)$ of $b_0$. For $a=1$ the components containing $1$ are $E_1,B_2,B_3$, which gives
+$(B_1^2-E_1^2)-(B_2^2-E_2^2)-(B_3^2-E_3^2)$, the triple of $b_1$; likewise for $2$ and $3$. These are the four triples with product $1$, and reversing $x$ reverses $q_x$. Uniqueness is \cref{cor:param}. (iii) With $\mathbf D=x\bE$ and $\mathbf H=x\bB$, a wave along the third axis with fields $E_1,B_2$ obeys $\partial_tB_2=-\partial_3E_1$ and $x_1\partial_tE_1=-x_2\partial_3B_2$, so
+$v^2=x_2/x_1$; the pair $E_2,B_1$ gives $x_1/x_2$. Permute the axes.
+
+(iv) Each octant plane contains one of $E_i,B_i$ for every $i$, and every pair of components with different $i$ lies in some octant plane. So the eight restrictions determine a quadratic form on $V$ up to the three terms $E_iB_i$, and the form of $g$ is $c\,\bigl(q_x+2\sum_iy_iE_iB_i\bigr)$. Its operator $J$ has on the $i$th plane the block
+\[
+J_i=-2c\begin{pmatrix}y_i&x_i\\-x_i&y_i\end{pmatrix},\qquad J_i^2=4c^2\Bigl[(y_i^2-x_i^2)\,1+2x_iy_i\begin{pmatrix}0&1\\-1&0\end{pmatrix}\Bigr].
+\]
+$J$ is a multiple of the Hodge star of $g$, so $J^2$ is a multiple of the identity. This gives $x_iy_i=0$, hence $y_i=0$ because $x_i\ne0$, and then the $x_i^2$ are equal.
+\end{proof}
+Part (i) is an instance of the closure relation of premetric electrodynamics \cite{HehlObukhov,Harnett}, and part (iii) agrees with the theorem of \cite{LH,FB}. What the split form adds is the identification in (ii): the signs of a clock name an octant, and that octant is the time axis. A clock with unequal weights still gives each octant plane a nondegenerate form, but by (iv) no spacetime metric induces all eight with a common factor.
+
+\section{One operator for both readings}\label{sec:operator}
+\subsection{Two actions on eight components}
+\Cref{thm:class} concerns subalgebras of $\so(3,3)$. The algebra $M_8(\R)$ acting on $S$ is larger, and in it both readings can be realised on the same octants with the same rotations. Put $\omega=e_1\cdots e_6$ and, for cyclic $(k,i,j)$,
+\[
+\lambda(L_k)=-\tfrac12e_ie_j,\quad\lambda(K_k)=-\tfrac12e_k;\qquad r(L_k)=\tfrac12e_{i+3}e_{j+3},\quad r(K_k)=-\tfrac12e_{k+3}\omega .
+\]
+Here $L_k$ and $K_k$ are the standard rotation and boost generators, $[K_i,K_j]=-L_k$. Since $\omega$ anticommutes with every $e_a$ and $\omega^2=1$, both $\lambda$ and $r$ are representations of $\so(1,3)$, and they commute. Let $\bar\lambda$ be $\lambda$ with the sign of the boosts reversed, again a representation, and set
+\begin{equation}\label{eq:rhos}
+\rfie:=\lambda+r,\qquad\rdis:=\bar\lambda+r .
+\end{equation}
+
+\begin{proposition}\label{prop:actions}
+\begin{enumerate}
+\item The two actions have the same rotations, and their boosts are
+\[
+\rdis(K_k)=\tfrac12e_k(1+\omega_i\omega_j),\qquad \rfie(K_k)=-\tfrac12e_k(1-\omega_i\omega_j).
+\]
+\item Under $\rdis$, $S$ is the sum of the four-vectors $\operatorname{span}\{b_0;c^1,c^2,c^3\}$ and $\operatorname{span}\{c^0;b_1,b_2,b_3\}$.
+\item Under $\rfie$, $b_0$ and $c^0$ are invariant, and $\operatorname{span}\{c^k,b_k\}$ is the field-strength module, with the field $(\bE,\bB)$ placed as $\bE\cdot\bc-\bB\cdot\bb$, where $\bE\cdot\bc=\sum_kE_kc^k$ and $\bB\cdot\bb=\sum_kB_kb_k$.
+\item The form $\psi\mapsto\psi^{\!\top}\Pi\psi$, with $\Pi=+1$ on $M$ and $-1$ on $M^*$, is invariant under both. It is $t^2-|\mathbf x|^2$ on $t\,b_0+\mathbf x\cdot\bc$ and $|\bB|^2-|\bE|^2$ on the field.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+From \cref{eq:poles}, $e_k\omega_k=e_{k+3}$, and reordering gives $\omega=-\omega_1\omega_2\omega_3$. Hence $e_{k+3}\omega=-e_k\,\omega_k\omega_1\omega_2\omega_3=-e_k\,\omega_i\omega_j$, which gives (i). By \cref{eq:octants} $\omega_i\omega_j$ is $+1$ on $b_0,c^0,b_k,c^k$ and $-1$ on the other four octants. From \cref{eq:cliff},
+\begin{equation}\label{eq:ek}
+\begin{gathered}e_kb_0=c^k,\quad e_kc^k=b_0,\quad e_kc^0=-b_k,\quad e_kb_k=-c^0,\\ e_kb_l=\sum_m\epsilon_{lmk}c^m,\quad e_kc^l=-\sum_m\epsilon_{klm}b_m\quad(l\ne k).\end{gathered}
+\end{equation}
+So $\rdis(K_k)$ exchanges $b_0\leftrightarrow c^k$ and $c^0\leftrightarrow-b_k$ and kills the rest, which is (ii). $\rfie(K_k)$ kills $b_0,c^0,b_k,c^k$, and on $\bE\cdot\bc-\bB\cdot\bb$ it acts by $\delta\bE=\hat{\mathbf k}\times\bB$, $\delta\bB=-\hat{\mathbf k}\times\bE$ with $\hat{\mathbf k}$ the $k$th unit vector, the law of a field
+strength under a boost. (iv) The boosts are symmetric matrices that exchange $M$ and $M^*$, so they anticommute with $\Pi$; the rotations are antisymmetric and commute with it.
+\end{proof}
+The interval of the displacement reading and, up to the factor $-\tfrac12$, the Lagrangian density of the field reading are therefore one quadratic form on the octants. The two actions remain inequivalent, as they must.
+
+These modules are not the restrictions of the half-spinors that occur in \cref{sec:class,sec:spinors}. With $W$ the real space of a Weyl spinor and $\mathbf1$ the trivial module:
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+module & displacement & field\\\midrule
+$V$ under a Lorentz subalgebra of $\so(3,3)$ & $U\oplus2\cdot\mathbf1$ & $V_F$\\
+$S=M\oplus M^*$ under the same subalgebra & $W\oplus W^*$ & $U\oplus U$\\
+$S$ under the actions \cref{eq:rhos} & $U\oplus U$ & $V_F\oplus2\cdot\mathbf1$\\\bottomrule
+\end{tabular}
+\end{center}
+So a four-vector has to be placed anew. For a velocity $u$ and a field $F$ put
+\begin{equation}\label{eq:place}
+\iota(u)=u^0b_0-\mathbf u\cdot\bc,\qquad \pi(F)=\bE\cdot\bc-\bB\cdot\bb .
+\end{equation}
+By (ii) and (iii), $K_k$ then acts by $\delta u^0=-u^k$, $\delta u^k=-u^0$ and by the law of the proof above. Both are the passage to a frame that moves along the $k$th axis; an active boost, as in \cref{thm:null}, has the opposite sign. In these places the Lorentz force is the bilinear map
+\begin{equation}\label{eq:force}
+\mathcal F\bigl(\pi(F),\iota(u)\bigr)=\iota\bigl(-h^{-1}(\Fh\,u)\bigr)=(\bE\cdot\mathbf u)\,b_0-(u^0\bE+\mathbf u\times\bB)\cdot\bc ,
+\end{equation}
+which is equivariant for $\rfie$ and $\rdis$. It is not the Clifford product of $F$ with $\iota(u)$. For $\bE=\mathbf e_1$, $\bB=0$ and $u=(\tfrac54,\tfrac34,0,0)$ one finds $\Fh\,u=\tfrac54c^1-\tfrac34c^0$, but $\Fh\,\iota(u)=\tfrac54c^1$, and the time component of the force is missing.
+
+\subsection{The exchange}
+\begin{theorem}\label{thm:op}
+Let $D=\sum_ie_i\partial_i$. Let $\mathcal K_k=t\partial_k+x_k\partial_t$ and $\mathcal L_k=x_j\partial_i-x_i\partial_j$ be the orbital boosts and rotations, and let $\rho'$ be any representation of $\so(1,3)$ by constant matrices that commute with $e_1,e_2,e_3$. Then
+\begin{align*}
+(\partial_t-D)\,\bigl(\mathcal K_k+\bar\lambda(K_k)+\rho'(K_k)\bigr)&=\bigl(\mathcal K_k+\lambda(K_k)+\rho'(K_k)\bigr)\,(\partial_t-D),\\
+(\partial_t+D)\,\bigl(\mathcal K_k+\lambda(K_k)+\rho'(K_k)\bigr)&=\bigl(\mathcal K_k+\bar\lambda(K_k)+\rho'(K_k)\bigr)\,(\partial_t+D),
+\end{align*}
+and both operators commute with $\mathcal L_k+\lambda(L_k)+\rho'(L_k)$. For $\rho'=r$, $\partial_t-D$ maps functions with the action $\rdis$ to functions with the action $\rfie$, and $\partial_t+D$ maps functions with the action $\rfie$ to functions with the action $\rdis$. For $\rho'=0$, $S$ is two copies of a real four-dimensional Weyl module, and with $e_1e_2e_3$ as complex structure the two operators are the massless Dirac operators of the two chiralities on these copies.
+\end{theorem}
+\begin{proof}
+$[\partial_t-D,\mathcal K_k]=\partial_k-e_k\partial_t$. As $\lambda(K_k)=-\tfrac12e_k$ and $\rho'$ commutes with every $e_i$, the matrix terms contribute
+\[
+\partial_t\bigl(\bar\lambda(K_k)-\lambda(K_k)\bigr)-D\,\bar\lambda(K_k)+\lambda(K_k)\,D=e_k\partial_t-\tfrac12\sum_i(e_ie_k+e_ke_i)\partial_i=e_k\partial_t-\partial_k ,
+\]
+and the sum is zero. The second identity is the first with $D\to-D$, which exchanges $\lambda$ and $\bar\lambda$. The element $e_1e_2e_3$ commutes with $e_1,e_2,e_3$ and has square $-1$; the opposite complex structure exchanges the names of the chiralities. For the rotations, $[D,\lambda(L_k)]=-\tfrac12\sum_a[e_a,e_ie_j]\partial_a=e_i\partial_j-e_j\partial_i$ and $[D,\mathcal L_k]=e_j\partial_i-e_i\partial_j$.
+\end{proof}
+
+The two operators do not invert each other: $(\partial_t+D)(\partial_t-D)=\partial_t^2-\Delta$. The electronic and the electromagnetic transformation law of Li and Horsley \cite{LiHorsley} correspond to a trivial and a nontrivial commuting factor; the theorem covers every such factor.
+
+\begin{corollary}[Potential, field, current]\label{cor:chain}
+\begin{align*}
+(\partial_t-D)\bigl(\varphi\,b_0-\mathbf A\cdot\bc\bigr)&=(\partial_t\varphi+\dive\mathbf A)\,b_0+\bE\cdot\bc-\bB\cdot\bb,\\
+(\partial_t+D)\bigl(\bE\cdot\bc-\bB\cdot\bb\bigr)&=(\dive\bE)\,b_0-(\curl\bB-\partial_t\bE)\cdot\bc+(\dive\bB)\,c^0-(\partial_t\bB+\curl\bE)\cdot\bb .
+\end{align*}
+So Maxwell's equations with sources are $(\partial_t+D)(\bE\cdot\bc-\bB\cdot\bb)=\rho\,b_0-\mathbf J\cdot\bc$.
+\end{corollary}
+The second line is Theorem~3.53 of Part I \cite{PartI} in textbook variables; the first supplies the step from the potential.
+\begin{proof}
+By \cref{eq:ek}, $D(\varphi b_0)=\nabla\varphi\cdot\bc$, $D(\mathbf A\cdot\bc)=(\dive\mathbf A)b_0-(\curl\mathbf A)\cdot\bb$ and $D(\bB\cdot\bb)=-(\dive\bB)c^0+(\curl\bB)\cdot\bc$. Insert $\bE=-\nabla\varphi-\partial_t\mathbf A$ and $\bB=\curl\mathbf A$.
+\end{proof}
+The first line gives the field only in the Lorenz gauge, or after projection to the module of the field. A pure gauge potential $\varphi=\partial_t\chi$, $\mathbf A=-\nabla\chi$ has no field but is sent to $(\partial_t^2-\Delta)\chi\;b_0$. The second line returns the electric current if $dF=0$, and zero for a vacuum field.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[>=Stealth,font=\small,bx/.style={draw,rounded corners=3pt,align=center,inner sep=5pt,text width=4.3cm}]
+\node[bx] (d) at (0,0) {\textbf{displacement action} $\rdis$\\ velocity, potential, current\\ norm $t^2-|\mathbf x|^2$};
+\node[bx] (f) at (8.6,0) {\textbf{field action} $\rfie$\\ $\bE$ and $\bB$\\ norm $|\bB|^2-|\bE|^2$};
+\draw[->] ([yshift=11pt]d.east) -- node[above] {$\partial_t-D$} node[below,yshift=1pt,font=\scriptsize] {Lorenz gauge} ([yshift=11pt]f.west);
+\draw[->] ([yshift=-11pt]f.west) -- node[below] {$\partial_t+D$} node[above,yshift=-1pt,font=\scriptsize] {$dF=0$} ([yshift=-11pt]d.east);
+\draw[->] (f.south) to[out=-150,in=-30] node[below] {$\mathcal F$: force on a velocity, \cref{eq:force}} (d.south);
+\end{tikzpicture}
+\caption{The two readings on the octants. $\partial_t-D$ takes a potential in the Lorenz gauge to its field, and $\partial_t+D$ takes a field with $dF=0$ to its electric current. The two arrows are not inverse to each other. The force is the map $\mathcal F$, not a Clifford product in these places.}\label{fig:loop}
+\end{figure}
+
+The operator turns one potential into a field, which \cref{thm:rel}(i) forbids for a map of values at a point, because it contains a derivative, itself a four-vector: the potential and $\partial$ are the two factors that \cref{thm:rel}(iii) requires.
+
+\section{Displacements that become fields}\label{sec:conv}
+\Cref{thm:rel} says that a field needs two displacements. We give three familiar situations in which displacements and field data are tied together in a limit, with the rate, and one motion for which there is no limit.
+
+\begin{theorem}[Small loops]\label{thm:loop}
+Let $A$ be a smooth one-form on $M$, $F=dA$, and let $\Box_\varepsilon$ be the parallelogram at $p$ with sides $\varepsilon y,\varepsilon y'$. Then
+\[
+\frac1{\varepsilon^2}\oint_{\partial\Box_\varepsilon}A=\langle\Fh_p\,y,\,y'\rangle+O(\varepsilon).
+\]
+\end{theorem}
+\begin{proof}
+By Stokes' theorem the left side is the mean of $F(y,y')$ over the parallelogram, which differs from its value at $p$ by $O(\varepsilon)$; and $F(y,y')=\langle i_yF,y'\rangle$.
+\end{proof}
+The potential $A$ is an input. The two sides alone determine an area element, and the loop reads the field on it.
+
+\begin{theorem}[Light-like limit]\label{thm:null}
+Let $K$ generate the active boosts along the unit vector $\mathbf n$ and let $k=b_0+\sum_an_ab_a$. As $s\to\infty$,
+\[
+e^{-s}\,e^{sK}y=\tfrac12\,(y^0+\mathbf n\cdot\mathbf y)\,k+O(e^{-s}),\qquad e^{-s}\,e^{sK}F=k^\flat\wedge p+O(e^{-s}),
+\]
+with a transverse covector $p$ linear in $F$. If $p\ne0$, the limit field is null, its image under the unique map of \cref{thm:back}(ii) is $k_F=|p|\,k$, and it exerts no force on the limit displacement.
+\end{theorem}
+\begin{proof}
+Take $\mathbf n$ along the third axis and $\bar k=b_0-b_3$. $K$ has eigenvalues $1,-1,0,0$ on $k,\bar k,b_1,b_2$. Write $F=\alpha\,k^\flat\wedge\bar k^\flat+k^\flat\wedge p+\bar k^\flat\wedge p'+\beta\,c^1\wedge c^2$ with $p,p'$ in the span of $c^1,c^2$. The four terms scale as $1,e^s,e^{-s},1$. By \cref{thm:hyper}(ii) the limit is null, and
+$i_k(k^\flat\wedge p)=h(k,k)p-p(k)k^\flat=0$. Its energy--momentum tensor is $|p|^2k^\mu k^\nu$.
+\end{proof}
+If $y^0+\mathbf n\cdot\mathbf y\ne0$ and $p\ne0$, both limits are nonzero, and what they share is the null line of $k$: displacements converge in direction to $k$, fields to a wave that travels along $k$, and the map of \cref{thm:back}(ii) recovers $k$ from the field up to a factor. The amplitudes are independent, one depending on $y$ alone and the other on $F$ alone.
+
+\begin{theorem}[The field of a moving charge]\label{thm:lw}
+Let a charge $e\ne0$ (Heaviside--Lorentz units) move on a smooth timelike worldline, let $R\in M$ be the light-like displacement from the retarded point to the field point, $u$ and $a$ the four-velocity and four-acceleration at the retarded point, and $\varrho=h(u,R)>0$. Then
+\[
+F=R^\flat\wedge w^\flat,\qquad w=\frac e{4\pi\varrho^2}\Bigl(a-\frac{h(a,R)-1}{\varrho}\,u\Bigr).
+\]
+\begin{enumerate}
+\item $\Fh R=-\dfrac{e}{4\pi\varrho^2}\,R^\flat$, and $\Fh R^\flat=0$: the field lies in the plane $N_\psi$ of the covector $\psi=R^\flat$.
+\item $\bE\cdot\bB=0$ and $|\bE|^2-|\bB|^2=\bigl(e/4\pi\varrho^2\bigr)^2$ exactly. So the field is simple, and at every finite distance it is not null but of electric type.
+\item Along a fixed light ray on which the radiation part of $F$ does not vanish, $(|\bE|^2-|\bB|^2)/(|\bE|^2+|\bB|^2)=O(r^{-2})$ at distance $r$, and $F/|F|$, with $|F|^2=|\bE|^2+|\bB|^2$ in a fixed frame, converges with error $O(r^{-1})$ to a null field whose vector $k_F$ is a multiple of $R$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The retarded potential is $A_\mu=e\,u_\mu/(4\pi\varrho)$. From $h(R,R)=0$ and $dR=dx-u\,d\tau$ one has $\partial_\mu\tau=R_\mu/\varrho$ and $\partial_\mu\varrho=u_\mu+(h(a,R)-1)R_\mu/\varrho$. Therefore
+\[
+\partial_\mu A_\nu-\partial_\nu A_\mu=\frac e{4\pi}\Bigl[\frac{R_\mu a_\nu-R_\nu a_\mu}{\varrho^2}-\frac{h(a,R)-1}{\varrho^3}(R_\mu u_\nu-R_\nu u_\mu)\Bigr],
+\]
+the terms $u_\mu u_\nu$ cancelling, which is $R^\flat\wedge w^\flat$. (i) $i_RF=h(R,R)w^\flat-h(R,w)R^\flat$ with $h(R,w)=\frac e{4\pi\varrho^2}\bigl(h(a,R)-h(a,R)+1\bigr)$. The second statement is \cref{thm:hyper}(i). (ii) $F\wedge F=0$, and \cref{thm:hyper}(ii) with $h(R,R)=0$ gives $\tfrac12F_{\mu\nu}F^{\mu\nu}=-h(R,w)^2$. (iii) $R$ and $\varrho$ grow linearly in $r$. The part $+u/\varrho$ of the bracket in $w$
+contributes $O(r^{-2})$ to $F$, and the rest $R^\flat\wedge w_{\rm rad}^\flat=O(r^{-1})$ satisfies $h(R,w_{\rm rad})=0$ and is null.
+\end{proof}
+The formula is that of Li\'enard and Wiechert. In the present language it says that the field of a charge is a pair of displacements, one of which is the light-like displacement from the source, and that in the far limit the normalised field returns the direction of that displacement through \cref{thm:back}(ii). The distance is lost.
+
+\begin{proposition}[Duality rotation has no counterpart on displacements]\label{prop:rot}
+The duality rotation $e^{\alpha\star}$ of $V_F$ is, up to a nonzero factor, induced by an invertible linear map of $M$ only for $\alpha\in\pi\mathbb Z$. For $\alpha\in\tfrac\pi2+\pi\mathbb Z$ it maps the plane $N_\sigma$ of each octant of an $h$-orthonormal frame to the plane $N_{-\sigma}$ of the opposite octant. Under a steady rotation $\alpha=\kappa\tau$, $\kappa\ne0$, a nonzero field has no
+limit, and if it is not null $|\bB|^2-|\bE|^2$ oscillates at the angular frequency $2|\kappa|$ with mean zero.
+\end{proposition}
+\begin{proof}
+A linear map of $M$ multiplies the wedge pairing by a constant, while $e^{\alpha\star}$ changes $\eta$ into $\cos2\alpha\,\eta+\sin2\alpha\,\eta(\cdot,\star\,\cdot)$, a multiple of $\eta$ only if $\sin2\alpha=0$. At $\alpha=\pi/2$ the map is $\star$, which exchanges the components $E_i$ and $B_i$ up to sign; by \cref{thm:hyper}(iv) it takes $N_\sigma$ to $N_{-\sigma}$, as in \cite[eq.~(4.9)]{Harnett}. The planes $N_\psi$ with
+$\psi\in M$ and those with $\psi\in M^*$ are two different families, and a linear map of $M$ preserves each; so $\star$ is not induced by one. At $\alpha=\pi$ the map is $-1$. The last statement is $\bB+i\bE\mapsto e^{\pm i\kappa\tau}(\bB+i\bE)$.
+\end{proof}
+
+\section{Discussion}
+\paragraph{The three questions.} The displacement reading and the field reading are the only two Lorentz readings of $\R^{3,3}$ (\cref{thm:class}). The simplest map between them is the antisymmetric product of two displacements, unique up to duality and scale (\cref{thm:rel}). In the other direction a field determines no four-vector, except on null fields, and can only place functions of its invariants in the two surplus
+directions (\cref{thm:back}). The common space is the half-spinor space $M$, together with its dual: displacements enter it as vectors, fields as Clifford operators on it (\cref{prop:j,thm:force}).
+
+\paragraph{Relation to earlier work of the author.} The parts of the Spacetime--Electromagnetic Framework \cite{PartI,PartII,PartIII} use $\R^{3,3}$ as an arena and treat the two readings as alternatives. The present paper builds on the type rule and the pointwise obstruction of Part I. It adds that the list of Lorentz embeddings is complete, the determination of all continuous equivariant maps between the readings, including the exceptional map on null fields, the relation of the weight
+planes to induced quadratic forms, and the intertwining identity for an arbitrary commuting factor. The sign triples of the octants were introduced in Part I as eigenvalues and explicitly not as metric signatures. That stands: they acquire a metric meaning only through a chosen metric and frame, as in \cref{thm:hyper}. Part II realises the duality rotation of field-strength bivectors by a transported volume element (Chapter~7).
+\Cref{prop:rot} answers a different question, whether a change of frame of $M$ induces it. Part III relates the electromagnetic field of its action to the first rung by a photon map and writes the sourced Maxwell equations in Clifford form (Chapter~10). The classification here is local and representation-theoretic; it does not bear on the dynamical choices made there. The proofs of this paper are self-contained.
+
+\paragraph{Limits of the results.} The laws of physics that appear are the standard ones, and the paper predicts nothing new. The choice of a displacement algebra, of a field algebra and of the isomorphism between them is an input, and so is the clock. In particular the paper does not explain why one of three temporal directions should be the time that is observed, and the map $j$ discards the other two. The classification concerns algebras, at one point; over a
+curved four-manifold $M$ becomes the tangent space and $j$ a tetrad, and whether that tetrad can be obtained dynamically from structures on $\R^{3,3}$ is open. The identification of a clock with a medium in \cref{thm:clock} is a statement about quadratic forms; an action in which the weights $x_i$ are fields has not been considered.
+
+\section*{Methods}
+\paragraph{Verification.} All statements are proved in the text. The script \texttt{two\_readings\_checks.py} (File S1) tests them in explicit realisations: the types, commutants and pairing signatures of \cref{thm:class}; the dimensions of the spaces of equivariant maps behind \cref{thm:rel,thm:back} in low degree; the null-field map and the section $s$; the Clifford action and the Lorentz force; the eight octant forms and the clock
+criterion; the operator identities on arbitrary functions; the force map \cref{eq:force}; and the rates of the limits. The algebraic identities are checked in exact arithmetic, and ranks, orbits and limits numerically. A check establishes only the identity or number it states. Completeness of the classification, continuity and the asymptotic statements rest on the proofs.
+
+\paragraph{Use of AI tools in the study.} Two versions of the generative AI tool Claude were used, and ChatGPT for review only. No AI system is an author.
+\begin{itemize}
+\item Claude (Anthropic), earlier version. \emph{Prompts:} what is known about the sign triples of the octants; a derivation of a three-dimensional metric for each octant; derivations in the text in place of references to checks; the review comments, to be verified and applied. \emph{Outputs:} the research notes on the weight lines and their metrics from which \cref{sec:metric} starts.
+\item Claude (Anthropic), later version. \emph{Prompts:} to extend the study to all three parts of the framework and to look for a compatibility of the electromagnetic and the displacement reading of the octants; to build a focused article on the result; the text of \cite{Harnett} and the review comments, to be verified and applied. \emph{Outputs:} the statements and their proofs, among them the classification of \cref{sec:class}; the search of the literature; the verification script and its output (File S1); \cref{fig:loop} and the graphical abstract; and the text, the abstract included.
+\item ChatGPT (OpenAI), for review only. \emph{Prompts:} to verify and review drafts, taking the three earlier parts \cite{PartI,PartII,PartIII} into account, and to confirm or refute points about which the author had doubts. \emph{Outputs:} comments, suggested corrections and a check script. Each was checked with Claude before it was applied.
+\end{itemize}
+The question, the framework it belongs to and the direction of the work are the author's. Changes to the outputs were requested by further prompts and carried out by Claude. The earlier parts \cite{PartI,PartII,PartIII} were developed with AI tools, as each of them states. Checking by an AI tool is not peer review; the proofs are given in full so that each statement can be verified without the tools.
+
+\section*{Statements}
+\paragraph{Supplementary materials.} File S1: the verification script \texttt{two\_readings\_checks.py} and its recorded output.
+
+\paragraph{Funding.} This research received no external funding.
+
+\paragraph{Data availability.} No experimental or observational data were collected. The source of this article and its programs are at \url{https://github.com/driss-bencheikh/The-Spacetime-Electromagnetic-Framework-Articles}. The earlier parts are openly available at the DOIs given in the references. Their sources and verification scripts are at \url{https://github.com/driss-bencheikh/spacetime-electromagnetic-framework} (Part I), \url{https://github.com/driss-bencheikh/The-Spacetime-Electromagnetic-Framework-Part-2} (Part II) and \url{https://github.com/driss-bencheikh/The-Spacetime-Electromagnetic-Framework-Part-III} (Part III).
+
+\paragraph{Conflicts of interest.} The author declares no conflicts of interest.
+
+\section*{Acknowledgments}
+During the preparation of this study and manuscript, the author used Claude (Anthropic) for the purposes of formulating and proving statements, searching the literature, writing the verification script, drawing the figures, and drafting and revising the text, and ChatGPT (OpenAI) for the review of drafts. The prompts used are described in the Methods section. The author has reviewed the output and takes full responsibility for the content of this publication.
+
+\begin{thebibliography}{99}\small
+\bibitem{PartI} D.~Bencheikh. \emph{The Spacetime--Electromagnetic Framework I: Mathematical Structures and Obstructions in Split-Signature Clifford Geometry}. Zenodo preprint, version 1.0.3, 2026. \href{https://doi.org/10.5281/zenodo.25557942}{doi:10.5281/zenodo.25557942}.
+\bibitem{PartII} D.~Bencheikh. \emph{The Spacetime--Electromagnetic Framework II: Field Dynamics, Clifford Transport and a One-Family Pati--Salam Construction}. Zenodo preprint, version 1.0.0, 2026. \href{https://doi.org/10.5281/zenodo.24517088}{doi:10.5281/zenodo.24517088}.
+\bibitem{PartIII} D.~Bencheikh. \emph{The Spacetime--Electromagnetic Framework III: Clifford Sectors, Three Chiral Families and a Conditional Parent Action with Gravity}. Zenodo preprint, version 1.0.1, 2026. \href{https://doi.org/10.5281/zenodo.25518935}{doi:10.5281/zenodo.25518935}.
+\bibitem{Delphenich} D.~H.~Delphenich. Spinors and pre-metric electromagnetism. Preprint, 2005. \href{https://arxiv.org/abs/gr-qc/0512128}{arXiv:gr-qc/0512128}.
+\bibitem{FB} A.~Favaro and L.~Bergamin. The non-birefringent limit of all linear, skewonless media and its unique light-cone structure. \emph{Ann. Phys. (Berlin)}, 2011. \href{https://doi.org/10.1002/andp.201000140}{doi:10.1002/andp.201000140}, arXiv:1008.2343.
+\bibitem{Harnett91} G.~Harnett. Metrics and dual operators. \emph{J. Math. Phys.}, 32:84--91, 1991. doi:10.1063/1.529098.
+\bibitem{Harnett} G.~Harnett. The bivector Clifford algebra and the geometry of Hodge dual operators. \emph{J. Phys. A: Math. Gen.}, 25:5649--5662, 1992.
+\bibitem{HehlObukhov} F.~W.~Hehl and Yu.~N.~Obukhov. \emph{Foundations of Classical Electrodynamics}. Birkh\"auser, Boston, 2003.
+\bibitem{Jackson} J.~D.~Jackson. \emph{Classical Electrodynamics}. 3rd ed., Wiley, 1999.
+\bibitem{Krasnov} K.~Krasnov. Fermions, differential forms and doubled geometry. \emph{Nucl. Phys. B}, 936:36, 2018. \href{https://doi.org/10.1016/j.nuclphysb.2018.09.006}{doi:10.1016/j.nuclphysb.2018.09.006}, arXiv:1803.06160.
+\bibitem{LH} C.~L\"ammerzahl and F.~W.~Hehl. Riemannian light cone from vanishing birefringence in premetric vacuum electrodynamics. \emph{Phys. Rev. D}, 70:105022, 2004. \href{https://doi.org/10.1103/PhysRevD.70.105022}{doi:10.1103/PhysRevD.70.105022}, arXiv:gr-qc/0409072.
+\bibitem{LiHorsley} M.~Li and S.~A.~R.~Horsley. The electronic and electromagnetic Dirac equations. \emph{New J. Phys.}, 26, 2024. \href{https://doi.org/10.1088/1367-2630/ad22ba}{doi:10.1088/1367-2630/ad22ba}, arXiv:2308.01869.
+\bibitem{Urbantke} H.~Urbantke. On integrability properties of $SU(2)$ Yang--Mills fields. I. Infinitesimal part. \emph{J. Math. Phys.}, 25:2321--2324, 1984.
+\bibitem{WSI} P.~S.~Wesley, T.~P.~Singh and J.~M.~Isidro. Gravity and electroweak sector from symmetry breaking of an $SO(3,3)$ BF theory. Preprint, 2026. \href{https://arxiv.org/abs/2602.19151}{arXiv:2602.19151}.
+\end{thebibliography}
+\end{document}
