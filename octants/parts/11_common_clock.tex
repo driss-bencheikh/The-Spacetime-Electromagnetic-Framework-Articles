@@ -1,0 +1,184 @@
+\section{The common clock}\label{sec:commonclock}
+Where does a clock come from? Part~I puts it in by an assumption \cite[Assumption~2.16]{PartI}. This section collects three sources, matter, light and gravity, and shows that they answer different questions.
+
+\subsection{Matter: a positive density needs one time}\label{sec:matterclock}
+A field of matter is a complex spinor field $\psi$ with values in $\mathbb C^8$. We identify vectors and covectors by $\eta$ and write $\cl v$ for the Clifford element of $v\in V$, so $\cl v^2=\eta(v,v)$. A \emph{first-order law} on a subspace $W\subseteq V$ is
+\begin{equation}\label{eq:law}
+L=\tfrac i2\bigl(\psi^*A^\mu\partial_\mu\psi-\partial_\mu\psi^*A^\mu\psi\bigr)-\psi^*M\psi,\qquad A(n)=n_\mu A^\mu=\beta\,\cl n\ \text{ Hermitian for } n\in W,
+\end{equation}
+with an invertible matrix $\beta$, a Hermitian matrix $M$ and derivatives along $W$ only. It is \emph{positive} if $A(m)>0$ for some $m\in W$: then $\psi^*A(m)\psi$ is a positive density for the time $m$.
+\begin{theorem}[Positive matter has one time]\label{thm:matter}
+If a law \eqref{eq:law} on $W$, $\dim W\ge2$, is positive with $A(m)>0$, then $\eta|_W$ is Lorentzian, and $m$ has the sign that occurs once. Conversely, every Lorentzian $W$ carries a positive law. In particular $\dim W\le4$, with equality exactly for the signatures $(1,3)$ and $(3,1)$.
+\end{theorem}
+\begin{proof}
+$\beta\cl m$ is invertible, so $\eta(m,m)\ne0$. Let $n\in W$, $n\perp m$, and $Y=\cl m^{-1}\cl n$. Then $A(m)Y=A(n)$ is Hermitian, so $Y$ is self-adjoint for the inner product given by $A(m)$, and $Y^2\ge0$. As $\cl m$ and $\cl n$ anticommute, $Y^2=-\eta(n,n)/\eta(m,m)$. So $\eta(n,n)/\eta(m,m)\le0$, and if it is zero, then $Y=0$ and $n=0$. Hence $\eta$ is definite on $m^\perp\cap W$, with the sign opposite to that of $m$.
+
+Conversely, let $m\in W$ be a unit vector of the sign that occurs once, and complete $m$ and an orthonormal basis of $m^\perp\cap W$ to an orthonormal basis of $V$. The products of its Clifford elements form, up to sign, a finite group. Averaging an inner product of $\mathbb C^8$ over it gives an invariant one, $\psi^*H\psi$ with $H>0$, for which a basis element is self-adjoint if its square is $1$ and anti-self-adjoint if it is $-1$. For $\eta(m,m)=1$ take $\beta=H\cl m$: then $A(m)=H>0$, and $A(n)=H\cl m\cl n$ is Hermitian for $n\in m^\perp\cap W$, because a self-adjoint and an anti-self-adjoint element that anticommute have a self-adjoint product. For $\eta(m,m)=-1$ take $\beta=-H\cl m$. A Lorentzian subspace of $\R^{3,3}$ has at most $1+3$ dimensions.
+\end{proof}
+\checks{mc-1}
+This is known in essence. For the irreducible module of an even-dimensional space Besnard and Bizi \cite[Theorem~1]{BesnardBizi} characterise Lorentzian signature by the existence of a vector that makes the invariant form on spinors definite, after Robinson \cite{RobinsonP} and Baum \cite{Baum}. The version here allows any $\beta$ and any subspace. The point here is the subspace $W$: \emph{in $\R^{3,3}$ matter with a positive density propagates in at most four directions, with one time and three spaces or the reverse.}
+
+Which one time? Let the field carry a charge: the law is invariant under $\psi\mapsto e^{\theta Z}\psi$, so for the terms with derivatives
+\begin{equation}\label{eq:inv}
+Z^*A(n)+A(n)Z=0\qquad\text{for all }n\in W .
+\end{equation}
+We assume that the charge belongs to the arena, up to an ordinary phase: $Z=B+i\alpha$ with a bivector $B\in\mathfrak{spin}(3,3)$ and $\alpha\in\R$. Let $b\in\mathfrak{so}(3,3)$ be the rotation that $B$ generates, $\cl{bv}=[B,\cl v]$.
+\begin{theorem}[The charge fixes the four directions]\label{thm:matterclock}
+Let a positive law \eqref{eq:law} on $W$, $\dim W\ge2$, be invariant under $Z=B+i\alpha$.
+\begin{enumerate}
+\item $bw=0$ for all $w\in W$: the field propagates only in directions that the charge leaves fixed.
+\item If $\dim W\ge3$ and $B\ne0$, then $B$ is the rotation of one definite plane $P$, and $\ker b=P^\perp$ has the signature $(1,3)$ or $(3,1)$. If moreover $\dim W=4$, then $W=P^\perp$, and $W$ determines $B$ up to a factor.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Let $A(m)>0$. From \eqref{eq:inv}, $A(m)^{-1}A(n)=\cl m^{-1}\cl n$ commutes with $Z$, so $\cl m\cl n$ commutes with $B$. Let $n\perp m$, $n\ne0$. Then $\cl m\cl n$ is the bivector $m\wedge n$, and $bm\wedge n+m\wedge bn=0$. So $e^{\theta b}$ fixes $m\wedge n$ and maps the plane $\langle m,n\rangle$ to itself. By \cref{thm:matter} the plane has the signature $(1,1)$, so $b$ acts on it with real eigenvalues $\pm\kappa$. On the other hand $e^{\theta Z}$ preserves the positive form $A(m)$, so it is bounded in $\theta$, and with it $e^{\theta B}=e^{-i\alpha\theta}e^{\theta Z}$ and the conjugation $\cl{e^{\theta b}v}=e^{\theta B}\cl v\,e^{-\theta B}$. Hence $\kappa=0$ and $bm=bn=0$. $W$ is spanned by $m$ and such $n$.
+
+(ii) The group $e^{\theta b}$ has compact closure in the identity component of $SO(3,3)$. It is conjugate into $SO(3)\times SO(3)$, and $b$ to a pair of rotations, one of the temporal and one of the spatial triple. A nonzero rotation of a three-dimensional space fixes exactly one line. So $\ker b$ has the signature $(1,1)$ if both are nonzero, $(1,3)$ if only the first is, and $(3,1)$ if only the second is. The first case is excluded, since $\ker b\supseteq W$ has at least three dimensions. For $\dim W=4$ the two spaces agree, and the elements of $\mathfrak{so}(3,3)$ that annihilate $W$ are the rotations of the plane $W^\perp$.
+\end{proof}
+\checks{mc-2}
+The reason is visible in the proof: \emph{three times, turned by one charge, leave one time}. The number four is $6-2$. All fields that carry multiples of the same $B\ne0$ have the same $W$. With the third axis as the clock, $B$ is the rotation of the two hidden times, the same rotation that acts on a plane wave as its free phase (\cref{of:thm:one}) and on light as duality (\cref{of:prop:null}).
+
+\subsection{Light: each charge has its clock}\label{sec:lightclock}
+\begin{proposition}[The field of clocks]\label{tc:prop:clock}
+For the field of a charge:
+\begin{enumerate}
+\item The test matrix gives the vector $q=u/\varrho$. It is the potential of Li\'enard and Wiechert, $A=\dfrac e{4\pi}\,q$. So the clock is the direction of the potential in this gauge, and the distance is the inverse of its length.
+\item $u(x)$ is constant on the light cones of the charge, and $\partial_\mu u_\nu=\Rd_\mu a_\nu/\varrho$.
+\item There are surfaces of equal time orthogonal to $u(x)$ in an open set only if the charge is not accelerated on the corresponding part of the worldline.
+\item \eqref{fd:eq:rank} determines the line of $u$, not its direction: the arrow of time is not in the field but in the choice of the light that comes from the charge.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $A_\mu=eu_\mu/4\pi\varrho$. (ii) $\partial_\mu s=\Rd_\mu/\varrho$. (iii) The condition is $u^\flat\wedge du^\flat=0$, and $u^\flat\wedge du^\flat=u^\flat\wedge \Rd^\flat\wedge a^\flat/\varrho$. It is zero in an open set only if $a$ lies in the plane of $u$ and $\Rd$ for an open set of directions $\Rd$, and $a\perp u$; so $a=0$. (iv) $\Rd_\mu u^\nu/\varrho$ does not change under $u\to-u$, $\varrho\to-\varrho$.
+\end{proof}
+\checks{tc-10}
+The charge of matter and the field of a charge both ``fix the clock''. They do not say the same thing.
+\begin{theorem}[Which four directions, and which observer]\label{tc:thm:two}
+Let $P\subset\R^{3,3}$ be a positive definite plane, $B$ its rotation and $W=P^\perp$, and let $u$ be a unit timelike vector.
+\begin{enumerate}
+\item The transformations of $SO_0(3,3)$ that preserve $B$ form a group of dimension $7$, which contains all Lorentz transformations of $W$. It fixes no vector except zero. So the charge of matter gives the four directions $W$, but no observer in $W$.
+\item The transformations that preserve $u$ form $SO_0(2,3)$, of dimension $10$. It takes every positive definite plane orthogonal to $u$ to every other. So a clock $u$ alone gives no $W$.
+\item The pairs $(P,u)$ with $u\in W$ correspond one to one to the pairs $(V^+,\hat n)$ of a temporal triple and a unit vector in it, by
+\[
+V^+=P\oplus\R u,\quad\hat n=u;\qquad P=V^+\cap\hat n^\perp .
+\]
+Both families have the dimension $8+3=9+2=11$, and what preserves a pair is $SO(2)\times SO(3)$, up to finite parts.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) An element that commutes with $B$ preserves $P$ and $W$; the algebra is $\mathfrak{so}(2)\oplus\mathfrak{so}(1,3)$. A fixed vector has components in $P$ and $W$ that are fixed by the rotations of $P$ and by the Lorentz group of $W$, so both are zero. (ii) $u^\perp$ has signature $(2,3)$. By Witt's theorem its isometries take a positive definite plane to any other one, and reflections that preserve the plane bring the isometry
+into the identity component. (iii) $V^+$ is positive definite because $u\perp P$ is timelike, and the two maps are inverse to each other. The planes $P$ form a space of dimension $2\cdot4=8$ and the $u\in W$ one of dimension $3$; the triples have dimension $3\cdot3=9$ and the unit vectors in them $2$.
+\end{proof}
+\checks{tc-11}
+The two clocks are not rivals. The charge of matter says which of the three times is ours; it is a property of the law. The field of a charge says which observer in our spacetime $W$; it is a property of the state. The assumption of Part~I, a temporal triple $V^+$ and a clock $\hat n$ in it, is by (iii) the sum of the two answers. In particular the triple depends on the observer: two charges with different velocities have the same $W$ and $P$ but different triples $P\oplus\R u_1$ and $P\oplus\R u_2$.
+
+By \cref{sec:sep}, in general position the derivatives of the field at one point fix $u_1$, $u_2$ and the charges locally, hence also the relative velocity. The charges have a common clock only if they are at rest relative to each other. Part~III defines a common clock for moving bodies as the direction of $\sum_am_au_a$ \cite[Prop.~7.23(ii)]{PartIII}. It needs the masses, and for charges in arbitrary motion they do not occur in the field. The sum with the charges, $\sum_ae_au_a$, cannot replace it: for opposite charges of the same size $u_1-u_2$ is spacelike or zero.
+
+\subsection{Gravity: one clock}
+\begin{corollary}[A triple from matter and gravity]\label{gc:cor:triple}
+Let the charge of matter fix $W$ (\cref{thm:matterclock}), and let the metric on $W$ have a Weyl tensor of type~I at a point. Then $V^+=P\oplus\R u_Q$ and $\hat n=u_Q$ are a temporal triple and a clock in it at this point, up to the direction of time. They need no derivative of the curvature and no single body that is singled out.
+\end{corollary}
+\begin{proof}
+$u_Q\in W$ is timelike by \cref{gc:thm:point}(ii). Apply \cref{tc:thm:two}(iii).
+\end{proof}
+\checks{gc-11}
+Gravity does not replace the charge of matter. The metric whose Weyl tensor is used lives on $W$, so $W$ has to be known first. For several bodies in uniform motion the common clock is that of \cref{gc:cor:common}. \Cref{tab:clocks} collects the sources.
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{3.5cm}L{3.3cm}L{3.7cm}L{4.0cm}@{}}\toprule
+ & charge of matter & light & gravity\\\midrule
+which four directions & yes & no & no\\
+observer at one point & no & no & yes, if type I\\
+observer of one body & no & yes, with derivatives & yes, with derivatives\\
+charge, mass & no & charge & mass\\
+one clock for free bodies & no & no & yes, $\sum m_au_a$, $N\le4$\\
+one clock for bound bodies & no & yes, $N\le3$, three not on one line, up to relative order $v^2$, if the forces are known & yes, $N\le4$, with the momentum of the attraction\\\bottomrule
+\end{tabular}
+\caption{The sources of a clock. The entries for bound bodies are those of \cref{sec:bound}. The numbers $N$ of bodies rest on computed ranks.}\label{tab:clocks}
+\end{table}
+
+\subsection{Bound bodies}\label{sec:bound}
+The bodies we know are bound: planets, double stars, atoms. Then the velocities change with time, and the energy of the attraction has a momentum of its own. The bodies are points with masses $m_a$, places $\bx_a$ and velocities $\bv_a$, $d_{ab}=|\bx_a-\bx_b|$ and $\bn_{ab}=(\bx_a-\bx_b)/d_{ab}$, in harmonic coordinates; for the charges we write $q_a=e_a/\sqrt{4\pi}$ here, so that the electric force between two of them is $q_aq_b/d_{ab}^2$, as the gravitational one is $m_am_b/d_{ab}^2$. For a bound system with velocities of the size $v$ and distances of the size $a$ the masses are of the size $v^2a$. All statements are expansions in $v$; the first correction to Newton, of relative order $v^2$, is called 1PN. To this order the conserved momentum of attracting bodies is known \cite{ABF}:
+\begin{equation}\label{bc:eq:P}
+\begin{aligned}
+\mathbf P&=\sum_am_a\bigl(1+\tfrac12v_a^2\bigr)\bv_a-\sum_a\sum_{b\ne a}\frac{m_am_b}{2d_{ab}}\bigl(\bv_a+\bn_{ab}(\bn_{ab}\cdot\bv_a)\bigr),\\
+M&=\sum_am_a\bigl(1+\tfrac12v_a^2\bigr)-\sum_{a<b}\frac{m_am_b}{d_{ab}} .
+\end{aligned}
+\end{equation}
+The first sums are the space and time parts of $\sum m_au_a$. The rest is the momentum and the energy of the attraction. The clock of the bound system is the direction $\hat u$ of $(M,\mathbf P)$. For two bodies the source gives \eqref{bc:eq:P} directly; for more bodies the terms are the sums over the pairs.
+\begin{proposition}[The sum over the bodies wobbles]\label{bc:prop:wobble}
+Let two attracting bodies have relative velocity $\bv$, distance $d$, direction $\bn=\bn_{12}$, and $m=m_1+m_2$, $\nu=m_1m_2/m^2$. In the frame of the clock, $\mathbf P=0$, the direction of $\sum m_au_a$ has to lowest order the velocity
+\[
+\mathbf w=\frac\nu2\,\frac{m_2-m_1}{m}\,\frac md\,\bigl(\bv+\bn(\bn\cdot\bv)\bigr).
+\]
+On a circular orbit this is a vector of constant length $\frac\nu2\frac{|m_2-m_1|}{m}v^3$ that turns once per orbit. It is zero for equal masses.
+\end{proposition}
+\begin{proof}
+For $\mathbf P=0$, \eqref{bc:eq:P} says that the first sum equals the second. There the lowest order suffices, $\bv_1=\frac{m_2}m\bv$ and $\bv_2=-\frac{m_1}m\bv$. Divide by $m$. On a circle $\bn\cdot\bv=0$ and $m/d=v^2$.
+\end{proof}
+\checks{bc-1, bc-2}
+So $\sum m_au_a$ is the clock up to a relative error $v^2$, and only the total momentum is exact at this order. For the Sun and Jupiter $|\mathbf w|=1.2\cdot10^{-8}$~m/s. The rule $\sum m_au_a$ of \cite[Prop.~7.23(ii)]{PartIII} therefore holds for bodies without energy of interaction; with attraction the terms of \eqref{bc:eq:P} have to be added.
+\begin{proposition}[Attraction in the tide]\label{bc:prop:near}
+Consider slow attracting bodies and a point outside them, at a distance of the size $a$.
+\begin{enumerate}
+\item $\mathcal E$, $\mathcal H$, their space derivatives and $\partial_t\mathcal E$ are to leading order those of free bodies with the same masses, places and velocities. The corrections have the relative order $v^2$.
+\item $\partial_t\mathcal H$ contains the accelerations already at its leading order.
+\item At 1PN order all these numbers are functions of the $7N$ data $m_a,\bx_a,\bv_a$ alone.
+\item If the leading part of this map has rank $7N$ at some data, the full map has rank $7N$ there for all sufficiently small velocities. Then the data and by \eqref{bc:eq:P} the clock $\hat u$ are fixed locally.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The 1PN metric in harmonic coordinates is known \cite{Blanchet}. With $U=\sum m_a/r_a$ it is $g_{00}=1-2U+O(v^4)$, $g_{0i}=4\sum m_av_a^i/r_a+O(v^5)$, $g_{ij}=-(1+2U)\delta_{ij}+O(v^4)$, and the terms of order $v^4$ in $g_{00}$ are functions of the $m_a,\bx_a,\bv_a$ and accelerations. (i) To leading order $\mathcal E=-\nabla\nabla U$, and $\mathcal H$ comes from the derivatives of $g_{0i}$ and from
+$\partial_t\nabla U$. This is linear in the masses, and a time derivative of $U$ brings a velocity, not an acceleration. Products of fields and the attraction enter two orders higher. (ii) $\partial_t$ of $\bv_a$ is an acceleration. (iii) The accelerations are those of Newton's law, functions of masses and places. (iv) After division of each component by its leading power of $v$ the map and its first derivatives depend continuously on $v$ down to $v=0$. So a minor of the Jacobian matrix that is not zero at $v=0$ is not zero for small $v$.
+\end{proof}
+\checks{bc-3, bc-4}
+This is the essential point. \emph{For a charge moved by unknown forces the acceleration is a further unknown. For bodies that move under their own attraction it is not: the law of motion gives it.} At random data the computed ranks for $N=1,2,3,4$ are $7,14,21,28$: at leading order without $\partial_t\mathcal H$, at leading order with all first derivatives, and with the 1PN terms at the speed $0.1$ (check bc-5). So the result for up to four free bodies survives. Five bodies would need $35$ numbers, and a field in empty space has only $34$. (For five bodies the check prints the rank $35$ at the speed $0.1$. This is an error of the approximation: the metric used solves Einstein's equations only up to higher orders, and at small speeds the smallest singular value falls like $v^2$.) In an example with two bound bodies the formulas for free bodies, with $\partial_t\mathcal H$ left out, give the velocity of the clock with an error of $2.3\cdot10^{-3}$ and $6.0\cdot10^{-4}$ of the speed, at the speeds $0.1$ and $0.05$: the expected factor of four. With the attraction included the clock of \eqref{bc:eq:P} was found again from starts ten per cent off (check bc-6).
+
+\paragraph{From far: a bound system is one body.} Free bodies fly apart; bound bodies stay together. Therefore one can go away from them and use the rule for one body, \cref{gc:prop:mass}, with $\mu=-\frac12$ times the eigenvalue of $Q$ of largest size and $k_\pm$ from its eigenvector. This needs no knowledge of how many bodies there are.
+\begin{proposition}[Errors far away; estimate]\label{bc:prop:far}
+Let the system have size $a$ and speed $v$. For $a\ll r\ll a/v^2$ the rule gives the clock $\hat u$ of \eqref{bc:eq:P} with an error of the order
+\[
+v\Bigl(\frac ar+v^2\,\frac ra\Bigr),
+\]
+and the mass $M$ with a relative error of the order $a^2/r^2+v^2$ and further terms that grow with $r$. The error of the clock is smallest at $r\approx a/v$, and there it is of the order $v^2$. If $Q$ and its derivatives are first averaged over an orbit, at a place at rest in the frame of the clock, the errors are of the order $va/r$ and $a^2/r^2$ plus terms that vanish with $v$ and $M/r$.
+\end{proposition}
+\begin{proof}[Derivation]
+In the frame of the clock, with the origin at the centre of mass, the weak field far away has the mass $M$, the angular momentum $J\sim Mav$ and the quadrupole $I\sim Ma^2$, whose time derivatives bring factors $v/a$. The mass gives $M/r^3$ in $\mathcal E$. The other terms are
+\[
+\mathcal E:\ \frac I{r^5},\ \frac{\ddot I}{r^3},\ \frac{\ddddot I}{r}\,;\qquad \mathcal H:\ \frac J{r^4},\ \frac{\dot I}{r^4},\ \frac{\dddot I}{r^2}
+\]
+and higher ones. A velocity $w$ of the body gives $\mathcal H\sim wM/r^3$. So the error of $u$ is of the order $\mathcal Hr^3/M$, which is the first formula. Its two terms are equal at $r=a/v$. The average over an orbit removes every time derivative and leaves $J$ and the mean of $I$. For $r\sim a/v^2$ the wave $\ddddot I/r$ is as large as the tide $M/r^3$. Terms of second order in $M/r=v^2a/r$ were left out.
+\end{proof}
+\checks{bc-7}
+The estimate was checked for a circular pair of equal masses with $a=1$, $v=0.01$, with the exact linear field of mass, angular momentum and quadrupole (check bc-7):
+\begin{center}\small
+\begin{tabular}{@{}rcccc@{}}\toprule
+ & \multicolumn{2}{c}{at one moment (worst of eight)} & \multicolumn{2}{c}{averaged over an orbit}\\
+$r/a$ & error of $u$ / $v$ & error of $M$ / $M$ & error of $u$ / $v$ & error of $M$ / $M$\\\midrule
+10 & $4.6\cdot10^{-2}$ & $7.6\cdot10^{-3}$ & $1.5\cdot10^{-2}$ & $3.4\cdot10^{-3}$\\
+100 & $7.8\cdot10^{-3}$ & $1.1\cdot10^{-4}$ & $1.5\cdot10^{-3}$ & $3.4\cdot10^{-5}$\\
+1000 & $4.8\cdot10^{-2}$ & $1.0\cdot10^{-3}$ & $1.5\cdot10^{-4}$ & $3.4\cdot10^{-7}$\\\bottomrule
+\end{tabular}
+\end{center}
+The best distance is $a/v=100$, the length of the emitted wave up to a factor of $\pi$. At one moment the clock of a bound pair can be read from afar only up to $v^2$. \emph{Whoever wants it better has to wait for a whole orbit.}
+
+\paragraph{Light alone: bound charges can be weighed.} The field of a charge depends on its acceleration, and for bound charges the acceleration depends on the masses. By \cref{tab:charges} the second derivatives of the field at one point fix the size, place, velocity and acceleration of up to three charges, up to separate possibilities.
+\begin{proposition}[Weighing by light]\label{bc:prop:light}
+Let slow charges move only under their own gravity and electric forces, and let their $q_a,\bx_a,\bv_a$ and accelerations $\mathbf a_a$ at one common time be known. To leading order:
+\begin{enumerate}
+\item If gravity alone acts, the masses of two bodies are $m_2=|\mathbf a_1|d^2$, $m_1=|\mathbf a_2|d^2$. The masses of three bodies that are not on a line are the only solution of the linear equations $\mathbf a_a=\sum_{b\ne a}m_b(\bx_b-\bx_a)/d_{ab}^3$.
+\item If the electric force alone acts, $m_1=|q_1q_2|/(|\mathbf a_1|d^2)$, $m_2=|q_1q_2|/(|\mathbf a_2|d^2)$.
+\item If both act on two bodies that attract each other, $m_1=s|\mathbf a_2|$, $m_2=s|\mathbf a_1|$ with
+\[
+s=\frac12\Bigl(d^2\pm\sqrt{d^4+\frac{4q_1q_2}{|\mathbf a_1||\mathbf a_2|}}\Bigr).
+\]
+For charges of equal sign only the upper sign is possible. For opposite charges both solutions are positive; they agree only if $m_1m_2=|q_1q_2|$.
+\item If both act on three bodies that are not on a line, only one set of positive masses is possible, whatever the charges are.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) is Newton's law. For three bodies the two directions from one body to the others are independent, so $\mathbf a_a$ gives the two other masses. (ii) is Coulomb's law. (iii) $m_1|\mathbf a_1|=m_2|\mathbf a_2|=(m_1m_2-q_1q_2)/d^2$. With $m_1=s|\mathbf a_2|$, $m_2=s|\mathbf a_1|$ this is $s^2-d^2s-q_1q_2/(|\mathbf a_1||\mathbf a_2|)=0$. The product of the solutions has the sign of $-q_1q_2$, and their sum is positive. For $q_1q_2<0$ it is $|q_1q_2|/(|\mathbf a_1||\mathbf a_2|)$, while $m_1m_2=s^2|\mathbf a_1||\mathbf a_2|$; this gives the case in which they agree.
+
+(iv) Put $p_{ab}=m_am_b-q_aq_b$. As in (i) the accelerations give the numbers $p_{ab}/m_a$ for all $a\ne b$. Let $m_a'=t_am_a$ be a second solution, with $p_{ab}'$. Then $p'_{ab}=t_ap_{ab}=t_bp_{ab}$. If $p_{ab}\neq0$, then $t_a=t_b=t$ and $(t-1)(t\,m_am_b+q_aq_b)=0$, so $t=1$ or $q_aq_b<0$. If $p_{ab}=0$, then $p'_{ab}=0$, so $q_aq_b=m_am_b>0$ and $t_at_b=1$. Suppose that some $t_a\ne1$. Then for each pair either $q_aq_b<0$ and $t_b=t_a$, or $q_aq_b>0$ and $t_b=1/t_a$, first for the pairs with this body and then, since now no $t_b$ is $1$, for the third pair too. The product of the three numbers $q_aq_b$ is positive, so the second case occurs for an odd number of pairs. Going once around the triangle gives $t_a=1/t_a$, a contradiction.
+\end{proof}
+\checks{bc-8, bc-9}
+The field shows each charge at its own earlier time. Since velocity and acceleration are read as well, the places can be moved to a common time; in the check this leaves errors that fall faster than $v^2$. For two opposite charges the masses are known up to the choice in (iii), which has to be made by something else, for example by the gravity of the pair. The clock does not wait for it: the factor $s$ cancels from $\sum m_a\bv_a/\sum m_a$. So for two bound charges, and for three that are not on a line, light gives the clock up to the relative order $v^2$, where it fixes the charges, places, velocities and accelerations. This is how astronomers have always weighed: Kepler's third law. \emph{Light sees the clock of each charge; when the charges are bound, it also sees how strongly each one counts.}

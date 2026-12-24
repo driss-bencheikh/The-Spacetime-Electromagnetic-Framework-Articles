@@ -1,0 +1,136 @@
+102 checks passed, 0 failed; 11 of 11 scripts ended without error
+Python 3.13.18, numpy 2.5.3, scipy 1.18.1, sympy 1.14.0
+
+== sphere_checks.py: rounded octants, waves, clocks, averages
+PASS os-1: annihilator of q in M is the graph s = -R(q) t, orientation [-1]; of q in M* the graph s = +R(q) t, orientation [-1]; R(q)/|q|^2 in SO(3)
+PASS os-2: corners = diagonal R with the pole signs; the lifts have order 16 and g_i g_j act on M as quaternion units; A in SO(V+): R -> R A^T
+PASS os-3: three equations = eight d'Alembert waves, one per octant; F(t + R^T x) psi_R solves the wave and the Dirac equation of R^(3,3)
+PASS os-4: SO(3) average of F_R(t + R^T x) = sphere average over k (0.29269559); (+-w1,+-w2,+-w3) are eight points of the sphere |k| = |w|
+PASS os-5: metric = sym(XR) on both spheres, trace = <psi,B_x psi>; X = 1: eigenvalues 1, h, h with h = q0^2 - |q|^2
+PASS os-6: unequal clocks: {(1, 2): 14264, (2, 1): 3794, (3, 0): 1942}; equal clock: {(1, 2): 16400, (3, 0): 3600}, definite share 0.1800 (exact 0.1817)
+PASS os-7: stationary points of tr(XR), X = diag(1,1.7,2.6): the eight corners, indices even [0, 1, 2, 3], odd [0, 1, 2, 3]; X = 1: R^2 = 1; clock flow ends in the corners
+PASS os-8: conversion matrix C: top eigenvalue = sum of singular values, its line = octant of the polar rotation, chirality = sign det C
+PASS os-9: G N_R = N_(-R^T), metric reversed; antipode iff R^2 = 1; same parity: planes meet in a line; opposite parity: transverse iff q.q' != 0
+PASS os-10: averages over the 8 corners and over the sphere agree up to degree 3 (hence D = 3<e_n d_n>, <1-2nn^T> = 1/3) and differ at degree 4: 1/9,1/9 against 1/5,1/15
+PASS os-11: 2^m corners = Poincare polynomial of O(m) at m = 3,6,9; Betti sum of Gr(N,m) = C(m,N); (planes, half-spinor sphere) dimensions [(3, 3), (15, 31), (36, 255)]
+PASS os-12: radial equation with angular momenta; average of a spherical profile 0.18230354 = [Phi(s+rho) - Phi(s-rho)]/(2 s rho)
+PASS os-13: four conditions on (E, B); no transverse solution for k != +-n, one field only for k = +-n; no Maxwell wave
+PASS os-14: stationary octants keep the length in each singular block, and every direction with these lengths is reached (300 cases)
+PASS os-15: R' = X - R X R and f' = |R'|^2/2 from the spinor flow; X = S: stationary iff (S R)^2 = 1
+all checks pass
+
+== metrics_checks.py: octant metrics, duality, stress, clock flow, rungs
+PASS me-1: the eight planes; g_sigma = diag(sigma_i x_i) for random positive clocks; signatures (3-N,N); trace = eigenvalue of B_x
+PASS me-2: the reflections carry octant planes to octant planes and keep eta and theta; the scalings (mu, 1/mu) of a pair of opposite planes are isometries
+PASS me-3: duality reverses the metric; on the plane turned by a: cos 2a g_sigma and eta = 2 sin 2a diag(sigma); annihilators of mixtures 2 (perpendicular), 0 (else), 3 (pure)
+PASS me-4: electric and magnetic octants along u: same weighted metric (XH + HX)/2, signature (2,1); plane kept only if Xu || u; the example diag(3/2,1/2,1)
+PASS me-5: psi^T Gamma e_i e_{j+3} psi = twice the Maxwell stress, energy, energy flow E x B, duality; mixed terms: 2 covariant ones, none after the quarter turn
+PASS me-6: eigenvalues 2u, |lam|^2, -|lam|^2; square; rank one exactly for null fields (20 null, 40 other fields)
+PASS me-7: unequal clocks: rank two on null fields, and a non-null field with a degenerate form
+PASS me-8: rates of the clock boost on the displacement axes and on E and B; the pairing y^T T F y' is alternating and preserved; magnetic fields annihilate the time axis
+PASS me-9: rungs 1, 2, 3: octants by their planes, trace, binomial multiplicities; a class of weights fixed by the antipode exists only at rung 2
+PASS me-10: M x M = 6 + 10, both irreducible; under the Lorentz algebra 10 = 9 + 1 with the metric as the scalar
+all checks pass
+
+== varying_checks.py: octants that turn from point to point
+PASS of-1: symmetric in (a,b), antisymmetric in (b,d) => zero (m = 3, 6); [V_a,V_b] = -(V_a R_cb - V_b R_ca) d_xc
+PASS of-2: R = G(y), y = t + R^T x: V_a R = 0 (max 1.4e-10) for the Cayley field and an arbitrary local one; a generic field fails (0.96)
+PASS of-3: wave equation 2e-07 (terms 0.44), Dirac equation 2e-10, conservation laws 7e-09
+PASS of-4: axis y1 - y2 +- y1 x y2, never orthogonal to y1 - y2; one y for each point; det M = (1 - 2 y.z/Y)^2 + 4|z|^2/Y^2
+PASS of-5: integral of u over space 5.5683, 5.5721 at two times; integral of F 5.5683
+PASS of-6: rays with two directions always meet; exp(phi T e3 / 2) on the spinor = rotation of the times about e3 on R
+PASS of-7: null field = eps (R e1, R e2), Poynting vector eps^2 R e3; duality by a = rotation by -a about the clock axis e3
+PASS of-8: slice: rays straight 2e-11, shear 1e-11, twist 2.10; y = x at tau = 0; det M = |1 + 2 tau (y3 + i)/Y|^2
+PASS of-9: Maxwell's equations 3e-10 (terms 0.16); null, energy density = (1+y^2)^-4 / det M; the three columns of G/(1+x^2)^2 are divergence-free; half turn along each ray
+PASS of-10: R A^T = 1 for A = R; connection R^T dR flat; the planes of all even octants span all 15 bivectors
+PASS of-11: wave equation at m = 4, 6 (2e-07, 2e-07); same-parity planes in general position cross exactly for even m
+PASS of-12: leaves y = const: null, second fundamental form zero, signature (3,3)
+all checks pass
+
+== pair_checks.py: pairs of octants, the field of a charge
+PASS oc-1: f = R[eps(e1 + i e2) + lam e3] for both roots; k = (S + aE + bB)/N; energy eps^2 + |lam|^2/2 (400 fields)
+PASS oc-2: R_+^T R_- = rotation about (b, -a, 0) by theta, tan(theta/2) = |lam|/eps; common direction bE - aB
+PASS oc-3: energy flow along the bisector, eps^2/cos(theta/2); boost with speed cos(theta/2) removes it; opposite pair with 2 eps1 eps2 = |lam|^2/2
+PASS oc-4: moving charge: Maxwell residual 1.5e-07; E.n = e/(4 pi rho^2); cos(theta/2) = |B|/|E|; -e: half turn about the clock; at rest tan(theta/2) = 1/(r a_T)
+PASS oc-5: flux of the clock component = e (1.000000000000); E_T = 0 in 2 directions, indices [1, 1]
+PASS oc-6: turn about the ray from -v_T to the direction of the acceleration part, largest 179.90 deg < 180; none for v = 0
+PASS oc-7: d_t lam + div(lam k) = -i lam k.curl k: moving charge 1.9e-08, twisted charge with twist up to 2.04
+PASS oc-8: rays of the charge as an integrable octant field in six dimensions: V_a R = 0 and density 4.0e-11, wave equation 1.1e-06 relative
+PASS oc-9: R_+ and R_- turned by the same local rotation of the times: the angle theta is unchanged
+PASS oc-10: change of the second flow along itself: uniform motion 2.3e-12, accelerated 2.3e-02 at least
+PASS oc-11: twisted charge: static Maxwell, charge e and moment e a; after one turn around the ring f -> -f and the two flows are exchanged
+PASS oc-12: rays of the knot at size 0: all meet the light-like line x = -t e3
+all checks pass
+
+== displacement_checks.py: from a field to a displacement
+PASS fd-1: polynomial rules of degree 1..5: [0, 0, 0, 0, 0]; control, quadratic to symmetric tensors: 3
+PASS fd-2: F not null: no fixed vector, exactly two fixed lines, both light-like; F null: one fixed vector, along E x B (50 fields)
+PASS fd-3: linear rules with 0..4 derivatives: [0, 2, 0, 2, 0]; the two basic ones are p.F and p.*F and vanish on waves
+PASS fd-4: first derivatives of a field in empty space: 16 numbers; quadratic rules with one derivative: 2
+PASS fd-5: accelerated charge: R = displacement from the charge, F = R ^ w, relative error 1.8e-08; same R for 5e and for -e
+PASS fd-6: random simple fields and gradients: F = R ^ w with R.g = -2, w.g = 0; w unique (200 cases)
+PASS fd-7: second derivatives: velocity, distance rho and e of the charge recovered, largest error 4.3e-06
+PASS fd-8: 13 data of the charge -> (F, dF): kernel dimension 2 in five cases (singular values 1e-02 against 3e-10); it changes e but not R
+PASS fd-9: uniform motion, other light direction: R leads to the advanced position of the charge, 7.1e-12
+PASS fd-10: boosted and rotated field: the rule gives the transformed displacement, 4.3e-11
+PASS fd-11: straight rays in empty space: R = 2k/div k, 2.1e-09
+all checks pass
+
+== charges_checks.py: two charges, the clock in a field
+PASS tc-1: second singular value of 1 - dR over the first: one charge < 4e-09; two at rest > 3e-02; two moving > 2e-01
+PASS tc-2: charge plus light along its rays: Maxwell holds, same R, test passed, 2e-08
+PASS tc-3: distance to the charge centre times r: 1.29, 1.27, 1.27; error near a charge over r^3: 0.17, 0.17; neutral pair on its axis: 2r/3
+PASS tc-4: R infinite: equal charges at distance 2a, circle of radius 0.707107 a in the middle plane and cone with tan = 2.829 at the neutral point; opposite charges: middle plane
+PASS tc-5: E.B = lam1 lam2/(rho1 rho2) det(R1,u1,R2,u2) up to sign, 3e-16
+PASS tc-6: rank and what is fixed, by (order, charges): (0, 1): 5 -, (0, 2): 6 -, (1, 1): 11 R, (1, 2): 22 R, (1, 3): 22 -, (2, 1): 15 Reva, (2, 2): 30 Reva, (2, 3): 45 Reva, (2, 4): 52 -, (3, 1): 18 Reva, (3, 2): 36 Reva, (3, 4): 72 Reva, (3, 5): 90 Reva, (3, 6): 100 -; smallest nonzero singular value 6e-05
+PASS tc-7: second derivatives, two charges, R, e, v and acceleration fixed in each case; rank: same ray 27, opposite sides 30, at rest 30, same velocity 30
+PASS tc-8: second pair at [ 1.051 -0.03  -0.02 ], [0.078 0.932 0.45 ]: same F and dF to 3e-16; second derivatives differ by at least 1.2e-02 (best of 10 fits)
+PASS tc-9: two moving charges recovered from the second derivatives at one point, start 10 per cent off: 8 of 8 runs converge, largest error in e, R, v, a 9e-14
+PASS tc-10: u/rho from the second derivatives; d_mu u_nu = R_mu a_nu/rho; 1e-08
+PASS tc-11: stabilisers in so(3,3): charge 7, observer 10, both 4 = the stabiliser of (temporal triple, clock in it); vectors fixed by the charge's stabiliser: 0
+PASS tc-12: charges at rest: two pairs on a ray agree up to second derivatives, not third: [True, True, True, False]; 583 other configurations: second derivatives suffice; 17 on a line: they do not
+all checks pass
+
+== moving_checks.py: charges and masses in uniform motion
+PASS tc-13: closed form and exact series determine each other up to order 3, error 3e-10, numbers [6, 22, 52, 100]
+PASS tc-14: four worldlines, charges and masses: third derivatives separate all, smallest singular value 3e-04 and 9e-04; second derivatives fail exactly at the exception; (equal velocities, exception): number ((1, 1, 1, 1), False): 3594, ((1, 1, 1, 1), True): 836, ((2, 1, 1), False): 1209, ((2, 2), False): 172, ((3, 1), False): 175, ((4,), True): 14
+PASS tc-15: expansion in the plane has positive coefficients; order of vanishing at most 2K-2, reached, and 2K-1 with linear numerators: 288 sets with K = 2 to 5, half-integer powers -3/2 and -5/2
+PASS tc-16: solutions near an exception: dimension 11 = 4 (plane) + 2 (event) + 4 (velocities) + 1 (scale); arbitrary motion along a line, (side, order): (rank, unknowns, all but the highest derivatives fixed) {(1, 1): (3, 8, False), (1, 2): (6, 10, False), (1, 3): (10, 12, False), (1, 4): (13, 14, True), (-1, 1): (3, 8, False), (-1, 2): (6, 10, False), (-1, 3): (10, 12, False), (-1, 4): (14, 14, True)}
+PASS tc-17: magnetic field: numerator constant, error 1e-14; magnetic tide: numerator linear, second differences 1e-14
+PASS tc-20: two worldlines of one charge: same magnetic field at all times for one observer, difference 7e-16, different for another in 20 of 20 cases; charges on a ray, ranks up to order 2N-2 for N = 1 to 5: [1, 3, 5, 7, 9]
+all checks pass
+
+== three_checks.py: three charges and three masses
+PASS tc-18: relations between two frames, degrees 1 to 6 for fields and 2 to 5 for tides: [1, 0, 0, 0, 0, 0], [1, 0, 0, 0], smallest nonzero singular value 6e-03; three velocities in a plane, degrees 3 to 5: [2, 2, 2]; n random velocities, degree n = 3, 4, 5: [0, 0, 0], smallest singular value 2e-01, 8e-03, 3e-02
+PASS tc-19: six worldlines, charges and masses, 144000 sets of 8 kinds, all 11 ways to repeat velocities: dependent up to order 5: 0; up to order 4: 36000 = 2 x 18000, exactly the exceptions in the plane
+
+== gravity_checks.py: gravity at one point
+PASS gc-1: stabiliser dimension and fixed vectors: I 0 (only three half turns, fixing 1 vector, the observer), D (2, 0), N (2, 1), light-like
+PASS gc-2: one moving mass: R = -3k/(k.d log mu), u and rho from the two roots, m = mu rho^3, 7e-12
+PASS gc-3: charge and mass on one worldline: Q = mu (1 - 3 f f/(f.f)), lam^3/mu^2 = q^3/m^2, 4e-15; Qf + 2 mu f = 0 on one worldline, 1.06 (relative) on two; at a right angle f is an eigenvector but this is 1.22
+PASS gc-4: two masses at rest: the principal observer is the rest frame; two eigenvalues agree on the axis and on one circle
+PASS gc-5: slow masses: velocity of the principal observer against the tidal mean, relative error 5.4e-05, 1.4e-05 at half the speed
+PASS gc-6: far from two masses: transverse difference to the common clock times r: 0.57, 0.57, 0.56; along the ray it grows like r: -12.7, -25.3, -50.5
+PASS gc-7: ranks {('mass', 0): [5, 9, 10], ('mass', 1): [7, 14, 21, 28, 34], ('both', 0): [6, 12, 16], ('both', 1): [8, 16, 40, 48, 56]}; P = sum m u of two masses recovered in 5 of 5 runs, error 7e-16
+PASS gc-8: far from two bodies: gravity leads to the centre of mass, light to the centre of charge (errors times r: 1.58, 1.20); difference -0.670 -> -2/3
+PASS gc-9: charged and rotating body, exact solution: field equations, common light directions; r - i a cos(theta), q and M from the two fields, 1e-09
+PASS gc-10: eigenvectors of Q and i times them: an orthonormal basis of signature (3,3), eight null planes, 3e-15
+PASS gc-11: plane of the charge of matter and principal observer: a temporal triple, 4e-16
+all checks pass
+
+== matter_checks.py: matter and its charge
+PASS mc-1: positive laws for the signatures (1,1) (1,2) (1,3) (2,1) (3,1); for the others no definite A(m)
+PASS mc-2: the bivectors that generate symmetries form one line, commute with all of W and turn a definite plane (12 random W)
+all checks pass
+
+== bound_checks.py: bound bodies
+PASS bc-1: rate of change goes with the power 8.00 of the speed for the total momentum and 5.95 for sum m u
+PASS bc-2: velocity of sum m u in the frame of zero total momentum: formula, relative error 2e-06; Sun and Jupiter 1.2e-08 m/s
+PASS bc-3: Ricci tensor 00, 0i, ij goes with the powers 5.96, 4.96, 3.93 of the speed (field: 2, 3, 2); far away the mean mass is sum m + kinetic + potential energy: ratio 1.0001, 1.0004
+PASS bc-4: tide, magnetic part, their space derivatives and the rate of the tide: leading order that of free bodies (5e-09), corrections 5.4e-02, 1.4e-02 at the speeds 0.1, 0.05; the rate of the magnetic part feels the attraction at once (0.20)
+PASS bc-5: ranks for 1..5 bodies: with attraction at speed 0.1 [7, 14, 21, 28, 35]; leading order [7, 14, 21, 28, 34], without the rate of the magnetic part [7, 14, 21, 28, 29]; smallest singular values for 4 bodies 3.0e-02, 3.0e-02, 6.6e-03; for 5 bodies, over the square of the speeds 0.05, 0.025, 0.0125: 2.10, 2.12, 2.11
+PASS bc-6: bound pair: velocity of the clock with the formulas for free bodies wrong by 2.3e-03, 6.0e-04 of the speed (0.1, 0.05); with attraction found in 4 of 4 runs, error 3e-17
+PASS bc-7: bound pair at speed 0.01, separation 1; distance: error of the clock in units of the speed, error of the mass | mean over an orbit: 10: 4.6e-02, 7.6e-03 | 1.5e-02, 3.4e-03; 30: 1.6e-02, 8.0e-04 | 5.0e-03, 3.8e-04; 100: 7.8e-03, 1.1e-04 | 1.5e-03, 3.4e-05; 300: 1.5e-02, 3.2e-04 | 5.0e-04, 3.8e-06; 1000: 4.8e-02, 1.0e-03 | 1.5e-04, 3.4e-07
+PASS bc-8: masses from place, velocity and acceleration of two bound charges: gravity only 1.8e-06, 1.4e-07 at the speeds 0.1, 0.05; both forces 1.5e-05, 6.7e-07, with a second solution for opposite charges and one solution for equal signs; electric force ten times gravity 6.9e-07
+PASS bc-9: three bodies with gravity and electric force, random charges of both signs: 732 searches in 61 cases, always the true masses, error 2e-14
+all checks pass

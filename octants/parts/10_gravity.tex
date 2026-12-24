@@ -1,0 +1,151 @@
+\section{Gravity at one point}\label{sec:gravity}
+The electromagnetic field at one point fixes no observer, and the masses are not in it. Gravity acts on masses. We put the tide in the place of the field. Metric $(+,-,-,-)$, $G=c=1$. In empty space the curvature is the Weyl tensor $C$. With its electric part $\mathcal E$, the tide, and its magnetic part $\mathcal H$,
+\[
+Q=\mathcal E+i\mathcal H,\qquad Q\T=Q,\quad\tr Q=0 .
+\]
+A Lorentz transformation acts as a complex rotation $g\in SO(3,\mathbb C)$: $\bff\mapsto g\bff$, $Q\mapsto gQg\T$. For a body at rest $\mathcal E=\frac m{r^3}(1-3\,\bn\bn\T)$ and $\mathcal H=0$. A vector $\bn\in\mathbb C^3$ with $\bn\cdot\bn=1$ has two light directions $k_\pm$, those of the field $\bff=\bn$ (\cref{oc:thm:pair}). In \cref{sec:onebody,sec:twobodies,sec:mass} gravity is weak: the fields of several bodies are added, and the bodies move uniformly, since their mutual attraction is of second order. \Cref{sec:exact} is exact.
+
+\subsection{Gravity has a clock, light has none}
+\begin{theorem}[Rules at one point]\label{gc:thm:point}
+Consider rules that respect relativity and turn $Q$ into a vector in spacetime.
+\begin{enumerate}
+\item A polynomial rule is zero.
+\item If the three eigenvalues of $Q$ are different (type~I), the vectors in spacetime that are fixed by all transformations that fix $Q$ form exactly one line, and it is timelike. It is spanned by the observer $u_Q$ for whom the three eigenvectors of $Q$ are real. Every rule gives a multiple of $u_Q$, with a factor that depends on the eigenvalues.
+\item If $Q=\mu(1-3\,\bn\bn\T)$ (type~D, the tide of one body), every rule gives zero.
+\item If $Q=\bff\bff\T$ with a light field $\bff$, $\bff\cdot\bff=0$ (type~N, a gravitational wave), every rule gives $\kappa\,k_{\bff}$, with the vector $k_{\bff}$ of the light field and one constant $\kappa$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $C$ has four indices, so the argument of \cref{fd:prop:point}(i) applies: $-1$ changes the sign of a vector and not of $C$. (ii) $g$ fixes $Q$ if it commutes with $Q$. Then it preserves the three eigenvectors up to sign, and $\det g=1$ leaves the identity and three half turns. The eigenvectors can be normalised to $\bn_a\cdot\bn_b=\delta_{ab}$, so a complex rotation takes them to the real axes. In this frame the half turns are
+those about the three axes of space, and the only vectors that they fix are those along the time axis. (iii) The boosts along $\bn$ and the rotations about $\bn$ fix $Q$; see \cref{fd:prop:point}(ii). (iv) The transformations that fix $Q$ take $\bff$ to $\pm\bff$. They contain the null rotations about $k_{\bff}$, which fix only the multiples of $k_{\bff}$. The fields $\bff$ form one orbit, and $k_{-\bff}=k_{\bff}$.
+\end{proof}
+\checks{gc-1}
+The reason for the difference is simple. \emph{The electromagnetic field has one axis, and one axis leaves the motion along it free. A tide has three axes, and only one observer sees all three at rest.} The geometry behind parts (ii) and (iii) is known: $u_Q$ is the principal observer of Bel, unique in type~I and not unique in type~D \cite{Principal}. Mohsenvand \cite{Mohsenvand} makes the same comparison: the ten numbers of a tide contain the velocity of its own rest frame, those of light leave the motion along its axis open. What we add is that no other rule exists, and part (iv). The types II and III are not needed here. For a static gravitational field in empty space $u_Q$ is the observer at rest, wherever $Q$ has three different eigenvalues. This holds in Einstein's theory without approximation, since $\mathcal H=0$ for the observers at rest.
+
+In the field reading $\R^{3,3}$ is the space of the fields $\bff\in\mathbb C^3$, with $\eta=\pm\operatorname{Re}\,\bff\cdot\bff$; it is $\Lambda^2\R^{1,3}$ \cite[Sec.~9.1]{PartIII}. $Q$ is a linear map of this space that commutes with duality, multiplication by $i$.
+\begin{proposition}[A tide is a cube of octants]\label{gc:prop:cube}
+Let $Q$ have three different eigenvalues, with unit eigenvectors $\bn_1,\bn_2,\bn_3$. Then $\bn_1,\bn_2,\bn_3,i\bn_1,i\bn_2,i\bn_3$ is an orthonormal basis of $\R^{3,3}$, fixed by $Q$ up to the signs $\bn_a\to-\bn_a$. For each sign triple $\sigma$ the span of $\bn_a+\sigma_a\,i\bn_a$, $a=1,2,3$, is a null space, and the eight null spaces do not depend on the choice of the signs of $\bn_a$. They are the coordinate octants in the frame of the principal
+observer, turned to the axes of the tide.
+\end{proposition}
+\begin{proof}
+$\bn_a\cdot\bn_b=\delta_{ab}$ gives $\mathrm{Re}(i\bn_a\cdot i\bn_b)=-\delta_{ab}$ and $\mathrm{Re}(\bn_a\cdot i\bn_b)=0$. The vectors $\bn_a+\sigma_ai\bn_a$ are null and orthogonal to each other. A change of the sign of $\bn_a$ multiplies this vector by $-1$.
+\end{proof}
+\checks{gc-10}
+An electromagnetic field gives two rounded octants and the angle between them (\cref{oc:thm:pair}). A general tide gives the whole cube: three axes and an observer.
+
+\subsection{One body}\label{sec:onebody}
+\begin{proposition}[The rule for a mass]\label{gc:prop:mass}
+Let a body of mass $m$ move uniformly with the velocity $u$. Then $Q=\mu(1-3\,\bn\bn\T)$ with $\mu=m/\varrho^3$, where $\varrho$ is the distance in the rest frame of the body. Let $k_\pm$ be the light directions of $\bn$ and
+\begin{equation}\label{gc:eq:rule}
+\Rd_\pm=-\frac{3\,k_\pm}{k_\pm^\mu\partial_\mu\log|\mu|} .
+\end{equation}
+$\Rd_+$ is the displacement from the event where light sent by the body reaches the point, $\Rd_-$ that from the event where light sent from the point reaches the body. Moreover
+\[
+\varrho=\tfrac12|\Rd_+-\Rd_-|,\qquad u=\frac{\Rd_+-\Rd_-}{2\varrho},\qquad m=\mu\varrho^3 .
+\]
+\end{proposition}
+\begin{proof}
+All statements are covariant, so let the body be at rest. Then $k_\pm=(1,\pm\bn)$, $\mu=m/r^3$, and $k_\pm^\mu\partial_\mu\log\mu=\mp3/r$. So $\Rd_\pm=\pm r(1,\pm\bn)$ and $\Rd_+-\Rd_-=2r(1,0)$.
+\end{proof}
+\checks{gc-2}
+So the first derivatives of the tide give place, velocity and mass at once. This is not new: Mohsenvand \cite{Mohsenvand} reads place, velocity and mass of one moving body, at any speed, from the tide at one point and its rate of change, and the distance from the gradient by Euler's relation with the degree $3$. We give \cref{gc:prop:mass} because it is the same rule as for light, with $3$ in the place of $2$, and because it holds for both light directions at once. For a charge in uniform motion the rule of \cref{fd:thm:main} with both roots does the same; there second derivatives were needed because the motion was arbitrary.
+\begin{proposition}[Charge and mass at one point]\label{gc:prop:both}
+\begin{enumerate}
+\item If a body carries the charge $e$ and the mass $m$, then
+\[
+Q=\mu\Bigl(1-3\,\frac{\bff\bff\T}{\bff\cdot\bff}\Bigr),\qquad\frac{|\lambda|^3}{\mu^2}=\frac{(|e|/4\pi)^3}{m^2},\qquad\lambda^2=\bff\cdot\bff .
+\]
+\item The field $\bff$ of one charge and the tide $Q$ of one mass have the same light directions if and only if $Q\bff=-2\mu\bff$. If this is violated at one point, charge and mass do not belong to one body.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $\bff=\lambda\bn$ with $\lambda=e/4\pi\varrho^2$ and $\mu=m/\varrho^3$; the distance cancels. (ii) $Q\bff+2\mu\bff=3\mu\,(\bff-\bn(\bn\cdot\bff))$ vanishes exactly for $\bff\parallel\bn$, and parallel fields have the same light directions. (It is not enough that $\bff$ is an eigenvector of $Q$: this holds also for $\bff\cdot\bn=0$, for example if a charge and a mass at rest are seen at a right angle.)
+\end{proof}
+\checks{gc-3}
+The first formula is the ``Weyl double copy'' for this case \cite{Copy}: the tide of a body is made of the field that the same body would have as a charge. In the present words, light and gravity of one body share its two octants.
+
+\subsection{Two bodies}\label{sec:twobodies}
+\begin{proposition}[Two masses at rest]\label{gc:prop:rest}
+For two masses at rest relative to each other the principal observer is their rest frame. Two eigenvalues agree, and the principal observer is no longer unique, exactly on the axis through the masses and on one circle around it. The circle consists of the points from which the masses appear at a right angle and have equal $\mu_a=m_a/r_a^3$.
+\end{proposition}
+\begin{proof}
+$Q=(\mu_1+\mu_2)-3(\mu_1\bn_1\bn_1\T+\mu_2\bn_2\bn_2\T)$ is real. The bracket has the eigenvalue $0$ across the plane of $\bn_1,\bn_2$, and in the plane two eigenvalues with the product $\mu_1\mu_2\sin^2\alpha$ and the difference $\sqrt{\mu_1^2+\mu_2^2+2\mu_1\mu_2\cos2\alpha}$, where $\alpha$ is the angle between $\bn_1$ and $\bn_2$. One of them is zero only for $\sin\alpha=0$, and they agree only for
+$\alpha=90^\circ$, $\mu_1=\mu_2$. The points with $\alpha=90^\circ$ form a sphere, on which $r_1/r_2=(m_1/m_2)^{1/3}$ is a circle.
+\end{proof}
+\checks{gc-4}
+So a second body shows at a single point, without derivatives: \emph{one body leaves the clock open, a second body fixes it.} That two masses at rest give type~I, and so cannot be taken for one body, while two charges look like one, is also in \cite{Mohsenvand}. For charges at rest the second one shows only in second derivatives (\cref{tc:cor:rest}). If the bodies move relative to each other, $u_Q$ is a local mean of their velocities.
+\begin{proposition}[Slow masses]\label{gc:prop:slow}
+Let bodies have the tides $\mathcal E_a$ and small velocities $\bv_a$, and let $\mathcal E=\sum\mathcal E_a$ have three different eigenvalues. To first order in the velocities, the velocity $\bv_Q$ of the principal observer is the one for which
+\[
+\sum_a\bigl[(\bv_Q-\bv_a)\times,\ \mathcal E_a\bigr]
+\]
+is diagonal in the eigenframe of $\mathcal E$; here $\bv\times$ is the matrix of the cross product. If all $\mathcal E_a$ are diagonal in this frame, with eigenvalues $e_{a,j}$, then
+\[
+v_{Q,1}=\frac{\sum_a(e_{a,2}-e_{a,3})\,v_{a,1}}{\sum_a(e_{a,2}-e_{a,3})}\qquad\text{and cyclically}.
+\]
+\end{proposition}
+\begin{proof}
+A body with the velocity $\bv$ has to first order $Q=\mathcal E_a\pm i[\bv\times,\mathcal E_a]$, since a boost is a rotation by an imaginary angle. For the observer with velocity $\bv_Q$ the relative velocities count. The eigenvectors of $Q$ are real to first order if the imaginary part has no off-diagonal elements in the eigenframe of the real part. For diagonal $\mathcal E_a$ the element $23$ of $[\bv\times,\mathcal E_a]$ is
+$\pm v_1(e_{a,2}-e_{a,3})$.
+\end{proof}
+\checks{gc-5}
+The weights are differences of tides, not masses. So $u_Q$ is in general \emph{not} the common clock of the bodies. Far away the comparison is instructive. Across the ray $\bv_Q$ tends to $\sum m_a\bv_a/\sum m_a$, with an error $O(1/r)$. Along the ray it does not: the difference grows in proportion to $r$ (check gc-6). The field is then nearly that of one body, which leaves the motion along the ray free, and the small rest is the quadrupole of the pair, whose size changes when the bodies move.
+\begin{proposition}[Two centres]\label{gc:prop:centre}
+Two bodies with charges $e_a$ and masses $m_a$, $\sum e_a\ne0$, are at rest. Use \eqref{gc:eq:rule} with the eigenvector and the size of the negative eigenvalue of largest size of $Q$, and the rule $-2k/(k\cdot\partial\log|\lambda|)$ for the electric field. At large distance $r$ the first leads to the centre of mass and the second to the centre of charge, both with an error $O(1/r)$. The difference of the two displacements tends to
+\[
+\Rd_{\rm charge}-\Rd_{\rm mass}\ \to\ \bx_{\rm mass}-\bx_{\rm charge}=-\frac{\bd}{\sum e_a},
+\]
+with the electric dipole moment $\bd$ about the centre of mass.
+\end{proposition}
+\begin{proof}
+For the charges this is \cref{tc:prop:rest}(ii). With the origin at the centre of mass the potential is $-M/r+O(r^{-3})$, so the tide is $\frac M{r^3}(1-3\bn\bn\T)$ with relative corrections $O(r^{-2})$ in the eigenvector, the eigenvalue and its rate.
+\end{proof}
+\checks{gc-8}
+A neutral pair has no centre of charge, and the rule for light fails there. The rule for gravity does not fail, because masses do not cancel.
+
+\subsection{Gravity supplies the masses}\label{sec:mass}
+The derivatives of $Q$ of order $n$ are $2(n+1)(n+5)$ numbers: $10$ for $n=0$, and $34$ up to order one. Each body has seven data: mass, place, velocity; with a charge eight. The computed ranks at random configurations are in \cref{tab:masses}.
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}llcl@{}}\toprule
+fields & derivatives up to order & numbers & rank for $N$ bodies\\\midrule
+gravity & 0 & 10 & 5, 9, 10 ($N=1,2,3$)\\
+gravity & 1 & 34 & $7N$ for $N\le4$, then 34\\
+both & 0 & 16 & 6, 12, 16 ($N=1,2,3$)\\
+both & 1 & 56 & $8N$ for $N\le7$\\\bottomrule
+\end{tabular}
+\caption{What tide and electromagnetic field at one point say about $N$ bodies in uniform motion (check gc-7). A rank $7N$ or $8N$ means that all data are fixed locally, that is, up to separate possibilities. Computed at $N=1,\dots,5$ for gravity and $N=1,2,5,6,7$ for both; $N=3,4$ follow, because the fields are added and a rank $8N$ at $N=5$ includes that of every part of these bodies. The ranks are numerical; a general proof is not given.}\label{tab:masses}
+\end{table}
+Special positions can have a smaller rank. In the following, sets of masses are reduced as the sets of charges in \cref{sec:sep}. For masses at rest \cref{tc:thm:static}(i) and (ii) hold with the tide in the place of the field, because \eqref{tc:eq:moments} then holds for the degrees $2,\dots,m+2$, again $2N$ equations for $m=2N-1$: derivatives of the tide up to order $2N-1$ determine $N$ masses at rest, and for masses on one ray from the point the order $2N-2$ is not enough. For masses in uniform motion \cref{tc:thm:moving} holds as well, with the tide in the place of the field and, in (ii), with $4N-1$ in the place of $4N-2$.
+\begin{proof}
+The tide of a moving mass along $tn$ is a multiple of $N_j(\xi)^2q_j^{-5/2}$. In (iii) the coefficients are again positive, and $w_j=m_j/\varrho_j^3$. In (i) the tide of the masses with one velocity is $\nabla\nabla\psi$, up to a factor. A part of positive degree in the Taylor series that has no magnetic part for $u$ and for $u'$ is $\mu\,(1-3\,\bn\bn\T)$ with $\bn$ along the relative velocity, since only such a $Q$ stays real under the boost from $u$ to $u'$. The function $\mu$ does not change along $u$ and $u'$, and as the tide has no divergence, $\sum_b\partial_b\mathcal E_{bc}=\partial_c\mu=0$. So $\mu=0$: two velocities do not cancel. In \eqref{tc:eq:left} the orders are now $3,\dots,2N+3-k$, and the rest of the proof is the same with $l$ larger by one. In (ii) we take the magnetic part $\mathcal H$ of the tide for an observer with a general velocity $v$. With $\mathbf w=\mathbf a+i\mathbf b$ for the bivector $u_j\wedge X$ and $X=\Rd_j+tv$, $Q$ is a multiple of $q_j^{-5/2}(\mathbf w\mathbf w\T-\frac13\mathbf w\cdot\mathbf w)$. As before $\mathbf b$ does not depend on $t$, $\mathbf a$ is linear in $t$, and $\mathbf a\cdot\mathbf b=0$. So $\mathcal H$ is a sum of terms $q_j^{-5/2}(\mathbf a\mathbf b\T+\mathbf b\mathbf a\T)$, with linear numerators that are not zero. By Duan's theorem \cite[Theorem 2.3]{Duan} a sum of $K$ such terms vanishes at no point to an order higher than $2K-1$. So $m+1\le4N-1$ if the two sets are different.
+\end{proof}
+\checks{tc-14, tc-15, tc-17, tc-18, tc-19}
+Only the order $4N-1$ relies on \cite{Duan}, a recent preprint; the rest of the proof does not use it. That bodies on one line are the hardest case was noted in \cite{Mohsenvand}.
+\begin{corollary}[The common clock]\label{gc:cor:common}
+Where the rank is $7N$, the tide and its first derivatives at one point determine, for bodies in uniform motion and up to separate possibilities, the masses and velocities, and with them
+\[
+P=\sum_am_au_a,\qquad\hat u=P/|P| .
+\]
+\end{corollary}
+\begin{proof}
+All masses and velocities are locally fixed, and $P$ is a function of them.
+\end{proof}
+By the table this is the generic case for up to four bodies. $\hat u$ is the clock of the interacting clocks of \cite[Prop.~7.23(ii)]{PartIII}, the frame of zero total momentum. For two bodies $P$ was recovered numerically from the tide and its first derivatives, with starts ten per cent off. So for free bodies \emph{light gives each charge its own clock, gravity adds the weights that make one clock of them.}
+
+\subsection{Exact: a rotating charged body}\label{sec:exact}
+Weak fields were assumed so far. For the Kerr--Newman solution of the Einstein--Maxwell equations, the field of a body with mass $M$, charge $e$ and rotation parameter $a$, the two fields have the same light directions, and with $r$ the affine distance along the outgoing light rays and $\zeta=r-ia\cos\theta$
+\begin{equation}\label{gc:eq:kn}
+\lambda=\frac e{4\pi\zeta^2},\qquad\mu=\frac M{\zeta^3}-\frac{e^2}{4\pi\,\zeta^3\bar\zeta} .
+\end{equation}
+These are known formulas \cite{KN}, written with the units of charge used here; often $e/\sqrt{4\pi}$ is called the charge. They can be inverted.
+\begin{proposition}[Reading a rotating charged body]\label{gc:prop:kn}
+Let $e\ne0$. With the outgoing light direction $k$, the root $\lambda$ that belongs to it and the derivative along its ray, normalised so that $r$ is the affine distance,
+\[
+\zeta=-\frac2{k^\mu\partial_\mu\log\lambda},\qquad e=4\pi\lambda\zeta^2,\qquad M=\mu\,\zeta^3+\frac{e^2}{4\pi\,\bar\zeta} .
+\]
+\end{proposition}
+\begin{proof}
+$k^\mu\partial_\mu\zeta=1$, and \eqref{gc:eq:kn}.
+\end{proof}
+\checks{gc-9}
+Here $\lambda$ is taken with its phase. The real part of $\zeta$ is the distance and the imaginary part shows the rotation. The rule for light, which was found in flat space, stays exact in the curved space of the charged body, and for $a=0$ it gives the affine distance along the ray. The rule \eqref{gc:eq:rule} for gravity alone is exact without charge and rotation. With charge the energy of the electric field contributes to the tide, and one needs $e$ from the light to get $M$. So each field does what the other cannot. That the mass of the Schwarzschild solution can be found from the Weyl tensor and its derivatives is due to Ferrando and S\'aez \cite{FS}; mass and spin of the Kerr solution were expressed by local invariants of the curvature by Abdelqader and Lake \cite{AbdelqaderLake}.

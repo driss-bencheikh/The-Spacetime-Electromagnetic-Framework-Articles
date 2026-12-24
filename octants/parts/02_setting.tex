@@ -1,0 +1,51 @@
+\section{Setting}\label{sec:setting}
+\subsection{Arena, spinors, octants}
+$V=\R^{3,3}$ has the vectors $(\bt,\bs)$ with three temporal components $\bt$ and three spatial ones $\bs$, and the form $\eta=|\bt|^2-|\bs|^2$. We write $\bx$ for the spatial coordinates of a point. $V^+=\{\bs=0\}$ and $V^-=\{\bt=0\}$ are the temporal and the spatial triple; more generally we call every positive definite three-space of $V$ a temporal triple. The generators of $\mathrm{Cl}(3,3)$ satisfy $e_i^2=1$, $e_{i+3}^2=-1$ for $i=1,2,3$; on the module $\R^8$ the $e_i$ are symmetric and the $e_{i+3}$ antisymmetric matrices \cite[eq.~(1.4)]{PartI}. Put
+\[
+\omega_i=e_ie_{i+3},\qquad a^\pm_i=\tfrac12(e_i\pm e_{i+3}),\qquad a^-_i\vac=0 .
+\]
+The $a^\pm_i$ obey the anticommutation relations of three fermionic modes, $a^-_i=(a^+_i)\T$, and $\omega_i=1-2a^+_ia^-_i$. So the eight Fock states are the joint eigenlines of the commuting \emph{pole operators} $\omega_i$, with eigenvalues $\sigma_i=(-1)^{b_i}$, where $b_i$ is the occupation of the mode $i$. The state with the sign triple $\sigma$ is the \emph{octant} $\sigma$; its weight $N=\sum b_i$ is the number of minus signs. With $T=e_1e_2e_3$ and for cyclic $(k,i,j)$ the octants are
+\[
+\vac\ (+,+,+),\qquad f_k=a^+_k\vac,\qquad g_k=a^+_ia^+_j\vac,\qquad\full=T\vac\ (-,-,-).
+\]
+$f_1$ is $(-,+,+)$ and $g_1$ is $(+,-,-)$. The even octants span the half-spinor space $M$ and the odd ones $M^*$; we use the bases
+\[
+b_0=\vac,\quad b_k=-g_k\quad\text{of }M,\qquad c^0=\full,\quad c^k=f_k\quad\text{of }M^*,
+\]
+which are orthonormal for the Euclidean product $\langle\cdot,\cdot\rangle$ of the Fock basis. The signs make $M$ a four-vector module: it carries a Minkowski form in which $\vac$ is the time axis and the $b_k$ are the space axes \cite{Displacements}. An electromagnetic field is placed on the six middle octants,
+\begin{equation}\label{eq:fieldspinor}
+\psi(\bE,\bB)=\sum_k(E_kc^k+B_kb_k)=\sum_k(E_kf_k-B_kg_k),
+\end{equation}
+as in \cite[Thm~3.44]{PartI}, where the opposite sign of $\bB$ is used. We call the $f_k$ electric and the $g_k$ magnetic octants. $\Gamma=-(-1)^N$ is the chirality: $+1$ on $M^*$, $-1$ on $M$.
+
+\subsection{Null planes}
+\begin{proposition}[The plane of an octant]\label{prop:planes}
+The vectors of $V$ that annihilate the octant $\sigma$ form the null three-plane
+\[
+N_\sigma=\{(\bt,-\diag(\sigma)\,\bt)\}=\operatorname{span}\{n^\sigma_1,n^\sigma_2,n^\sigma_3\},\qquad n^\sigma_i=e_i-\sigma_ie_{i+3},
+\]
+and $V=N_\sigma\oplus N_{-\sigma}$ with $\eta(n^\sigma_i,n^{-\sigma}_j)=2\delta_{ij}$.
+\end{proposition}
+\begin{proof}
+$n^\sigma_i=(1-\sigma_i)a^+_i+(1+\sigma_i)a^-_i$ is $2a^-_i$ if the mode $i$ is empty and $2a^+_i$ if it is occupied, and annihilates the state in both cases. Conversely, if $u\phi=v\phi=0$ with $\phi\ne0$, then $2\eta(u,v)\phi=(uv+vu)\phi=0$. So the annihilator is null and has at most three dimensions. The last formula is $\delta_{ij}(1+\sigma_i^2)$.
+\end{proof}
+The octant is therefore known by its null plane, and the null plane by an orthogonal matrix that happens to be diagonal. We drop the word diagonal.
+\begin{equation}\label{eq:NR}
+N_R:=\{(\bt,-R\,\bt):\bt\in\R^3\},\qquad R\in O(3).
+\end{equation}
+Every maximal null plane of $V$ has this form: such a plane meets the spatial triple only in $0$, so it is a graph $\bs=-R\bt$, and nullity says $|R\bt|=|\bt|$. We call the spinor line annihilated by $N_R$ a \emph{rounded octant}. The eight octants of the cube are eight points of $O(3)$; nothing foreign to the arena has been added.
+
+\subsection{Clocks}
+A \emph{clock} is a vector $x\in\R^3$, with
+\[
+X=\diag(x_1,x_2,x_3),\qquad B_x=\sum_ix_i\omega_i,\qquad D_x=\tfrac12\ad_{B_x}.
+\]
+From $[e_ae_b,v]=2(\eta(e_b,v)e_a-\eta(e_a,v)e_b)$ one gets $D_xe_i=-x_ie_{i+3}$ and $D_xe_{i+3}=-x_ie_i$, that is $D_x(\bt,\bs)=(-X\bs,-X\bt)$. So $e^{D_x}$ is a boost in each of the planes $(t_i,x_i)$: the clock converts the time $i$ into the length $i$ at the rate $x_i$. On the octant $\sigma$ the operator $B_x$ has the eigenvalue $\sum_i\sigma_ix_i$. A clock is \emph{positive} if all $x_i>0$, and the \emph{equal clock} is $X=1$. The split of $V$ into times and lengths is $\theta=\diag(1,-1)$, and $h(u,v)=\tfrac12\eta(u,\theta v)$ is Euclidean.
+
+Where a single time is needed, it is the third one, $\tau=t_3$; the two others, $t_1$ and $t_2$, are called \emph{hidden}. To choose a third axis is a convention: every unit vector of the temporal triple can be turned into it. The four-dimensional metric is $(+,-,-,-)$ with $F_{0i}=E_i$, and we use
+\[
+\bff=\bE+i\bB,\qquad\lambda^2=\bff\cdot\bff,\qquad u=\tfrac12(|\bE|^2+|\bB|^2),\qquad\bS=\bE\times\bB .
+\]
+In empty space Maxwell's equations are $\partial_\tau\bff=-i\curl\bff$, $\dv\bff=0$. The complex vector $\bff$ goes back to Riemann and Silberstein. Units are such that the speed of light is one.
+
+For a square matrix, $\sym A=\tfrac12(A+A\T)$; $[\bv\times]$ is the matrix of $\bw\mapsto\bv\times\bw$; $\langle\cdot\rangle$ without a comma is an average. A few letters have two uses. $F$ is the field tensor in \cref{thm:flow} and from \cref{sec:displacement} on, and a free function elsewhere. $u$ is a wave function in \cref{sec:eq,sec:varying}, the energy density in \cref{sec:metric,sec:pair}, and a four-velocity from \cref{sec:displacement} on. $\theta$ is the split of $V$ up to \cref{sec:metric} and the angle of a pair in \cref{sec:pair}. $R$ is always an orthogonal matrix, $\Rd$ a displacement in spacetime.

@@ -1,0 +1,302 @@
+\section{From a field to a displacement}\label{sec:displacement}
+Two displacements give a field, $F=y^\flat\wedge y'^\flat$, and up to duality and scale this is the only bilinear way \cite[Thm~2.5]{Displacements}. Can one go back? Let $F$ be the field tensor. A rule $F\mapsto v(F)$ with values in the vectors of spacetime \emph{respects relativity} if $v(\Lambda F)=\Lambda v(F)$ for all $\Lambda$ in the connected Lorentz group $L$. In this and the following sections $x\cdot y$ is the product of four-vectors and $\flat$ lowers an index.
+
+\subsection{At one point}\label{sec:point}
+\begin{proposition}[Rules at one point]\label{fd:prop:point}
+\begin{enumerate}
+\item A polynomial rule from fields to vectors that respects relativity is zero, whatever its degree. The same holds for polynomials in $F$ and its derivatives if the number of derivatives in each term is even.
+\item Any rule from fields to vectors that respects relativity, continuous or not, is zero on all fields that are not null. On null fields it is $\kappa\,k_F$ with one constant $\kappa$ and
+\[
+k_F=\frac1{|\bE|}\bigl(|\bE|^2,\ \bE\times\bB\bigr),\qquad T^{\mu\nu}=k_F^\mu k_F^\nu .
+\]
+\item A field that is not null has exactly two lines in spacetime that are preserved by every Lorentz transformation that preserves the field. They are its two light directions
+\[
+k_\pm=(1,\bk_\pm),\qquad\bk_\pm=\frac{\bE\times\bB\pm(a\bE+b\bB)}{\frac12(|\bE|^2+|\bB|^2+|\lambda|^2)},\qquad\lambda=a+ib .
+\]
+There is no continuous choice of one of them on the set of all fields that are not null. On the fields with $\bE\cdot\bB=0$, $|\bE|>|\bB|$ there are two.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) A polynomial identity that holds for $L$ holds for its complexification $SO(4,\mathbb C)$, which is connected and contains $-1$. This element does not change $F$, which has two indices, changes the sign of each derivative, and changes the sign of a vector. So $v=-v$. (ii) $v(F)$ is fixed by all transformations that fix $F$. If $F$ is not null, there is a frame in which $\bE$ and $\bB$ are parallel
+to one axis. The boosts along this axis and the rotations about it fix $F$, and together they fix no vector except zero. The null fields form one orbit of $L$, and the vectors fixed by the transformations that fix $F$ are the multiples of $k_F$. (iii) The boosts and rotations of (ii) preserve exactly the two light-like lines of the plane of time and axis. The formula is \cref{oc:thm:pair}.
+Exchanging the roots $\pm\lambda$ exchanges the lines. On the closed path $\bff_\varphi=\bigl(\frac{w+1}2,\frac{w-1}{2i},0\bigr)$, $w=e^{i\varphi}$, $\bff\cdot\bff=w$ goes once around zero, so a continuous choice of the line would give a continuous root of $w$ on the circle.
+\end{proof}
+\checks{fd-1, fd-2}
+So at one point the obstruction is not linearity. For linear and quadratic rules it is \cite[Prop.~3.34]{PartI}, for continuous ones \cite[Thm~2.6]{Displacements}. \emph{A field that is not light has one axis, and it looks the same to all observers who move along this axis. So it cannot single out one of them, nor any other vector.} If one only wants a direction without a length, nonlinear rules exist: the two light directions, which belong to the two octants of \cref{sec:pair}.
+
+\subsection{In a neighbourhood}\label{sec:nbh}
+\begin{proposition}[Linear rules see nothing in empty space]\label{fd:prop:linear}
+A linear rule with constant coefficients that respects relativity and contains derivatives of any order is a combination of $\Box^n\partial^\mu F_{\mu\nu}$ and $\Box^n\partial^\mu\!\star\!F_{\mu\nu}$. Where Maxwell's equations hold without sources, it is zero.
+\end{proposition}
+\begin{proof}
+Replace the derivatives by a vector $p$. The rule is linear in $F$ and polynomial in $p$. For a timelike $p$ the transformations that fix $p$ are the rotations of its rest space. Under them $F$ consists of the two vectors $p^\mu F_{\mu\nu}$ and $p^\mu\!\star\!F_{\mu\nu}$, and no scalar is linear in them; so $v$ is a combination of the two, with coefficients that depend on $p\cdot p$ only. By \cref{fd:prop:point}(i) the degree in $p$ is odd, so
+the coefficients are polynomials in $p\cdot p$.
+\end{proof}
+\checks{fd-3}
+The first of the two is the electric current: with derivatives, the linear direction that a field determines is that of its source, at the place of the source. Outside it is nothing.
+\begin{proposition}[The simplest nonlinear rules]\label{fd:prop:quad}
+In empty space, the rules that are quadratic in the field with one derivative form a space of dimension two. They are the gradients of the invariants $|\bE|^2-|\bB|^2$ and $\bE\cdot\bB$.
+\end{proposition}
+\begin{proof}
+After complexification the field is $(1,0)\oplus(0,1)$. In empty space its first derivatives are $(\frac32,\frac12)\oplus(\frac12,\frac32)$, and vectors are $(\frac12,\frac12)$. $(\frac32,\frac12)\otimes(1,0)$ contains $(\frac12,\frac12)$ once, $(\frac32,\frac12)\otimes(0,1)$ does not contain it, and likewise for the second part. The two gradients are independent.
+\end{proof}
+\checks{fd-4}
+\begin{theorem}[The displacement in a field]\label{fd:thm:main}
+Let $F$ be a smooth field with $\bE\cdot\bB=0$ and $|\bE|>|\bB|$, $\lambda$ one of the two roots, $k$ the light direction that belongs to it, and let $k^\mu\partial_\mu\lambda\neq0$. Put
+\begin{equation}\label{fd:eq:rule}
+\Rd=-\frac{2\,k}{k^\mu\partial_\mu\log|\lambda|},\qquad w_\nu=\tfrac12F_{\nu\mu}\,\partial^\mu\log|\lambda| .
+\end{equation}
+\begin{enumerate}
+\item $F=\Rd^\flat\wedge w^\flat$, $\Rd\cdot \Rd=0$, $\Rd\cdot w=\lambda$, $\Rd^\mu\partial_\mu\log|\lambda|=-2$ and $w^\mu\partial_\mu\lambda=0$. For the given root, $\Rd$ and $w$ are the only vectors with these properties.
+\item $F\mapsto \Rd$ and $F\mapsto w$ respect relativity. They are not linear: $\Rd$ does not change when $F$, and with it the root $\lambda$, is multiplied by a constant.
+\item Let $F$ be the field of a charge $e$ in any motion, and take the root $\lambda=e/4\pi\varrho^2$. Then $\Rd$ is the displacement from the charge, at the time when it emitted the light that arrives at the point, to the point, and $w=\lambda\bigl(a-\frac{a\cdot \Rd-1}\varrho u\bigr)$ with the velocity $u$ and the acceleration $a$ of the charge at that time.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) By \cref{oc:thm:pair}, $k^\nu F_{\nu\mu}=-\lambda k_\mu$. $F$ is simple because $\bE\cdot\bB=0$, and as $\lambda\neq0$ its plane contains $k$: $F=k^\flat\wedge p^\flat$ with $k\cdot p=\lambda$. Here $p$ is determined up to multiples of $k$. $\Rd=ck$ is fixed by the condition $\Rd^\mu\partial_\mu\log|\lambda|=-2$, and $w=p/c+\xi\Rd$ has exactly one number $\xi$ with $w^\mu\partial_\mu\lambda=0$. Then
+$F_{\nu\mu}\partial^\mu\log|\lambda|=\Rd_\nu\cdot0-w_\nu\cdot(-2)$. (ii) $|\lambda|$ and the choice of the root are invariant under $L$, and $\Rd$ does not depend on the length of $k$. (iii) Let $\Rd=x-z(s)$ with the proper time $s$. Differentiating $\Rd\cdot \Rd=0$ and $\varrho=u\cdot \Rd$ gives $\partial_\mu s=\Rd_\mu/\varrho$ and $\partial_\mu\varrho=u_\mu+(a\cdot \Rd-1)\Rd_\mu/\varrho$. The potential is $A=eu/4\pi\varrho$, and $\partial_\mu A_\nu-\partial_\nu A_\mu$ is $\Rd^\flat\wedge w^\flat$ with the given $w$. With $\Rd\cdot \Rd=0$, $\Rd\cdot u=\varrho$, $a\cdot u=0$, $u\cdot u=1$:
+\[
+\Rd^\mu\partial_\mu\varrho=\varrho,\qquad w^\mu\partial_\mu\varrho=\lambda\Bigl[\frac{(a\cdot \Rd-1)\,a\cdot \Rd}\varrho-\frac{a\cdot \Rd-1}\varrho-\frac{(a\cdot \Rd-1)^2}\varrho\Bigr]=0 .
+\]
+As $\log|\lambda|=-2\log\varrho+\mathrm{const}$, these are the conditions of (i).
+\end{proof}
+\checks{fd-5, fd-6, fd-10}
+In words: \emph{the light direction says where the charge lies, and the rate at which the invariant falls along it says how far.} The Coulomb part falls with the square of the distance in every motion, so the rate is $2/r$. One point gives at most the direction of a displacement \cite{Displacements}; with first derivatives both factors $\Rd$ and $w$ of the field come back, for the given root, and with $\Rd$ the distance.
+The idea that a homogeneous field and its gradient at one point give the distance to the source is old for static fields: geophysicists use Euler's relation for homogeneous functions in this way (see \cite{Mohsenvand} for references), and a static magnetic dipole can be located from field and gradient at one point by a closed formula \cite{NaraDipole}. The theorem says that for an electric charge this works in every motion, for the retarded place, because the invariant $\lambda$ is homogeneous along the light ray even where the field is not.
+\begin{remark}[Two roots, two displacements]\label{rem:tworoots}
+Without knowing the sign of the charge one has two candidates, $\Rd_+$ and $\Rd_-$, one for each octant. For a charge in uniform motion they are the displacements from the place where the charge emitted the light, and from the place where light sent from the point would meet it: in the rest frame $k_\pm=(1,\pm\bn)$ and $|\lambda|\sim r^{-2}$ give $\Rd_\pm=\pm r(1,\pm\bn)$. For an accelerated charge $\Rd_-$ has no such meaning (check fd-9).
+\end{remark}
+\begin{proposition}[Velocity and size of the charge]\label{fd:prop:second}
+For the field of a charge the derivatives of $\Rd$, that is, second derivatives of the field, give the rest:
+\begin{equation}\label{fd:eq:rank}\delta^\nu_\mu-\partial_\mu \Rd^\nu=\frac{u^\nu \Rd_\mu}\varrho .\end{equation}
+The left side has rank one. With $\Rd$ it determines $u/\varrho$; the condition $u\cdot u=1$ gives $\varrho$ and $u$, and then $e=4\pi\lambda\varrho^2$.
+\end{proposition}
+\begin{proof}
+$\Rd=x-z(s)$ and $\partial_\mu s=\Rd_\mu/\varrho$, with $s$ the proper time.
+\end{proof}
+\checks{fd-7}
+First derivatives are not enough for this: in the numerical cases of check fd-8 the charge can be changed together with its velocity, acceleration and the next derivative so that the field and its first derivatives at the point stay the same. $\Rd$ stays the same too, as it must. So the size of the charge, which the octants at one point do not show, is in the field all the same: as a flux through a whole sphere, or in the second derivatives at one point. And $u$ is a timelike unit vector: \emph{the field of a charge determines a clock, the time of the charge at rest}. The field alone, at one point, never does.
+
+\begin{proposition}[Other fields]\label{fd:prop:rays}
+Let $F$ be a solution of Maxwell's equations in empty space with $\lambda\neq0$, not necessarily with $\bE\cdot\bB=0$, whose light direction $\bk$ is constant along its own rays, and let $\dv\bk\neq0$. Then the rule \eqref{fd:eq:rule} for $\Rd$ gives
+\[
+\Rd=\frac{2}{\dv\bk}\,(1,\bk).
+\]
+\end{proposition}
+\begin{proof}
+\Cref{oc:thm:gauss}(ii) says $\partial_\tau|\lambda|+\dv(|\lambda|\bk)=0$, that is, $k^\mu\partial_\mu\log|\lambda|=-\dv\bk$.
+\end{proof}
+\checks{fd-11}
+So for such fields $\Rd$ measures how the rays spread. If they come from one point, $\dv\bk=2/r$ and $\Rd$ leads back to it. If they are twisted, as in \cref{sec:twist}, they come from no point, and $\Rd$ gives an effective distance only. For light itself, $\lambda=0$, the rule is not defined.
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{6.0cm}L{5.6cm}L{3.0cm}@{}}\toprule
+kind of rule & vector it can give & source\\\midrule
+polynomial, at one point & none & \cref{fd:prop:point}(i)\\
+any rule, at one point, field not light & none; two light lines without length & \cref{fd:prop:point}(ii), (iii)\\
+any rule, at one point, light & the light ray, length = amplitude & \cref{fd:prop:point}(ii)\\
+linear, derivatives of any order, empty space & none & \cref{fd:prop:linear}\\
+quadratic, one derivative, empty space & gradients of the two invariants & \cref{fd:prop:quad}\\
+nonlinear, first derivatives & the displacement from the charge & \cref{fd:thm:main}\\
+nonlinear, second derivatives & also its velocity and its size & \cref{fd:prop:second}\\\bottomrule
+\end{tabular}
+\caption{What a field can say about a direction in spacetime.}\label{tab:rules}
+\end{table}
+
+\subsection{Is it one charge?}\label{sec:test}
+We call $\mathcal T_\mu{}^\nu:=\delta^\nu_\mu-\partial_\mu\Rd^\nu$ the \emph{test matrix}. It contains second derivatives of the field and is $\Rd_\mu u^\nu/\varrho$ for one charge.
+\begin{theorem}[The test]\label{tc:thm:test}
+Let $F$ solve Maxwell's equations without sources in an open set, with $\bE\cdot\bB=0$, $|\bE|>|\bB|$, and let $\Rd$ from \eqref{fd:eq:rule} be defined there. Suppose that $\mathcal T_\mu{}^\nu=\Rd_\mu q^\nu$ with a timelike vector $q$.
+\begin{enumerate}
+\item Near each point of the set, $x-\Rd(x)$ runs along a timelike worldline, and $\Rd$ is the light-like displacement from this worldline to $x$. With the proper time $s$ of the worldline, $\lambda=g(s)/\varrho^2$.
+\item If this holds with one worldline in the whole set, and if the set contains, for each $s$ of an interval, a closed surface on the future light cone of $z(s)$ that meets every ray of the cone once, then $g$ is constant there and $F$ is the field of the charge $e=4\pi g$ on this worldline.
+\item Without this condition light can be added that runs along the rays of the charge: the field of a charge at rest plus $\ \mathbf E'=f(\tau-r)\,\dfrac{\be_\theta}{r\sin\theta}$, $\ \mathbf B'=\bn\times\mathbf E'$, outside the axis, has the same $\Rd$ and passes the test.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Put $z=x-\Rd$. The assumption is $dz^\nu=q^\nu \Rd^\flat$. So all $z^\nu$ are functions of one parameter, and $z$ runs along a curve whose tangent is $q$. Let $s$ be its proper time and $u=\varrho q$ its unit tangent, so $ds=\Rd^\flat/\varrho$. The derivative of $\Rd\cdot \Rd=0$ along $x$ gives $\Rd^\flat=(\Rd\cdot u)\,ds$, hence $\varrho=\Rd\cdot u$. Use the coordinates $x=z(s)+\varrho\,\ell$ with
+$\ell=\hat n/(u\cdot\hat n)$, $\hat n=(1,\bn)$. From $\ell\cdot\ell=0$, $u\cdot\ell=1$ and $\partial_s\ell=-(a\cdot\ell)\,\ell$ the metric is $(1-2\varrho\,a\cdot\ell)\,ds^2+2\,ds\,d\varrho-\varrho^2P^{-2}\,d\Omega^2$ with $P=u\cdot\hat n$. By \cref{fd:thm:main}(i) $F=\Rd^\flat\wedge w^\flat=ds\wedge\beta$ with $\beta_\varrho=\lambda$; let $\beta_S$ be the part of $\beta$ along the sphere of
+directions. Up to signs,
+\[
+\star F=\lambda\varrho^2P^{-2}\,d\Omega+ds\wedge\star_S\beta_S ,
+\]
+where $\star_S$ is the star of the unit sphere. Now $d\star F=0$ has three parts. The part $d\varrho\wedge d\Omega$ gives $\lambda=g(s,\bn)/\varrho^2$. The part with $ds\wedge d\varrho$ gives $\partial_\varrho\beta_S=0$. As $dF=0$ says $\partial_\varrho\beta_S=d_S\lambda$ and $d_S\beta_S=0$, $g$ depends on $s$ only. (ii) The last part is
+$\partial_s(gP^{-2})\,d\Omega=\pm d_S\star_S\beta_S$. The integral over the whole sphere of directions of the right side is zero, and $\int P^{-2}d\Omega=4\pi$ for every $s$. So $g'=0$. Then $\beta_S=d_Sh$ with $\Delta_Sh$ given, which determines $\beta_S$. The field of the charge $4\pi g$ satisfies the same equations, so it is $F$. (iii) The added field is $f(s)\,ds\wedge d\theta/\sin\theta$ up to sign. It
+is closed, and so is its dual, because $\log\tan(\theta/2)$ is harmonic on the sphere. It is a multiple of $k^\flat\wedge m^\flat$ with $m\perp k$; so $\bff\cdot\bff$ and $k$ do not change.
+\end{proof}
+\checks{tc-1, tc-2}
+So a second charge is visible at a single point: \emph{where $\mathcal T$ has rank two or more, the field is not that of one charge.} The identity $F=\Rd^\flat\wedge w^\flat$ cannot show this. It holds for every field with $\bE\cdot\bB=0$ and $|\bE|>|\bB|$ for which $\Rd$ is defined, whatever its sources.
+\begin{corollary}\label{tc:cor:rest}
+The field of two charges at rest at different places fails the test in every open set.
+\end{corollary}
+\begin{proof}
+The field does not depend on time, so the worldline of \cref{tc:thm:test}(i) is mapped to itself by all shifts in time and is a line at rest at some $\bc$. Then $\bk$ is radial from $\bc$, $\bB=0$, and $\bE=g\,(\bx-\bc)/|\bx-\bc|^3$ with constant $g$ in the open set. Both sides are analytic outside the charges, so this would hold everywhere. But the field is singular at two places.
+\end{proof}
+
+\subsection{Two charges}\label{sec:where}
+The rule does not add: the field of two charges is the sum of two fields, but its $\Rd$ is not the displacement from either of them. This is the price of leaving linearity. Two charges $q_1,q_2$ at rest relative to each other have $\bB=0$ in their rest frame. The rule then follows the electric field line through the point, and its length is $2/|\partial_\ell\log|\bE||$, where $\ell$ is the length along the line.
+\begin{proposition}[Two charges at rest]\label{tc:prop:rest}
+\begin{enumerate}
+\item At the distance $r\to0$ from one of the charges, $\Rd$ is its displacement up to an error $O(r^3)$.
+\item If $q_1+q_2\neq0$, $\Rd$ leads at large distance $r$ to the centre of charge $(q_1\bx_1+q_2\bx_2)/(q_1+q_2)$, with an error $O(1/r)$.
+\item If $q_1+q_2=0$, $\Rd$ has no such limit. On the axis of the pair its length tends to $\frac23r$, because this field falls with the third power of the distance.
+\item $\Rd$ is infinite where $|\bE|$ is stationary along the field line. For opposite charges this happens in the whole middle plane. For equal charges at the distance $2a$ the surface contains the circle of radius $a/\sqrt2$ in the middle plane, and at the point in the middle, where the field is zero, it is a cone of half angle $\arctan\sqrt8\approx70.5^\circ$ about the axis. On crossing the surface $\Rd$ changes from
+one of the two time directions to the other.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) The other charge changes $\bE$ by a relative amount $O(r^2)$, hence the direction and $r\,\partial_\ell\log|\bE|$ by $O(r^2)$. (ii) With the origin at the centre of charge the dipole term vanishes: $\bE=q\bn/r^2+O(r^{-4})$. Direction and rate have relative errors $O(r^{-2})$. (iii) $|\bE|\sim r^{-3}$ on the axis. (iv) For opposite charges the reflection in the middle plane, combined with a change of sign, maps the field
+to itself; the field lines cross the plane at right angles and $|\bE|$ is even along them. For equal charges the field in the plane is radial, and at the distance $b$ from the axis $|\bE|\propto b\,(b^2+a^2)^{-3/2}$, which is largest at $b=a/\sqrt2$. Near the middle $\bE\propto(-2x,y,z)$, and $\bE\cdot\nabla|\bE|=0$ is $y^2+z^2=8x^2$.
+\end{proof}
+\checks{tc-3, tc-4}
+If the charges move relative to each other, there is in general no longer a field of the form $\Rd^\flat\wedge w^\flat$.
+\begin{proposition}[Two moving charges]\label{tc:prop:eb}
+For two charges in uniform motion
+\[
+|\bE\cdot\bB|=\Bigl|\frac{\lambda_1\lambda_2}{\varrho_1\varrho_2}\det(\Rd_1,u_1,\Rd_2,u_2)\Bigr| .
+\]
+\end{proposition}
+\begin{proof}
+$F\wedge F$ is $2\,\bE\cdot\bB$ times the volume form, up to sign. $F=F_1+F_2$ with $F_i=\Rd_i^\flat\wedge w_i^\flat$ and $w_i=\lambda_iu_i/\varrho_i$, and $F_i\wedge F_i=0$.
+\end{proof}
+\checks{tc-5}
+So $\bE\cdot\bB\neq0$ at one point is a first sign, without any derivative, that there is more than one charge. For equal velocities it is always zero, because the determinant then has two equal columns.
+
+\subsection{Separating the charges at one point}\label{sec:sep}
+Now we assume that the field is that of $N$ charges, in any motion, and ask how much the field and its derivatives up to the order $m$ at \emph{one} point say about them.
+\begin{proposition}[Counting]\label{tc:prop:count}
+In empty space the derivatives of $F$ up to order $m$ are $\frac13(m+1)(m+2)(2m+9)$ independent numbers: $6,22,52,100$ for $m=0,1,2,3$. On them act, for each charge, $3m+10$ numbers: $e$, the place, and the derivatives of the worldline up to order $m+2$. Of the highest derivative the component along the ray is without effect. So at most $3m+9$ combinations per charge can be found.
+\end{proposition}
+\begin{proof}
+The derivatives of order $n$ form the representation $(\frac n2+1,\frac n2)$ and its conjugate, of real dimension $2(n+3)(n+1)$. As $\partial_\mu s=\Rd_\mu/\varrho$, the highest derivative $b=z^{(m+2)}$ enters $\partial^mF$ only through $\Rd_{\mu_1}\!\cdots \Rd_{\mu_m}\,\Rd^\flat\wedge\bigl(b-\frac{b\cdot \Rd}\varrho u\bigr)^\flat$, as the acceleration does for $m=0$. For $b=\Rd-\varrho u$ the bracket is $\Rd$, and the product is zero.
+\end{proof}
+The rank of the map from the data of the charges to these numbers was then computed, with exact derivatives, at randomly chosen charges. As the map is analytic, the rank is at least as large almost everywhere as at any one place.
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lccl@{}}\toprule
+derivatives up to order & numbers & rank for $N$ charges & locally fixed for each charge\\\midrule
+0 & 6 & 5 ($N=1$), 6 ($N\ge2$) & nothing\\
+1 & 22 & 11, 22 ($N=1,2$) & $\Rd$ for $N\le2$\\
+2 & 52 & $15N$ ($N\le3$) & $\Rd$, $e$, $u$, $a$ for $N\le3$\\
+3 & 100 & $18N$ ($N\le5$) & $\Rd$, $e$, $u$, $a$ for $N\le5$\\\bottomrule
+\end{tabular}
+\caption{What the field and its derivatives at one point say about $N$ charges. ``Locally fixed'' means that no small change of the charges that changes the listed quantities keeps the numbers; other data of the charges may still be free. The values are numerical (check tc-6). For $m\ge2$ and the $N$ given they reach the upper bound $(3m+9)N$ of \cref{tc:prop:count}.}\label{tab:charges}
+\end{table}
+
+\emph{In general position already the first derivatives fix the displacements from both of two charges, up to a choice between separate possibilities.} The count is exact: $2\cdot11=22$. The second derivatives add size, velocity and acceleration, also for a third charge, and there are more equations than unknowns. For two charges they do this also in the special positions that we tried: on the same ray, on opposite sides, at rest, with equal velocities (check tc-7). Two of these conditions together can spoil it: \cref{tc:thm:static,tc:thm:moving} show that two charges at rest \emph{and} on one line through the point are an exception.
+
+The choice that the first derivatives leave is real. In the frame of the point $x=0$, with $\bd$ the space part of $\Rd$ and $e/4\pi$ as the unit of charge, the pairs
+\begin{center}\small
+\begin{tabular}{@{}lrlrl@{}}\toprule
+ & charge & $\bd$ & charge & $\bd$\\\midrule
+first pair & $1$ & $(1,\,0,\,0)$ & $-1$ & $(0,\,1,\,0.5)$\\
+second pair & $2.519$ & $(1.051,\,-0.030,\,-0.020)$ & $-1.095$ & $(0.078,\,0.932,\,0.450)$\\\bottomrule
+\end{tabular}
+\end{center}
+with suitable velocities, all below $0.24$ of the speed of light, accelerations and third derivatives have the same field and the same $16$ first derivatives at the point; \texttt{charges\_checks.py} computes them to high precision. The second derivatives tell the pairs apart: with the places of the second pair, and all other data free, the best of ten fits still misses them by about one per cent. In a search with four pairs of charges and $40$ random starts each, the first derivatives admitted up to four different pairs, the second derivatives only the true one (\texttt{charges\_search.py}). The search is not exhaustive: from random starts even the true pair is sometimes missed. So it supports, but does not prove, that second derivatives suffice for two charges in general position (checks tc-8, tc-9). For charges at rest and in uniform motion there are proofs, and they show an exception.
+In the next two theorems a \emph{set of charges} is reduced: charges at the same place, or on the same worldline, are added up, and those with the sum zero are left out. So all charges are nonzero, and their places or worldlines are different; worldlines may cross. The order in which the charges are listed does not matter.
+\begin{theorem}[Charges at rest at one point]\label{tc:thm:static}
+Let two sets of at most $N$ charges each be at rest in one frame, none of them at the point, and let their fields and all derivatives up to order $m$ agree at the point.
+\begin{enumerate}
+\item If $m\ge2N-1$, the two sets are equal.
+\item $m=2N-2$ is not enough: for any $2N$ different places on one ray from the point there are two different sets of $N$ positive charges at these places, taken alternately, whose fields agree up to order $2N-2$.
+\item For $N=2$ and $m=2$ the two sets are equal, unless all the charges lie on one line through the point.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let the point be the origin. The difference of the two fields is that of charges $q_j\neq0$ at $k\le2N$ different places $\mathbf p_j$. Put $\mathbf y_j=\mathbf p_j/|\mathbf p_j|^2$ and $w_j=q_j/|\mathbf p_j|$. By the expansion of $1/|\bx-\mathbf p|$ in Legendre polynomials the assumption is
+\begin{equation}\label{tc:eq:moments}
+\sum_jw_j\,h(\mathbf y_j)=0\quad\text{for all homogeneous harmonic polynomials $h$ of degree }1,\dots,m+1 .
+\end{equation}
+For $\bn\in\mathbb C^3$ with $\bn\cdot\bn=0$ every polynomial in $\zeta=\bn\cdot\mathbf y$ is harmonic, and $\bn\cdot\bv=0$ for real $\bv$ means that $\bv$ is orthogonal to the plane of $\operatorname{Re}\bn$ and $\operatorname{Im}\bn$.
+
+(i) For general $\bn$ the numbers $\zeta_j=\bn\cdot\mathbf y_j$ are different and not zero. \eqref{tc:eq:moments} with $h=\zeta^l$, $l=1,\dots,2N$, is a Vandermonde system for the numbers $w_j\zeta_j$, so $w_j=0$, a contradiction unless $k=0$.
+
+(ii) On a ray, $\mathbf y_j=y_j\be$ with $y_1<\dots<y_{2N}$, \eqref{tc:eq:moments} is $\sum_jw_jy_j^{\,l}=0$ for $l=1,\dots,2N-1$. It is solved by $w_jy_j=\prod_{i\ne j}(y_j-y_i)^{-1}$, with alternating signs. The positive terms are one set, the negative ones with reversed sign the other.
+
+(iii) By the argument of (i) with $l\le3$ there would be $k=4$ places. With $\mathbf y_0=0$ and $w_0=-\sum_jw_j$, \eqref{tc:eq:moments} holds for all harmonic polynomials of degree $\le3$ on five different points, which are not on one line. We find such a polynomial that vanishes at four of them, but not at a fifth, $P=\mathbf y_1$; this gives $w_1=0$, a contradiction. \emph{The points lie in a plane.} Every polynomial $p$ of degree $\le3$ on the plane $z=0$ is the restriction of a harmonic one of the same degree, $\sum_k(-1)^kz^{2k}\Delta^kp/(2k)!$. As the points are not on one line, two of the other four lie on a line that does not contain $P$. This line and two lines through the remaining two points that avoid $P$ give $p$. \emph{The points do not lie in a plane.} Take $P$ as the origin. Three of the other points, $\mathbf a,\mathbf b,\mathbf c$, are linearly independent; let $\mathbf d$ be the fourth. Choose $\bn$ with $\bn\cdot(\mathbf a-\mathbf b)=0$. Then $(\zeta-\zeta_{\mathbf a})(\zeta-\zeta_{\mathbf c})(\zeta-\zeta_{\mathbf d})$ vanishes at the four points, and at $P$ only if $\mathbf a$, $\mathbf c$ or $\mathbf d$ is parallel to $\mathbf a-\mathbf b$. This is possible only for $\mathbf d$. In that case use $\mathbf a-\mathbf c$ in the place of $\mathbf a-\mathbf b$: $\mathbf d$ is not parallel to both.
+\end{proof}
+\checks{tc-12}
+For example, the charges $1$ and $\frac89$ at the distances $1$ and $\frac23$ on a ray, and the charges $\frac{128}{75}$ and $\frac1{12}$ at the distances $\frac45$ and $\frac12$ on the same ray, have the same field, first and second derivatives at its origin. The third derivatives differ. On a ray not even local uniqueness holds: every set of $N$ charges on a ray lies on a curve of such sets with the same derivatives up to order $2N-2$. For with the distances $d_j$, $s_j=1/d_j$ and $a_j=q_js_j^2$ the data are the $2N-1$ numbers $\sum_ja_js_j^{\,k}$, $0\le k\le2N-2$. A linear relation between the rows of their Jacobian matrix is a polynomial $p$ of degree at most $2N-2$ with $p(s_j)=p'(s_j)=0$ for all $j$. It has $N$ double zeros, so $p=0$. The rank is $2N-1$, for $2N$ unknown numbers (check tc-20). Statement (i) is the method of Prony, which Nara and Ando \cite{NaraAndo} use to find static point sources from the multipole moments of their field on a surface; the harmonic polynomials in $\zeta$ are their projection to a plane. The theorem compares sets at rest. The next one allows motion.
+\begin{theorem}[Charges in uniform motion at one point]\label{tc:thm:moving}
+Let two sets of at most $N$ charges each move uniformly, with any velocities below that of light, on worldlines that do not contain the point, and let their fields and all derivatives up to order $m$ agree at the point.
+\begin{enumerate}
+\item If $N\le3$ and $m\ge2N-1$, the two sets are equal. By \cref{tc:thm:static}(ii) no lower order is enough.
+\item For every $N$ the two sets are equal if $m\ge4N-2$. More precisely, for two given different sets almost every observer at the point finds a difference in the magnetic field or in its first $4N-2$ derivatives with respect to their own time. Which observers are excluded depends on the two sets.
+\item Let all the worldlines lie in one plane with the point. If $m\ge2N-1$, the two sets are equal. If $m=2N-2$, they are equal unless there are $2N$ different worldlines that all pass through one event or are all parallel. For any $2N$ worldlines of this kind on one side of the point there are two different sets of $N$ positive charges on them, taken alternately, whose fields agree up to order $2N-2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let the point be the origin. The difference of the two fields is the field of $K\le2N$ charges $e_j\ne0$ on different worldlines, with velocities $u_j$, and its derivatives up to order $m$ vanish at the origin. We assume $K\ge1$ and look for a contradiction.
+
+(i) We may take $m=2N-1$. Let $k$ be the number of different velocities. The charges with the velocity $u$ have together the field $u^\flat\wedge d\psi$, up to a factor, with a potential $\psi$ that is static in the rest frame of $u$. The derivative $u'\cdot\partial$ along another velocity makes the fields of all charges with the velocity $u'$ zero everywhere, lowers the order of what is known by one, and acts on $\psi$ as $\mathbf a\cdot\nabla$, where $\mathbf a\ne0$ is the space part of $u'$ in the rest frame of $u$.
+
+\emph{Two velocities do not cancel.} Let $u\neq u'$, and let $F=u^\flat\wedge d\psi$ and $F'=u'^\flat\wedge d\psi'$ be two such fields in empty space with $F+F'=0$ up to the order $l\ge1$ at the origin. Then all derivatives of $\psi$ of the orders $2,\dots,l+1$ vanish there. For the part of $F$ of a degree between $1$ and $l$ in the Taylor series has no magnetic part for $u$ and, as the part of $-F'$, none for $u'$. So it is $g\,u^\flat\wedge u'^\flat$ with a function $g$ that does not change along $u$ and $u'$. By $dF=0$ it does not change in the other directions either, and as $g$ has a positive degree, $g=0$.
+
+For $k=1$ use \cref{tc:thm:static}(i). For $k\ge2$ we choose two velocities $u$ and $u'$ and take the derivatives along the $k-2$ others. The rest vanishes up to the order $2N+1-k\ge1$. So
+\begin{equation}\label{tc:eq:left}
+\text{all derivatives of }\ \psi=(\mathbf a_1\cdot\nabla)\cdots(\mathbf a_{k-2}\cdot\nabla)\sum_j\frac{e_j}{|\bx-\mathbf p_j|}\ \text{ of the orders }2,\dots,2N+2-k
+\end{equation}
+vanish at the origin, in the rest frame of $u$ and with the sum over the charges with this velocity.
+
+\emph{Only one charge has the velocity $u$.} With $\bx$ now the vector from this charge, $\psi$ is a multiple of $h(\bx)/|\bx|^{2k-3}$, where $h$ is the harmonic part of $\prod\mathbf a_i\cdot\bx$, a polynomial of degree $k-2$. It is not zero, because a product of real linear forms is not divisible by $\bx\cdot\bx$. As $\psi$ is homogeneous of negative degree, the derivatives of lower order vanish with the higher ones. So $h$ and its derivatives up to the order $2N+2-k$ vanish at a point $\mathbf p\ne0$. If $k\le N+2$, this gives $h=0$, a contradiction. Since $k\le2N$, for $N\le3$ only the case $N=3$, $k=6$ is left.
+
+\emph{Every velocity occurs at least twice.} Then $k\le N$. Let $\mathbf y_j$ and $w_j$ be as in the proof of \cref{tc:thm:static}. For $k=2$ let $u$ be the velocity with at most $N$ charges. Then $\sum_jw_j(\bn\cdot\mathbf y_j)^l=0$ for $l=2,\dots,2N$ and all complex null vectors $\bn$, and for general $\bn$ all $w_j=0$, a contradiction. For $k=3$ we have $N=3$, and each velocity occurs twice. Let $H_l$ be the part of degree $l$ of $\sum_{j=1}^2e_j/|\bx-\mathbf p_j|$. By \eqref{tc:eq:left} $\mathbf a\cdot\nabla H_l=0$ for $l=3,\dots,6$, for the space part $\mathbf a$ of the one and also of the other velocity, and $H_l(\bn)$ is a multiple of $\sum_jw_j(\bn\cdot\mathbf y_j)^l$. If the two $\mathbf a$ are not parallel, the harmonic polynomial $H_l$ depends on one coordinate only and is zero, and $l=3,4$ with general $\bn$ give $w_1=w_2=0$. If they are parallel, say to the $z$-axis, $H_l$ is a combination of $(x+iy)^l$ and $(x-iy)^l$. We use
+\begin{equation}\label{tc:eq:cone}
+\bn(s)=\bigl(1-s^2,\ i(1+s^2),\ 2s\bigr),\qquad \bn(s)\cdot\bv=\beta+2\zeta s-\bar\beta s^2,\qquad \beta=v_1+iv_2,\quad\zeta=v_3 .
+\end{equation}
+So $x+iy=-2s^2$ and $x-iy=2$, and $H_l(\bn(s))$ contains only $s^0$ and $s^{2l}$. With $\beta_j,\zeta_j$ for $\mathbf y_j$ the coefficients of $s$ and $s^2$ give
+\[
+\sum_jw_j\zeta_j\beta_j^{\,l-1}=0,\qquad\sum_jw_j\beta_j^{\,l-2}\bigl(2(l-1)\zeta_j^2-|\beta_j|^2\bigr)=0,\qquad l=3,\dots,6 .
+\]
+If $\beta_1\ne\beta_2$, two values of $l$ in the first equation give $\zeta_j\beta_j=0$, and then the second one $\beta_j=0$ for both $j$, a contradiction. If $\beta_1=\beta_2\ne0$, they give $\sum w_j=\sum w_j\zeta_j=\sum w_j\zeta_j^2=0$, so $\zeta_1=\zeta_2$ and the two places are the same. If $\beta_1=\beta_2=0$, the coefficient of $s^l$ gives $\sum_jw_j\zeta_j^{\,l}=0$ with different $\zeta_j\neq0$, a contradiction for $l=3,4$.
+
+\emph{Six different velocities, $N=3$.} Fix a charge, and let $\mathbf a_1,\dots,\mathbf a_5$ be the space parts of the other velocities in its rest frame. In \eqref{tc:eq:left} any one of the five can be the velocity $u'$. So for each $i$ the harmonic part $h_i$ of $\prod_{j\ne i}\mathbf a_j\cdot\bx$, of degree $4$, vanishes at $\mathbf p$ together with its first and second derivatives. Let $\mathbf p$ have the direction of the $z$-axis. Near this axis a harmonic polynomial with the angular dependence $e^{\pm iM\phi}$ vanishes to the order $M$, so $h_i$ contains only $M=3$ and $M=4$. On the null vectors \eqref{tc:eq:cone} a polynomial and its harmonic part agree, and $M$ belongs to the powers $s^{4\pm M}$. With $A_j(s)=\bn(s)\cdot\mathbf a_j$ this means
+\[
+\prod_{j\neq i}A_j(s)=c_i+c_i's+d_i's^7+d_is^8,\qquad A_i(s)\,(c_i+c_i's)=B(s)\quad\text{for all }i ,
+\]
+where $B$ is the part of $A_1\cdots A_5$ of degree at most $3$: the terms with $s^7$ and $s^8$ do not reach it. As the $\mathbf a_j$ are real, $s\mapsto-1/\bar s$ permutes the two roots of each $A_j$, which are different, and exchanges $c_i,c_i'$ with $d_i,d_i'$ up to signs and conjugation. So $c_i$ and $c_i'$ are not both zero, and $B\neq0$. As a cubic form $B$ has three roots, among them the two roots of every $A_i$. A root of $A_i$ fixes the other root and with it the direction of $\mathbf a_i$; so two $\mathbf a_i$ that are not parallel would give four roots. Therefore all $\mathbf a_i$ are parallel, and $h_i$ is a multiple of $|\bx|^4P_4(\cos\theta)$ with the angle $\theta$ from their common direction. But the zeros of the Legendre polynomial $P_4$ are simple and are not at $\cos\theta=\pm1$, so $h_i$ and $\nabla h_i$ do not both vanish at $\mathbf p$, a contradiction.
+
+(ii) Let $\Rd_j$ be the retarded displacement from the charge $j$ to the origin and $\varrho_j=u_j\cdot \Rd_j$. The field of a charge in uniform motion is $\frac{e}{4\pi}\,u\wedge X/\varrho(X)^3$ for every vector $X$ from its worldline to the point, with $\varrho(X)$ the distance in the rest frame. We use it on a line $tv$ through the origin. With $X=\Rd_j+tv$ the wedge product with $v$ does not depend on $t$:
+\begin{equation}\label{tc:eq:real}
+F(tv)\wedge v=\sum_j\frac{e_j\,u_j\wedge \Rd_j\wedge v}{4\pi\,q_j(t)^{3/2}},\qquad q_j(t)=\varrho_j^2+2t\,(\varrho_ju_j-\Rd_j)\cdot v+t^2\bigl((u_j\cdot v)^2-v\cdot v\bigr).
+\end{equation}
+If $v$ is the velocity of an observer, this is the magnetic field for this observer as a function of the time. For almost all timelike $v$ all the numerators are nonzero, the line meets no worldline, so that all $q_j$ are positive, and no two $q_j$ are proportional. For suppose $q_1=c\,q_2$ for all $v$ in an open set. Then $c=\varrho_1^2/\varrho_2^2$ does not depend on $v$, and since the coefficients are polynomials in $v$, the equation holds for all $v$. A vector $v$ orthogonal to $u_1$ and $u_2$ now gives $c=1$; then $u_1=u_2$, $\varrho_1=\varrho_2$ and $\Rd_1=\Rd_2$, the same worldline. We take a component of \eqref{tc:eq:real} in which all $K$ terms are present. It has the form
+\[
+f(t)=\sum_{j=1}^K\frac{c_j}{\bigl((t-a_j)^2+b_j^2\bigr)^{3/2}},\qquad c_j\ne0,\quad b_j>0,
+\]
+with different pairs $(a_j,b_j)$. We show that \emph{$f$ vanishes at no point to an order higher than $2K-2$.} In $\R^5$ with a $t$-axis let $U$ be the function that arises from uniform charges on the $K$ spheres $S^3$ around the axis at $t=a_j$ with the radii $b_j$, with the potential $1/r^3$. It is harmonic outside of the spheres, zero at infinity, symmetric about the axis, and $U=f$ on the axis. $U$ is not zero, since it is unbounded at the spheres, and a symmetric harmonic function is fixed by its values on the axis. By the maximum principle each connected component of $\{U\ne0\}$ reaches one of the spheres, and near a sphere $U$ has one sign. So there are at most $K$ components. If $f$ vanishes at $t_0$ to the order $\mu$, the lowest term of $U$ at $t_0$ is a multiple of $r^\mu C^{(3/2)}_\mu(\cos\theta)$. The Gegenbauer polynomial $C^{(3/2)}_\mu$ has $\mu$ simple zeros, so near $t_0$ the half plane $0\le\theta\le\pi$ is divided into $\mu+1$ sectors with alternating signs. If two sectors belong to the same component, a path in the half plane connects them, and it separates the sectors between them from the others. By induction, $\mu+1$ sectors in a row, no two neighbours in the same component, belong to at least $\frac12(\mu+2)$ components. So $\frac12(\mu+2)\le K$, that is, $\mu\le2K-2$.
+In our case $\mu\ge m+1$. Therefore $m\le2K-3\le4N-3$.
+
+(iii) Let $X^\pm$ be the light coordinates in the plane, $X^+X^-=X\cdot X$ there, and write each worldline as $\alpha_jX^++\beta_jX^-=1$. It is timelike if and only if $\alpha_j\beta_j<0$. The points $(\alpha_j,\beta_j)$ are different, and the sign of $\alpha_j$ says on which side of the origin the charge passes. A complex null vector is a product $n=\xi\eta$ of two spinors. In empty space the derivatives of the self-dual part $\varphi_{AB}$ of the field are symmetric in all spinor indices. So all derivatives of order $l$ vanish if and only if $(n\cdot\partial)^l\varphi(\xi,\xi)=0$ for all $\xi$ and $\eta$. On the line $tn$ the term with $n$ does not contribute to $\varphi(\xi,\xi)$, since $\xi^A\xi_A=0$, and
+\begin{equation}\label{tc:eq:line}
+\varphi(tn)(\xi,\xi)=\sum_j\frac{e_jN_j(\xi)}{4\pi\,q_j(t)^{3/2}},
+\end{equation}
+with quadratic forms $N_j\ne0$ in $\xi$ and $q_j$ as in \eqref{tc:eq:real} with $n$ in the place of $v$. With the components $n^\pm$ of $n$ in the plane, $a=\alpha_jn^+t$ and $b=\beta_jn^-t$,
+\[
+\frac{q_j(t)}{\varrho_j^2}=1-2(a+b)+(a-b)^2=(1-a-b)^2-4ab .
+\]
+All $N_j$ are the same quadratic form times $\pm\varrho_j$, with the sign of $\alpha_j$. The expansion of the power $-\frac32$ in $a$ and $b$ has only positive coefficients, as $(1-a-b)^{-3}\bigl(1-4ab/(1-a-b)^2\bigr)^{-3/2}$ shows, and $n^+$, $n^-$ are independent. So the derivatives up to order $m$ vanish if and only if
+\begin{equation}\label{tc:eq:dual}
+\sum_jw_j\,\alpha_j^{\,i}\beta_j^{\,k}=0\quad\text{for }i+k\le m,\qquad w_j=\pm\frac{e_j}{\varrho_j^2}.
+\end{equation}
+Given $K\le m+1$ different points of the plane, there is a product of $K-1$ lines that contains all but a chosen one, so all $w_j=0$. For $K=m+2=2N$ the same holds with $K-2$ lines if the points are not on one line: some line through two of the points avoids the chosen one. Points $(\alpha_j,\beta_j)$ on a line $\alpha E^++\beta E^-=1$ mean worldlines through the event $E$, and points on a line through $0$ mean parallel worldlines. For $2N$ points on a line \eqref{tc:eq:dual} with $m=2N-2$ has a solution with alternating signs, as in \cref{tc:thm:static}(ii).
+\end{proof}
+\checks{tc-13, tc-14, tc-15, tc-17, tc-18, tc-19}
+So the charges at rest on one ray are one case of a larger exception. \emph{Charges that fly apart from one event along a line can be confused with other charges that fly apart from the same event, if the observer is on this line and knows too few derivatives of the field.} In the plane the field and its derivatives at a point are the moments of a set of points, one for each worldline; $1/\alpha_j$ and $1/\beta_j$ are the two places where the worldline crosses the light rays through the observer, that is, the two displacements $\Rd_\pm$ of \cref{rem:tworoots}.
+
+\begin{remark}[One observer and the magnetic field alone]\label{tc:rem:observer}
+In (ii) the observer comes after the two sets. No single observer can tell all sets apart by the magnetic field alone, not even for one charge and with the whole record in time. Let the observer be at rest at the origin, and let a charge $e$ move in one case on $(vt,b,0)$, in the other on $(-b,vt,0)$, with $0<v<1$ and $b>0$. A quarter turn about the third axis takes the first case to the second. In both cases, with $\bB=\bv\times\bE$,
+\[
+\bB(t)=-\frac{e\,(1-v^2)\,bv}{4\pi\,[v^2t^2+(1-v^2)b^2]^{3/2}}\,\be_3
+\]
+for all $t$, while the electric fields at $t=0$ have different directions. Every turn about the third axis gives a further case. The theorem uses the whole field, or an observer chosen for the two sets (check tc-20).
+\end{remark}
+
+The proof of (i) works for every $N$ if at most two velocities occur, or if one of them occurs only once and there are at most $N+2$ in all. For $N\ge4$ the way from here is to leave more than two velocities. If the static fields of $N$ different velocities, with potentials of degree $N$, are linearly independent, the same count proves the order $2N-1$ for $2N$ different velocities. This holds at random velocities for $N=3,4,5$ (numerically, check tc-18), and then for almost all. But three velocities in one plane can cancel: they satisfy a relation $c_1u_1+c_2u_2+c_3u_3=0$, and a potential $\psi$ that depends only on the two directions orthogonal to the plane is static for all three. So a proof for all velocities needs another idea.
+
+The proof of (ii) follows an idea of Binyamini, Kiro, Logunov, Novikov and Zakharov \cite{Binyamini}. They count the different zeros of sums like $f$ on a line, a question that goes back to Maxwell and to Gabrielov, Novikov and Shapiro \cite{GNS}, and find at most $2K-2$. The sectors add the order of a zero. The bound for the order follows also from a theorem of Duan \cite{Duan}, by another method. It is sharp for the sums $f$, but these are only a part of the data at the point. Duan and, independently, Oliveira \cite{Oliveira} prove the bound that \cite{GNS} conjectured for the critical points of the potential on a line; Oliveira counts different points and uses the degree of a map. For $N=2$ and $N=3$ the order in (ii) is too high, as (i) shows, and by (i) and (iii) it is natural to expect $2N-1$ for all $N$. Which velocities of the observer are the exceptions in (ii) depends on the two sets. In any case, for uniform motion a number of derivatives that grows only linearly with the number of charges suffices.
+
+For a \emph{single} moving source of a scalar wave, with a strength that may change, Nakaguchi, Inui and Ohnaka \cite{Nakaguchi} find the place and the strength from the potential and its derivatives at one point and one time. For several moving sources we have found only methods that use data on a surface or at several places. Ohe \cite{Ohe} finds the number, the places and the strengths of several moving sources of a scalar wave from data on a whole closed surface, if the places, taken at the times that belong together, have different projections along one direction; the places come from a system of Prony's type, as in \cref{tc:thm:static}(i). Liu and Wang \cite{LiuWang} use at most four sensors and make assumptions on the start and the kind of the motions. For the magnetic field of one moving source of known strength, the record at four places that do not lie in a plane suffices \cite{LiHuZhao}. We have not found \cref{tc:thm:moving} or the exception in (iii) in the literature.
+
+For $N=2$ and $m=2$ no exception outside of a plane is known: among several thousand special positions, with places and velocities from a small lattice, second derivatives failed exactly in the case of (iii), and near one such case the only solutions are those of the same kind (checks tc-14, tc-16). For $N=3$ and $m=4$ the same was found for $144\,000$ sets of six worldlines at special positions, in exact arithmetic modulo a prime (check tc-19). For arbitrary motion no order is known to suffice. In general position second derivatives fix two charges locally (\cref{tab:charges}), but for two charges that are accelerated along one line through the point even third derivatives do not: $10$ numbers stand against $12$ unknowns, and the rank is $10$ (check tc-16).
+
+All this assumes that the field \emph{is} that of $N$ charges. The kind of source matters already for one source at rest: field and first derivatives fix a charge, but for a charge with a dipole moment at the same place they leave in general two solutions, as Epp, Kopytov and Mitrofanova \cite{EKM} found. Without an assumption on the kind of source no finite number of derivatives at one point decides anything: Mohsenvand \cite{Mohsenvand} gives, for gravity and every order, two quite different sources whose fields agree at a point up to this order.

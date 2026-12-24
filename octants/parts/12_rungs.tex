@@ -1,0 +1,78 @@
+\section{Beyond the first rung}\label{sec:rungs}
+Part~II extends the arena to $\R^{3n,3n}$, one copy of $\R^{3,3}$ for each of $n$ constituents, with $2^{3n}$ octants $\sigma\in\{\pm1\}^m$, $m=3n$; $n$ is called the rung \cite{PartII}. The definitions of \cref{sec:setting} are taken over with $m$ in the place of $3$. This section states what survives. The decomposition of a field into light part and clock part does not: it uses $\bE\times\bB$, which needs three space directions. The statements on displacements, gravity and the common clock hold on every rung as statements about the four-space $W$, since they use only its metric.
+
+\subsection{Metrics}
+\begin{theorem}[Octant metrics at rung $n$]\label{om:thm:rung}
+For a clock $x\in\R^{3n}$:
+\begin{enumerate}
+\item The annihilator of the octant $\sigma\in\{\pm1\}^{3n}$ is the null $3n$-plane $N_\sigma=\operatorname{span}\{e_a-\sigma_ae_{a+3n}\}$, and $D_x$ preserves it.
+\item $g_\sigma=\diag(\sigma_ax_a)$, with $h$-trace equal to the $B_x$ eigenvalue and, for a positive clock, signature $(3n-N,N)$ with multiplicity $\binom{3n}N$. The octants of signature $(3n-1,1)$ are the $3n$ of Fock weight one; if both sign conventions count as Lorentzian, the $3n$ of weight $3n-1$, of signature $(1,3n-1)$, join them.
+\item The octant of constituent triples $(\sigma^{(1)},\dots,\sigma^{(n)})$ carries the orthogonal sum of its constituents' metrics. At rung two, for example, $E_x\otimes E_y$ carries $(2,1)\oplus(2,1)=(4,2)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The proofs at rung one used only the plane of each pole, so they carry over. The operators $a^\pm_a=\tfrac12(e_a\pm e_{a+3n})$ satisfy the
+anticommutation relations, $\omega_a=1-2a^+_aa^-_a$, and the octants are the $2^{3n}$ Fock states $|b\rangle$, $\sigma_a=(-1)^{b_a}$. As in
+\cref{prop:planes}, $e_a-\sigma_ae_{a+3n}$ is $2a^-_a$ or $2a^+_a$ and annihilates $|b\rangle$, and the annihilator is isotropic, of dimension at most
+$3n$: it is $N_\sigma$. The commutator formula for $D_x$ involves one plane at a time, so $D_xe_a=-x_ae_{a+3n}$,
+$D_xe_{a+3n}=-x_ae_a$, $D_x(e_a-\sigma_ae_{a+3n})=\sigma_ax_a(e_a-\sigma_ae_{a+3n})$, and the proof of \cref{thm:cubemetric} goes through word for word:
+$g_\sigma=\diag(\sigma_ax_a)$, with $h$-trace $\sum_a\sigma_ax_a=\sum_ax_a(1-2b_a)$, the $B_x$ eigenvalue. For a positive clock the negative entries are
+the $N$ minus signs, and there are $\binom{3n}N$ ways to place them among $3n$ coordinates. Weight one gives $(3n-1,1)$ and weight $3n-1$ gives
+$(1,3n-1)$, each $\binom{3n}1=3n$ times. (iii) Group the $3n$ planes into consecutive triples, one per constituent. The Fock state with occupations
+$b=(b^{(1)},\dots,b^{(n)})$ is the product of the constituents' Fock states, and $\diag(\sigma_ax_a)$ is block diagonal over the triples.
+\end{proof}
+\begin{proposition}[Duality weighting by rung]\label{om:prop:oddeven}
+Duality, acting plane by plane, is an anti-isometry $g_\sigma\to-g_{-\sigma}$ at every rung, as in \cref{prop:dualmetric}. A sign weighting $s(\sigma)$ making $s\,g$ duality invariant needs
+$s(-\sigma)=-s(\sigma)$. If $s$ is symmetric under the axis permutations within each constituent and the exchange of constituents, such a weighting
+exists if and only if $n$ is odd; then $s=-(-1)^{N_1+\dots+N_n}$ works, which at rung one is $\Gamma$ (since $\Gamma=-(-1)^N$), the sign that appears in \cref{prop:stress}. Without the permutation symmetry, $s(\sigma)=\sigma_1$ works at every rung.
+\end{proposition}
+\begin{proof}
+Under these symmetries $s$ depends only on the multiset $\{N_1,\dots,N_n\}$ of constituent Fock weights, and the antipode sends it to
+$\{3-N_1,\dots,3-N_n\}$. For even $n$ the multiset $\{0,3,0,3,\dots\}$ (or $\{1,2,\dots\}$) is fixed, forcing $s=-s$. For odd $n$ a fixed multiset
+would have $\sum N_k=3n/2$, which is not an integer, so no multiset is fixed; and $s=-(-1)^{\sum N_k}$ satisfies
+$s(-\sigma)=-(-1)^{3n-\sum N_k}=(-1)^{\sum N_k}=-s(\sigma)$ because $3n$ is odd. At rung one $s=-(-1)^N=\Gamma$. The antipode flips $\sigma_1$, so
+$s=\sigma_1$ works at every rung. The first statement holds plane by plane, as in \cref{prop:dualmetric}.
+\end{proof}
+\checks{me-9}
+So the first and the third rung have a natural sign for the duality of their metrics, and the second has none.
+
+\subsection{Topology}
+\begin{theorem}[The numbers of octants are topological]\label{os:thm:betti}
+\begin{enumerate}
+\item If the $|x_a|$ are nonzero and different, the stationary octants of $\tr(XR)$ on $O(m)$ are the $2^m$ corners. The number of corners with $j$ decreasing directions is the coefficient of $z^j$ in $2\prod_{i=1}^{m-1}(1+z^i)$, the Poincar\'e polynomial of $O(m)$ over $\mathbb Z_2$.
+\item At the equal clock the stationary set is the union over $N=0,\dots,m$ of the Grassmannians $\mathrm{Gr}(N,\R^m)$ of the $N$-planes on which $R=-1$. The corners of Fock weight $N$ lie in the $N$th, and their number $\binom mN$ is the sum of its $\mathbb Z_2$ Betti numbers.
+\item The rounded octants of one chirality fill the sphere of half-spinors only at rung one. Their dimensions $\tfrac12m(m-1)$ and $2^{m-1}-1$ are $3,3$ at rung one, $15,31$ at rung two and $36,255$ at rung three.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) The proof of \cref{os:thm:morse}(ii) gives the corners and the index $\sum_j(j-1)[d_j>0]$ for $|x_1|<\dots<|x_m|$, so the generating function is $\prod_{j=1}^m(1+z^{j-1})$. The $\mathbb Z_2$ Poincar\'e polynomial of $SO(m)$ is $\prod_{i=1}^{m-1}(1+z^i)$, a classical fact. (ii) $XR=cR$ is symmetric iff $R^2=1$, and such an $R$ is given by its
+$(-1)$-eigenspace; for $R=\diag(\sigma)$ this is spanned by the $N$ axes with a minus sign. The Poincar\'e polynomial of the Grassmannian is the Gaussian binomial coefficient, which is $\binom mN$ at $z=1$. (iii) $\dim SO(m)=\tfrac12m(m-1)$; the half-spinor module has dimension $2^{m-1}$.
+\end{proof}
+\checks{os-11}
+\begin{proposition}[Pairs of octants at the second rung]\label{prop:secondrung}
+Under the diagonal action of $\mathfrak{so}(3,3)$ a pair of even octants splits as $M\otimes M=\Lambda^2M\oplus\operatorname{Sym}^2M$, of dimensions $6+10$, separated by the exchange of the two factors. $\Lambda^2M$ is isomorphic to $V$, a field strength. Under the Lorentz group of $M$, $\operatorname{Sym}^2M$ is a symmetric traceless tensor and a scalar, $9+1$.
+\end{proposition}
+\begin{proof}
+The generators of the second factor contain the chirality of the first, which cancels in products of two. So on bivectors the diagonal action is $\beta\otimes1+1\otimes\beta$, which commutes with the exchange. $\Lambda^2M\cong\Lambda^2M^*$ by the invariant volume, and $\Lambda^2M^*\cong V$ is the isomorphism $SL(4)\to SO(3,3)$ \cite{Displacements}. The trace is taken with the Minkowski form of $M$.
+\end{proof}
+\checks{me-10}
+The same count, $6$ and $9+1$, is that of the electromagnetic field and of a symmetric tensor field with its trace. It is a statement about modules, not yet about dynamics.
+
+\subsection{Turning octants}
+\begin{proposition}[Every rung]\label{of:prop:rungs}
+Let $m=3n$ and $R\in O(m)$. \Cref{of:thm:kerr,of:thm:super} hold with the same proofs, with $m$ conservation laws. Let an integrable field on all of $\R^{m,m}$ take the values $R_1\ne R_2$ on two planes with the labels $\by_1$, $\by_2$. Then $\by_1-\by_2$ is not in the image of $(R_1-R_2)\T$; in particular $R_1$ and $R_2$ agree on some vector. For even $m$, as at rung two, two octants of the same chirality in general position agree
+on no vector, so their planes always meet. For odd $m$, as at rungs one and three, they always agree on one. Regular fields exist at every rung: the product of $n$ copies of \eqref{of:eq:cayley}.
+\end{proposition}
+\begin{proof}
+Two planes meet iff $\by_1-\by_2=(R_1-R_2)\T\bx$ for some $\bx$. $R_1^{-1}R_2\in SO(m)$ has the eigenvalue $1$ for odd $m$ always, for even $m$ not in general. A product of global fields is global.
+\end{proof}
+\checks{of-11}
+Even in a curved arena the surfaces stay straight, in the sense of the geodesics:
+\begin{proposition}[Curved arenas]\label{of:prop:curved}
+Let $g$ be any metric of signature $(3,3)$ and $N$ an integrable field of null three-planes. Then its surfaces are totally geodesic. Locally there are coordinates with $g=2h_{ab}(y,z)\,dy^adz^b+B_{ab}(y,z)\,dy^ady^b$, and the surfaces are $y=\mathrm{const}$.
+\end{proposition}
+\begin{proof}
+For $U,V,W$ tangent to $N$ put $Q(U,V,W)=g(\nabla_UV,W)$. It is a tensor, since $N$ is null. It is symmetric in $U,V$, as $[U,V]$ lies in $N$, and antisymmetric in $V,W$, as $g(V,W)=0$. So $Q=0$ by the argument of \cref{of:thm:kerr}(i), and $N^\perp=N$ gives $\nabla_UV\in N$. For the coordinates take three functions $y^a$ that are constant on the surfaces and complete them.
+\end{proof}
+\checks{of-12}
+Metrics with one parallel field of null planes are those of Walker \cite{Walker}. In a curved arena with an integrable octant field the planes need not be parallel; the statement is only that their surfaces are totally geodesic.
