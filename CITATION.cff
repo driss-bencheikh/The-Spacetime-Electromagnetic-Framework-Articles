@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "Please cite the article you use; the three articles are listed under references."
+title: "The Spacetime–Electromagnetic Framework: Articles"
+type: software
+version: "1.0.0"
+date-released: "2026-12-24"
+license:
+  - CC-BY-4.0
+  - MIT
+authors:
+  - family-names: Bencheikh
+    given-names: Driss
+    affiliation: "Independent Researcher"
+repository-code: "https://github.com/driss-bencheikh/The-Spacetime-Electromagnetic-Framework-Articles"
+abstract: >-
+  Three self-contained preprints on the split space R^{3,3} that continue The Spacetime–Electromagnetic Framework, Parts I–III, with LaTeX
+  sources and verification programs. Articles under CC BY 4.0, programs under MIT (see LICENSE.md).
+keywords:
+  - split signature
+  - Clifford algebra
+  - three times
+  - pure spinors
+  - electromagnetic field
+  - Liénard–Wiechert field
+  - Weyl tensor
+references:
+  - type: article
+    title: "Displacements and Electromagnetic Fields in Signature (3,3)"
+    authors: [{family-names: Bencheikh, given-names: Driss}]
+    status: preprint
+    year: 2026
+  - type: article
+    title: "One Clock from Three Times: Positivity, charge and stability in signature (3,3)"
+    authors: [{family-names: Bencheikh, given-names: Driss}]
+    status: preprint
+    year: 2026
+  - type: article
+    title: "Rounded Octants of R^{3,3}: Waves, Charges, Gravity and the Common Clock"
+    authors: [{family-names: Bencheikh, given-names: Driss}]
+    status: preprint
+    year: 2026
