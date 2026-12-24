@@ -1,0 +1,68 @@
+\section{The chain and its assumptions}\label{sec:chain}
+
+\subsection{Proof of Theorem A}
+\begin{proof}[Proof of Theorem A]
+(i) By \cref{thm:one} $W$ is Lorentzian, and by \cref{thm:charge}(ii),(iii) $W=\ker b=P^\perp$, where $P$ is the definite plane in which the charge turns. If $\eta$ is positive on $P$, the signature of $W$ is $(1,3)$, $P$ consists of two times, and the remaining time is their orthogonal complement in $V^+$, up to the motion that brings $P$ into $V^+$. (ii) By \cref{thm:one}(ii) the spaces of matter are the future cone of $\eta|_W$, so matter has the metric $g_D=\eta|_W$, and $A$ is injective because $\beta$ is invertible. \Cref{thm:order} gives the claim. (iii) Let $q$ be the wave covector along $W$ of a wave of light with $F_{\mu\nu}\ne0$ and normal wave number $\bp\neq0$. By \eqref{eq:closed}, without a source, $q^2=-\kappa\bp^2$, and by \cref{prop:disp} there are such waves for every $\bp$. If $\kappa>0$, $q$ is spacelike for $\eta|_W$ and vanishes on some motion of matter, against (S1). If $\kappa<0$, $q$ is timelike, so $q$ or $-q$ lies in $N_D$, against (S2). Hence $\kappa=0$, and \eqref{eq:fam} is Maxwell's law for $A_\mu(\cdot,y)$ on every leaf; the term with $\lambda$ contains only the components $A_a$, which have no source and are not felt by matter. (iv) is \cref{thm:leaf}. No mass was used.
+\end{proof}
+The assumptions do not contradict each other. The standard example is
+\[
+W=\langle e_1;e_4,e_5,e_6\rangle,\qquad A(n)=e_1\cl n,\qquad M=m\,e_1,\qquad Q=J=e_2e_3,
+\]
+with Maxwell's law for light and Einstein's law for gravity on every leaf. Its waves have $k_0^2=\bk^2+m^2$ (new-9).
+
+\subsection{What each assumption does}
+\Cref{tab:assumptions} takes the assumptions one by one and names, for each, a law that becomes possible without it.
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{4.6cm}L{4.1cm}L{5.4cm}@{}}\toprule
+assumption & what it gives & what is possible without it\\\midrule
+(P) the law of matter uses the Clifford multiplication of the arena & at most three spaces & the flipped law, one time and five spaces (\cref{rem:six})\\
+(P) positive density & one time & laws in all six directions, with states of negative norm (\cref{thm:triple}(i))\\
+(P) $\dim W=4$ & every direction that the charge allows is used & matter in $1+1$ or $1+2$ dimensions\\
+(Q) the charge is a rotation of the arena & the clock is the axis of the charge & still one clock (\cref{thm:one}), but light does not say which\\
+(L) one observer sees positive energy & the cones and the sign of the law of light & Maxwell's law with the opposite sign, or no causal order\\
+(S1) no radiation in empty space & light is not slower than matter & a limit speed of matter above the slowest light\\
+(S2) no decay of light & light is not faster than matter & a limit speed of matter below the fastest light\\
+(S) for all normal wave numbers & light on leaves & the flipped law, with two small compact extra spaces (\cref{sec:options})\\
+gravity is a metric on each leaf, with the symmetry of the leaves & Einstein's law on every leaf & the flipped gravity of Part~III (\cref{tab:gravity})\\\bottomrule
+\end{tabular}
+\caption{The assumptions of Theorem~A one by one.}\label{tab:assumptions}
+\end{table}
+
+\subsection{What is not derived}\label{sec:limits}
+\begin{itemize}
+\item \emph{That momenta along the hidden times vanish.} The laws contain no derivative along these times, but the fields may depend on them. This is taken up at the end of this subsection.
+\item \emph{That all four directions are used.} \Cref{thm:one} gives a maximum. A positive law can also live in $1+1$ or $1+2$ dimensions. That matter uses every direction the charge leaves free is an assumption, $\dim W=4$.
+\item \emph{What is called time.} The case of signature $(3,1)$ is the mirror image of $(1,3)$: exchanging the two triples changes $\eta$ into $-\eta$ and leaves the algebra as it is. We call the direction that occurs once the time.
+\item \emph{Where the clock points.} All directions in the temporal triple are equivalent (\cref{prop:avg}). The clock is fixed relative to the charge, not absolutely, and nothing here singles out $e_1$.
+\item \emph{The electric charge.} The charge in Theorem~A is the rotation $J$. The electric charge of a family of particles needs the second rung, where it leaves one time and four spaces. The fourth is excluded by the weak interaction for laws of the form \eqref{eq:law}, and the charges themselves rest on hypotheses of Part~II.
+\item \emph{Light itself.} That the charge is coupled to a field with a local linear law, and the strength of the coupling, are put in.
+\item \emph{Interactions and quantum theory.} The laws are linear and local and the fields classical. Quanta occur only in the kinematics of \cref{prop:kin,thm:stab}, and loops only in \cref{prop:shift}(iii). The two processes are excluded at \emph{all} energies, which no experiment can test.
+\item \emph{Gravity.} That the volume of the normal directions is constant along each leaf, and the values of $G$ and $\Lambda$, are inputs. Matter as a source of gravity is treated at linear order.
+\item \emph{A new effect.} If the laws are leafwise, the other two times cannot be seen by light, by matter or by gravity. The chain then explains the form of known laws and predicts no deviation from them.
+\end{itemize}
+\paragraph{Laws and states.} Assumption~2.16 of Part~I is a statement about \emph{states}: the temporal part of every momentum is parallel to $\hat n$, so the momenta along the other two times vanish. What follows here is a statement about \emph{laws}: they contain no derivative along these directions. The two are different. If $\psi_0(x)$ solves the law of matter on a leaf, so does $\psi(x,y)=e^{i\bp\cdot y}\psi_0(x)$ for every $\bp$, and nothing sets $\bp$ to zero.
+
+What is derived is the \emph{autonomy} of the leaves. The fields on one leaf determine their own future, and neither the matter nor the light on it depends on another leaf. The normal momentum is a relation between leaves and cannot be seen on one of them. For a field of definite charge $q$ there is even a transformation that changes it: $\psi\mapsto e^{\theta(y)Q}\psi$, with $\theta$ constant on every leaf, is a gauge transformation that leaves $A_\mu$ as it is and changes only the components $A_a$, which nothing feels (\cref{prop:shift}(ii)); it shifts the normal momentum by $q\,\partial_a\theta$. So a uniform normal momentum of a single charged field is a matter of gauge, and of several charged fields only the differences of the $\bp_j/q_j$ are left.
+
+An observer on a leaf therefore finds the world that Assumption~2.16 describes, but the assumption itself is not derived. It needs one more principle: a constraint that sets the normal momenta to zero, or the rule that states which agree on the leaf count as the same state. The choice matters as soon as another field couples to the normal momentum, as the gravity of the flipped metric does. The condition $J^\mu{}_a=0$ that it imposes (\cref{sec:gravity}) is weaker than the assumption, since fields with opposite normal momenta satisfy it together (Part~III, Theorem~8.12).
+
+The second part of the assumption, that the clock is $\hat n$, is reduced to the choice of a charge. Neither part is a consequence of the algebra alone.
+
+\subsection{What experiments say}\label{sec:exp}
+The two processes in (S) have been searched for in cosmic rays. For an isotropic law of light with the speed $c'$, in units of the limit speed of the charges, Duenkel, Niechciol and Risse obtain from the development of air showers, each at $98\,\%$ confidence,
+\[
+-3\times10^{-20}\ <\ c'-1\ <\ 6\times10^{-21} .
+\]
+The lower bound comes from the absence of vacuum Cherenkov radiation of electrons \cite{DNR23}, the upper one from the absence of the decay of photons \cite{DNR21}. (Their parameter is $\approx1-c'$.) These are two separate statements, not one interval at a common confidence level, and they test (S1) and (S2) only up to the energies reached. The two bounds correspond to threshold energies of about $2\times10^{15}$~eV for the electrons and $9\times10^{15}$~eV for the photons (new-11). A splitting of light in a magnetic field, which would mean unequal weights there, is bounded in the laboratory by the PVLAS experiment (\cref{app:weights}). The flipped version of gravity can be tested at short distances (\cref{sec:gravity}).
+
+\subsection{Open questions}
+\begin{enumerate}
+\item Why does matter use all the directions that the charge leaves free, and not fewer?
+\item What removes the momenta along the hidden times, or makes them meaningless, if a field couples to them?
+\item All families of the second rung have one clock because they share the Clifford multiplication (\cref{sec:fourth}). Does anything force them to share it?
+\item Is there any observable difference between the leafwise theory and an ordinary theory in four dimensions, for example through the charges and the families, which still know the arena?
+\item Is there a quantitative form of \cref{thm:order} for general laws: if the two processes are absent only up to some energy, how far apart can the cones of light and matter be?
+\item At the third rung the electric charge of Part~I leaves seven times. Which interaction selects the clock there?
+\item Can the leafwise laws of light and gravity be obtained entirely from loops of matter on the leaves, as \cref{prop:shift}(iii) suggests for light?
+\item Does the mechanism of \cite{KMP0,KMP} for the vacuum energy work for leaves with two extra times?
+\end{enumerate}

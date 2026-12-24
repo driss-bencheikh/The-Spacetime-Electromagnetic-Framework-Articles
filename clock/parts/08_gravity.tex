@@ -1,0 +1,83 @@
+\section{Gravity on the leaves}\label{sec:gravity}
+Gravity cannot be left out: if the graviton needed the extra directions, light on the leaves would not be the whole story. The question is the same as for light. Can gravity follow matter, with a law on every leaf separately?
+
+\subsection{Einstein's law on every leaf}
+Let each leaf have a metric $h_{\mu\nu}(x,y)$ of signature $(1,3)$. The laws of matter on the leaves and of light with $\kappa=\lambda=0$ are sums over the leaves of four-dimensional covariant laws without $\partial_a$. So they are invariant under a \emph{different} change of coordinates on every leaf,
+\begin{equation}\label{eq:leafdiff}
+x^\mu\mapsto x'^\mu(x,y).
+\end{equation}
+
+\begin{theorem}[The symmetry of the leaves selects Einstein's law]\label{thm:leaf}
+Let gravity be described by the metrics $h_{\mu\nu}(x,y)$ alone, with a fixed measure on the set of leaves. Let its law come from a local action that is invariant under \eqref{eq:leafdiff}, for every leaf independently, with field equations that contain at most two derivatives. Then their left side on every leaf is $a(y)\bigl(R_{\mu\nu}-\frac12Rh_{\mu\nu}\bigr)+b(y)h_{\mu\nu}$. Where $a\neq0$ these are Einstein's equations, those of
+\begin{equation}\label{eq:EH}
+S=\int\rho(y)\,d^2y\int d^4x\,\sqrt{|h|}\;\frac{R_4[h]-2\Lambda(y)}{16\pi G(y)} ,
+\end{equation}
+with a cosmological and a gravitational constant that can depend on the leaf. The symmetry fixes neither the sign of $a$ nor any relation between the constants of different leaves.
+\end{theorem}
+\begin{proof}
+Let $\mathcal E^{\mu\nu}$ be the variation of the action with respect to $h_{\mu\nu}$. It is covariant under \eqref{eq:leafdiff}. Fix a leaf $y_0$ and take transformations $x\mapsto x+\xi(x,y)$ with $\xi(x,y_0)=0$. They leave $h$ on this leaf and $\mathcal E^{\mu\nu}(\cdot,y_0)$ unchanged.
+
+First let $\partial_a\xi=0$ on the leaf and $\partial_a\partial_b\xi^\mu=\zeta^\mu_{ab}(x)$. Then $\partial_ah$ and its derivatives along the leaf do not change either, and $\partial_a\partial_bh_{\mu\nu}$ changes by $\nabla_\mu\zeta_{ab\,\nu}+\nabla_\nu\zeta_{ab\,\mu}$. At a given point this can be prescribed arbitrarily, through the first derivatives of $\zeta_{ab}$. So $\mathcal E^{\mu\nu}$ does not depend on $\partial_a\partial_bh$.
+
+Now let $\partial_a\xi^\mu=\zeta_a^\mu(x)$ on the leaf. Then $\partial_ah_{\mu\nu}$ changes by $\nabla_\mu\zeta_{a\nu}+\nabla_\nu\zeta_{a\mu}$. At a given point this and its first derivatives along the leaf can be prescribed arbitrarily, through the first and second derivatives of $\zeta_a$. (For the first derivatives this is the algebra by which the first derivatives of a metric determine its Christoffel symbols and conversely.) So $\mathcal E^{\mu\nu}$ does not depend on $\partial_ah$ or $\partial_\mu\partial_ah$.
+
+What remains is, on each leaf, a symmetric tensor density built from the metric and its first two derivatives, with vanishing divergence because of the invariance. Divided by $\sqrt{|h|}$ it is, in four dimensions, a combination of the Einstein tensor and the metric, by Lovelock's theorem \cite{Lovelock}, with coefficients that depend on the leaf only.
+\end{proof}
+\checks{new-10, new-18}
+This is the counterpart of \cref{prop:shift}(ii) for light: what matter on the leaves cannot feel does not enter the law. The law \eqref{eq:EH} is known. Khoury, Muntz and Padilla \cite{KMP0,KMP} use it for a five-dimensional spacetime divided into leaves along one compact extra \emph{space} direction, with the same symmetry and for another purpose, the cosmological constant.
+
+In the setting of Part~III, a six-dimensional metric with a norm field that marks the four-plane of matter at each point, the law belongs to the actions with two derivatives considered there: if the planes fit together to leaves, $R_4$ is the combination (8.1) of the eight invariants of Proposition~8.9 (lg-1, lg-2). In that form the existence of leaves is preserved: at linear order the mixed components of the metric enter only multiplied by the curvature $F$ of the planes, so their equation is $\partial^\mu F^a{}_{\mu\nu}=0$ without a source, and $F$ stays zero if it is zero at the start. Beyond linear order we have not shown this; in \cref{thm:leaf} the leaves are assumed.
+
+\begin{proposition}[The normal volume]\label{prop:rho}
+Let the volume $\sqrt\sigma$ of the normal directions in $\sqrt\sigma\sqrt{|h|}R_4$ be a field that may vary along the leaf, without a derivative term or a potential of its own, and let matter and light be coupled to $h$ only. Then the law on each leaf is that of Brans and Dicke with $\omega=0$. The ratio of the two gravitational potentials of a static source is $\gamma=\frac12$ instead of $1$.
+\end{proposition}
+\begin{proof}
+The volume multiplies $R_4$ and has no derivative term. In the theory of Brans and Dicke $\gamma=(1+\omega)/(2+\omega)$ \cite{Will}.
+\end{proof}
+\checks{lg-5}
+If the volume also multiplies the law of matter, nothing changes: from Dirac's law it drops out when $\psi$ is rescaled. If it multiplies the law of light, the electric coupling varies with it, and the energy of the electromagnetic field becomes a further source, which we neglect here. The value $\gamma=\frac12$ is that of a massless volume whose effect is not screened. The deflection and delay of light by the Sun exclude it by a wide margin \cite{Will}. So the volume must not depend on $x$, or it must get a large derivative term or a mass. Nothing here derives this additional condition. It is consistent: a function of $y$ alone stays one under all changes of coordinates $x'(x,y)$, $y'(y)$.
+
+\subsection{The arena's metric and the flipped metric}
+\begin{theorem}[Spin 2]\label{thm:spin2}
+Let $T^{\mu\nu}$ be the energy and momentum of matter and light on the leaves, $\partial_\mu T^{\mu\nu}=0$ on each leaf, and let the spin-$2$ part $\chi$ of the linear gravitational field obey
+\[
+(\partial_t^2-\nabla_{\bx}^2+\kappa\nabla_y^2)\,\chi=c\,\Pi\,T,\qquad c\ne0,
+\]
+where $\Pi$ projects on the part that is transverse and traceless with respect to the wave covector along the leaf.
+\begin{enumerate}
+\item If $\kappa>0$, every source of finite extent and duration that emits ordinary gravitational waves starts spin-$2$ waves that grow at unbounded rates.
+\item If $\kappa>0$, moving bodies can radiate gravitational waves in empty space. If $\kappa<0$, waves with $|\kappa|\bp^2>4m^2$ can decay into pairs of mass $m$. Neither happens, for all $\bp$, if and only if $\kappa=0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Take $\kappa=1$ by a change of units of $y$. As in \cref{thm:source} the growing part is proportional to $\tilde T^{\mu\nu}$, contracted with the spin-$2$ projector of the wave covector $q$ along the leaf, at the points of the quadric $\sigma^2=\bp^2-\bk^2$. The projector is a polynomial in $q$ divided by powers of $q^2=-\bp^2$. So the contraction, times a power of $\bp^2$, is an entire function restricted to the quadric. If it vanished on a set of positive measure with $|\bk|<|\bp|$, it would vanish everywhere on the quadric, also at real frequencies. But if ordinary waves are emitted, there is a real null $q_0$ with $\bp=0$ and a transverse traceless polarisation $\eps_0$ with $\eps_{0\mu\nu}\tilde T^{\mu\nu}(q_0)\neq0$. Near $q_0$ on the quadric there are points with $\bp\ne0$ and transverse traceless polarisations close to $\eps_0$, and there the spin-$2$ part does not vanish. (ii) is the kinematics of \cref{thm:stab}, which uses only $q^2=-\kappa\bp^2$.
+\end{proof}
+\checks{lg-7}
+The metric of the arena has $\kappa=1$ (Part~III, Theorem~8.6 with $c_E=0$). So it cannot be the law of gravity, for the same reason as for light, and again two options are left: the leafwise law with $\kappa=0$, and the flipped metric with $\kappa=-1$, in which the two normal times count as spaces (Part~III, Theorem~8.8).
+
+The two differ in what they accept as matter. Matter on the leaves has the current of normal momentum
+\[
+J^\mu{}_a=\re\,\psi^*A^\mu(-i\partial_a)\psi ,\qquad \partial_\mu J^\mu{}_a=\partial_aL=0\ \text{ on every leaf},
+\]
+which is not zero in general when the phase of the field depends on $y$. There is no opposite component: matter transports nothing across the leaves. A metric couples to a symmetric energy--momentum tensor, and $J^\mu{}_a$ has no partner $T_a{}^\mu$. At linear order the equations of the flipped action have a solution only if $J^\mu{}_a=0$ (compare Part~III, Theorem~8.12), unless the tilts of the four-planes get derivative terms of their own, which adds two vector fields. In the leafwise law the equations have a solution for every such current.
+\checks{lg-4, lg-6}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{4.4cm}L{4.7cm}L{4.9cm}@{}}\toprule
+ & leafwise, $\kappa=0$ & flipped, $\kappa=-1$\\\midrule
+growing waves & none & none\\
+extra directions & no size, not observable & compact and small\\
+gravity on one leaf & Einstein's law & Einstein's law with corrections at short distance and extra scalars and vectors\\
+leaves act on each other & no & yes, through gravity\\
+current $J^\mu{}_a$ of matter & allowed & must vanish, or two more vector fields\\
+symmetry \eqref{eq:leafdiff} of matter and light & kept & broken by gravity\\
+what must be added & normal volume constant along each leaf; $G(y)$, $\Lambda(y)$ & size and stability of the normal plane\\\bottomrule
+\end{tabular}
+\caption{The two options for gravity.}\label{tab:gravity}
+\end{table}
+
+\paragraph{How small.} In the flipped case the force between two bodies on one leaf changes its form at distances comparable to the size of the normal plane. The torsion-balance experiment of Lee and others finds no additional force of the strength of gravity with a range above $38.6\,\mu$m \cite{Lee}. So the size must be below a few tens of micrometres. We have not derived a precise number for this geometry.
+
+\paragraph{No interaction between leaves.} The leafwise law describes a continuous family of massless gravitons, one for each leaf, without mutual coupling. For a finite number of massless gravitons Boulanger, Damour, Gualtieri and Henneaux \cite{BDGH} prove that no consistent coupling between them with at most two derivatives exists, free of ghosts; the only possibility is a sum of separate Einstein laws. This agrees with \cref{thm:leaf}. Loops of matter and light on the leaves respect the symmetry \eqref{eq:leafdiff}, if the cutoff does, so they can produce only $\Lambda$, $R_4$ and terms with more derivatives on each leaf.
+
+\paragraph{What this means for the extra times.} In the leafwise version the two extra times are not places where anything happens. They are labels of worlds that do not know of each other. What the arena contributes is its algebra: the Clifford structure, the charge, and the choice of the four directions.

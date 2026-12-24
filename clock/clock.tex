@@ -1,0 +1,1158 @@
+% One Clock from Three Times. clock.tex is assembled from parts/ by build.sh; edit the parts, not clock.tex.
+% verification/run_all.py runs the checks (record: verification/checks_output.txt).
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,longtable,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}\usepackage[capitalise,noabbrev]{cleveref}
+\hypersetup{pdftitle={One clock from three times},pdfauthor={Driss Bencheikh},pdfsubject={Mathematical physics},pdfkeywords={split signature, extra times, Clifford algebras, premetric electrodynamics, birefringence, causality}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newtheorem{proposition}{Proposition}[section]\newtheorem{theorem}[proposition]{Theorem}\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{lemma}[proposition]{Lemma}\newtheorem*{chain}{Theorem A}
+\theoremstyle{definition}\newtheorem{definition}[proposition]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[proposition]{Remark}
+\newcommand{\checks}[1]{\par\smallskip\noindent{\small\emph{Checks: #1.}}\par\smallskip}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Sp}{\mathbb S}
+\newcommand{\diag}{\operatorname{diag}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\inn}{\operatorname{int}}\newcommand{\curl}{\nabla\times}\newcommand{\dive}{\nabla\!\cdot}
+\newcommand{\bE}{\mathbf E}\newcommand{\bB}{\mathbf B}\newcommand{\bD}{\mathbf D}\newcommand{\bH}{\mathbf H}\newcommand{\bF}{\mathbf f}
+\newcommand{\bk}{\mathbf k}\newcommand{\bp}{\mathbf p}\newcommand{\bx}{\mathbf x}\newcommand{\bv}{\mathbf v}\newcommand{\bc}{\mathbf c}\newcommand{\bn}{\mathbf n}\newcommand{\bu}{\mathbf u}
+\newcommand{\so}{\mathfrak{so}}\newcommand{\spin}{\mathfrak{spin}}\newcommand{\su}{\mathfrak{su}}
+\newcommand{\cS}{\mathcal S}\newcommand{\cP}{\mathcal P}
+\newcommand{\T}{^{\!\top}}
+\newcommand{\cl}[1]{\gamma(#1)}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{3em}
+\usepackage{etoolbox}
+\AtBeginEnvironment{theorem}{\renewcommand{\labelenumi}{(\roman{enumi})}}
+\AtBeginEnvironment{proposition}{\renewcommand{\labelenumi}{(\roman{enumi})}}
+\AtBeginEnvironment{corollary}{\renewcommand{\labelenumi}{(\roman{enumi})}}
+\AtBeginEnvironment{chain}{\renewcommand{\labelenumi}{(\roman{enumi})}}
+\title{\bfseries One Clock from Three Times\\[6pt]
+\large\mdseries Positivity, charge and stability in signature $(3,3)$}
+\author{Driss Bencheikh\\[2pt]\normalsize Independent Researcher, Tangier, Morocco}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The space $\R^{3,3}$, with three times and three dimensions of space, must hide two of its times to describe the world. We ask how much of the choice of one time follows from properties of matter and light. (1) \emph{Charge.} A Dirac field with a positive density, whose law uses the Clifford multiplication of $\R^{3,3}$, propagates in at most one time and three spaces, or the reverse. If it uses four directions and carries a charge that is a rotation of $\R^{3,3}$, they are the directions that the charge leaves fixed, and their time is its axis. (2) \emph{Light alone.} A linear law whose energy density is nonnegative for all inertial observers is Maxwell's law, possibly with an axion term; all $36$ constitutive coefficients are covered. (3) \emph{Light and matter.} If light has positive energy for one observer, and if no charge radiates in empty space and no light decays into matter, then light obeys Maxwell's law of the metric of matter. If light also propagates along the other two times, a localised source either leaves no field that a charge can feel or starts waves that grow at unbounded rates. If gravity is a metric on each four-dimensional leaf, with the symmetry of the laws of matter and light, it obeys Einstein's law there. Not derived are the use of all four directions, the direction of the clock, and the absence of momentum along the other two times. The electric charge of a family needs $\R^{6,6}$; there it leaves one time and four spaces until the weak interaction removes the fourth.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+\subsection{The question}
+The laws of physics know one time. If the fundamental space has more, the others have to be hidden, and something has to decide which one is the time of our clocks. The Spacetime--Electromagnetic Framework \cite{PartI,PartII,PartIII} works in an arena $\R^{3,3}$ with three times and three spaces and makes this choice by hand: physical states are those of a single clock $\hat n$, a direction among the three times, and the momenta along the other two vanish. Part~I records this as an assumption, ``imposed, not derived'' (Assumption~2.16).
+
+This paper asks how much of the choice can be derived, and from what. The answer concerns the \emph{laws}: which directions the laws of matter, light and gravity use. It does not concern the \emph{states}: that the momenta along the other two times vanish remains an assumption, for which we find a reading but no derivation (\cref{sec:limits}). We do not look for a potential that picks a direction. For a scalar in the adjoint representation Part~I shows that no invariant potential does this cleanly: below degree eight it takes the same value at an element that selects no four directions (Theorem~12.8), and at every degree, if it is continuous, the same value at elements that break the Lorentz symmetry (Theorem~12.9). Instead we use conditions that a description of matter and light has to meet in any case: matter has a positive density, light has a positive energy, and empty space is stable.
+
+\subsection{The result}
+A law of matter is a first-order law whose matrices are those of the Clifford algebra of the arena, \eqref{eq:law}. The charge is the generator of the transformation to which light is coupled. $W$ denotes the directions in which matter propagates, $\eta$ the form of the arena.
+
+\begin{chain}[One clock from three times]\label{thm:A}
+Assume the following.
+\begin{enumerate}
+\item[(P)] Matter has a law \eqref{eq:law} with a positive density on a space $W\subset\R^{3,3}$ of dimension four.
+\item[(Q)] It carries a charge that is, up to a phase, a nonzero rotation of $\R^{3,3}$.
+\item[(L)] Light on $W$ has a local linear law with a Lagrangian, and at least one observer sees positive energy.
+\item[(S)] The wave covectors of light vanish on no motion of matter (S1), and none of them lies in the cone of spaces of matter (S2); the words are explained in \cref{sec:words}, the conditions in \cref{sec:order}. For a massive Dirac field they say that empty space is stable: no charge radiates in it, and no light decays into matter (\cref{prop:kin}).
+\end{enumerate}
+Then
+\begin{enumerate}
+\item the charge turns exactly one plane, and $W$ is the space of all directions that it leaves fixed. If the plane consists of two times, $W$ has the signature $(1,3)$, and its time, the clock, is the axis of the charge in the temporal triple;
+\item light obeys Maxwell's law of the metric $\eta|_W$, up to a positive factor and an axion term;
+\item if light depends also on the two other times, with a law of the form \eqref{eq:fam}, and (S) holds for its waves with every wave number along them, then $\kappa=0$ in \eqref{eq:fam}, and the field $F_{\mu\nu}$ that acts on charges obeys Maxwell's law on every four-dimensional leaf separately;
+\item if gravity is described by a metric on each leaf and by nothing else, and its law comes from a local action with a fixed measure on the set of leaves, contains at most two derivatives and is invariant under independent changes of coordinates on the leaves, as these laws of matter and light are, then it is Einstein's law on every leaf where the coefficient of the Einstein tensor is not zero, with constants that may depend on the leaf.
+\end{enumerate}
+\end{chain}
+If the plane of the charge consists of two spaces, the same holds with times and spaces exchanged; the algebra does not distinguish the two cases. The conditions (S) concern the terms with derivatives only. The mass matrix $M$ of \eqref{eq:law} plays no part in the theorem, and nothing is said about the strength or the rate of any process. The proof is given in \cref{sec:chain}, together with what happens when an assumption is dropped.
+
+In words: three times are equivalent only as long as nothing turns them. A charge turns two of them into each other, and matter with a positive density cannot propagate along directions that the charge turns. The third time, the axis, is the clock. The other two have not disappeared. They are the plane in which the charge turns.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[>={Stealth[length=2.2mm]},
+ res/.style={draw,thick,rounded corners=2pt,align=center,text width=6.3cm,minimum height=8.5mm,font=\small},
+ ass/.style={align=right,text width=6.2cm,font=\small\itshape}]
+\node[res,fill=black!5] (r0) at (0,0) {arena $\R^{3,3}$: three times, three spaces};
+\node[res] (r1) at (0,-1.75) {one time and at most three spaces};
+\node[res] (r2) at (0,-3.5) {the clock is the axis of the charge;\\ four directions};
+\node[res] (r3) at (0,-5.25) {light: Maxwell's law with the cone of matter};
+\node[res] (r4) at (0,-7.0) {the laws of matter and light close\\ on each leaf};
+\node[res] (r5) at (0,-8.75) {gravity: Einstein's law on every leaf};
+\foreach \a/\b in {r0/r1,r1/r2,r2/r3,r3/r4,r4/r5} \draw[->,thick] (\a)--(\b);
+\node[ass] at (-7.0,-0.87) {matter has a positive density\\ (\cref{thm:one})};
+\node[ass] at (-7.0,-2.62) {the charge is a rotation, all allowed directions are used (\cref{thm:charge})};
+\node[ass] at (-7.0,-4.37) {one observer sees positive energy; no radiation, no decay (\cref{thm:order})};
+\node[ass] at (-7.0,-6.12) {the same for light that depends on the other times (\cref{thm:source,thm:stab})};
+\node[ass] at (-7.0,-7.87) {gravity is a metric on each leaf,\\ with the same symmetry (\cref{thm:leaf})};
+\foreach \y in {-0.87,-2.62,-4.37,-6.12,-7.87} \draw[dashed] (-3.75,\y)--(-0.15,\y);
+\end{tikzpicture}
+\caption{The chain. Left: what is assumed at each step. Right: what follows.}\label{fig:chain}
+\end{figure}
+
+\subsection{Light by itself}
+Two further theorems concern light alone and may be of independent interest. If the inertial observers of a metric are given and the energy density is nonnegative for all of them, a linear law of light is Maxwell's law with a possible axion term (\cref{thm:pos}). No symmetry, no causality and no absence of birefringence is assumed. Not all observers are needed: fast ones in four directions suffice, and three directions never do (\cref{prop:four}). If no observers are given, one observer with positive energy and the principle that no motion is special suffice (\cref{thm:rel}): the metric, the speed of light and the Lorentz group are then consequences.
+
+\subsection{The electric charge}
+The charge in Theorem~A is the rotation $J=e_2e_3$, which is the imaginary unit of the Dirac theory in Part~I. It is not the electric charge of electrons and quarks. That charge exists at the second rung of the framework, $\R^{6,6}$, and contains generators that are not rotations. \Cref{sec:electric} determines the directions that each charge of a family allows (\cref{tab:charges}): the electric charge leaves one time and \emph{four} spaces; the hypercharge, or the weak interaction, leaves one time and three. Families that carry the same charges have the same four directions, hence one clock; this covers the three light families of Part~III.
+
+\subsection{What is known, what is not shown}
+That a definite density on spinors requires Lorentzian signature is known in essence. So are the light cone of laws without birefringence, the agreement of the cones of light and matter in quantum field theory, and the leafwise law of gravity. We have not found the theorem on the charge, the theorem on positive energy for all observers in its general form, the relativity principle for the law of light, or the theorem on sources. \Cref{sec:lit} gives the details and \cref{tab:status} the status of each statement.
+
+The assumptions are not consequences of the algebra. That all four directions are used, that the volume of the hidden directions is constant along each leaf, and that empty space is stable at all energies are put in. What follows is that the laws contain no derivative along the hidden times. That the states have no momentum along them does not follow: a law without the derivative allows every value of the momentum. If the laws are leafwise, this momentum, like the hidden times themselves, cannot be observed through light, matter or gravity on a leaf. So the chain explains the form of known laws and predicts no deviation from them (\cref{sec:limits}).
+
+\subsection{Plan}
+\Cref{sec:setting} fixes the notation. \Cref{sec:matter} treats matter, \cref{sec:charge} the charge, \cref{sec:light} light alone, and \cref{sec:order} light with matter. \Cref{sec:outside} lets light depend on the hidden times, and \cref{sec:gravity} adds gravity. \Cref{sec:chain} proves Theorem~A and discusses its assumptions, and \cref{sec:lit} the literature. \Cref{app:weights} treats the weights of light as fields, and \cref{app:checks} describes the computer checks.
+\section{Setting}\label{sec:setting}
+
+\subsection{The arena}
+The \emph{arena} is $V=\R^{3,3}=V^+\oplus V^-$ with the form $\eta$, which is $+1$ on the orthonormal vectors $e_1,e_2,e_3$ and $-1$ on $e_4,e_5,e_6$. We call $V^+=\langle e_1,e_2,e_3\rangle$ the temporal and $V^-=\langle e_4,e_5,e_6\rangle$ the spatial triple. The form $\eta$ also identifies covectors with vectors. A subspace $W\subseteq V$ is \emph{Lorentzian} if $\eta|_W$ is nondegenerate and one of the two signs occurs exactly once.
+
+For $v\in V$ let $\cl v$ be the Clifford element, $\cl v^2=\eta(v,v)=:v^2$. The Clifford algebra is the algebra of real $8\times8$ matrices and acts on $\Sp=\R^8$; the three $\cl{e_i}$ of the temporal triple can be taken symmetric and the other three antisymmetric. We write $e_i$ for $\cl{e_i}$ when a product of generators is meant, and
+\[
+\omega_T=e_1e_2e_3,\qquad \omega_S=e_4e_5e_6,\qquad J=e_2e_3,\qquad \omega_T^2=J^2=-1 .
+\]
+(Parts~I to~III write $T$ for $\omega_T$.) Much of what follows holds for $\R^{p,q}$ and any module of its Clifford algebra, and we say so where it is used. The space $\R^{3n,3n}$ with its module of dimension $8^n$ is called the $n$th \emph{rung}.
+
+\subsection{Spaces, motions and densities}\label{sec:words}
+Several statements below must not presuppose a metric, so we fix words that do not need one. Let $W$ be a real vector space, the directions in which a field propagates.
+\begin{itemize}
+\item A \emph{space} is a hyperplane of $W$ with a side, that is, a covector $n\in W^*\setminus0$ up to a positive factor. The events with $n(x)=\text{const}$ are simultaneous for it.
+\item A \emph{motion} is a direction $u\in W\setminus0$ up to a positive factor, the direction of a world line. It crosses the spaces of $n$ from the past to the future if $n(u)>0$.
+\item A field assigns a density to every $n$. We collect the $n$ for which the density is positive for all nonzero field values in a cone, $N_D$ for matter and $N_+$ for light. These are the spaces on which the field can be prescribed and counted.
+\item An \emph{observer} in a metric theory is a pair of both, a motion $u$ and the space $n=u^\flat$ orthogonal to it. Without a metric the two are independent.
+\end{itemize}
+For an open convex cone $N\subset W^*$ let $N^*=\{u:n(u)\ge0\text{ for all }n\in N\}$ be the dual cone and $\inn N^*$ its interior.
+
+\subsection{Sources and numbering}
+Parts~I, II and~III of the framework \cite{PartI,PartII,PartIII} are cited by the printed numbers of versions 1.0.2, 1.0.0 and 1.0.1. The proofs here are complete without them, except in \cref{sec:electric}, which uses the charges constructed in Part~II, and in \cref{sec:gravity}, which starts from an identity of Part~III. Units have $c=1$ for matter. ``Checks'' refers to the computations described in \cref{app:checks}; they test the statements independently of the proofs and do not replace them.
+\section{Matter: a positive density allows one clock}\label{sec:matter}
+
+\subsection{Laws of matter}
+Let $\psi$ take values in $\Sp\otimes\C^k$, or in any complex module of the Clifford algebra of $\R^{p,q}$. A \emph{law of matter} on a subspace $W\subseteq\R^{p,q}$ is a first-order law
+\begin{equation}\label{eq:law}
+L=\tfrac i2\bigl(\psi^*A^\mu\partial_\mu\psi-\partial_\mu\psi^*A^\mu\psi\bigr)-\psi^*M\psi,\qquad A(n)=\beta\,\cl n\ \text{ Hermitian for all }n\in W,
+\end{equation}
+with derivatives in the directions of $W$ only and $M$ Hermitian. So the law uses the Clifford multiplication of the arena; the matrix $\beta$ is free, and no invariance is assumed. The current $\psi^*A^\mu\psi$ is conserved, and the density on a space with covector $n$ is $\psi^*A(n)\psi$. The law is \emph{positive} if $A(m)>0$ for some $m\in W$. A field without such an $m$ has no probability density and, when quantised, states of negative norm.
+
+\subsection{Positive matter is Lorentzian}
+\begin{theorem}[Positive matter is Lorentzian]\label{thm:one}
+Let a law \eqref{eq:law} on $W\subseteq\R^{p,q}$, $\dim W\ge2$, be positive, $A(m)>0$. Then
+\begin{enumerate}
+\item $W$ is Lorentzian, and $m$ has the sign that occurs once;
+\item the covectors $n\in W$ with $A(n)>0$ are exactly the nappe of the light cone of $\eta|_W$ that contains $m$.
+\end{enumerate}
+Conversely, every Lorentzian $W$ carries a positive law. In particular $\dim W\le4$ in $\R^{3,3}$, with equality exactly for the signatures $(1,3)$ and $(3,1)$.
+\end{theorem}
+\begin{proof}
+$\beta\cl m$ is invertible, so $m^2\ne0$. Let $n\in W$, $n\perp m$, and $X=\cl m^{-1}\cl n$. Then $A(m)X=A(n)$ is Hermitian, so $X$ is self-adjoint for the inner product given by $A(m)$, and $X^2\ge0$. Since $\cl m$ and $\cl n$ anticommute, $X^2=-(n^2/m^2)\,1$. So $n^2/m^2\le0$, and if $n^2=0$, then $X=0$ and $n=0$. Hence $\eta$ is definite on $m^\perp\cap W$, with the sign opposite to that of $m^2$. This is (i).
+
+(ii) Write $n=am+n'$ with $n'\perp m$. Then $A(n)=A(m)(a+X')$ with $X'=\cl m^{-1}\cl{n'}$ and $X'^2=r^2$, $r^2=-n'^2/m^2\ge0$. For $n'\neq0$ both eigenvalues $\pm r$ occur, because $\cl m$ anticommutes with $X'$. So $A(n)>0$ if and only if $a>r$, that is, $a>0$ and $n^2/m^2>0$.
+
+Conversely, let $W$ be Lorentzian and $m\in W$ a unit vector of the sign that occurs once. Complete $m$ and an orthonormal basis of $m^\perp\cap W$ to an orthonormal basis of $\R^{p,q}$. The products of its Clifford elements form, up to sign, a finite group. Averaging an inner product of the module over this group gives an invariant one, $\psi^*H\psi$ with a positive matrix $H$. For it every basis element is unitary, hence self-adjoint if its square is $1$ and anti-self-adjoint if its square is $-1$. If $m^2=1$, take $\beta=H\cl m$: then $A(m)=H>0$, and $A(n)=H\cl m\cl n$ is Hermitian for $n\in m^\perp\cap W$, because the product of a self-adjoint and an anti-self-adjoint element that anticommute is self-adjoint. If $m^2=-1$, take $\beta=-H\cl m$. A Lorentzian subspace of $\R^{3,3}$ has at most $1+3$ dimensions.
+\end{proof}
+\checks{oc-1, oc-2}
+So the number of clocks is not a separate assumption. A Dirac field cannot propagate in two times and in space with a positive density, and it cannot propagate in more than four directions of $\R^{3,3}$. The two maximal cases are mirror images under the exchange of time and space, which the algebra does not distinguish; we take $(1,3)$ below. The field may still depend on the other two times. The law then contains no derivative along them, and the values at different points of these directions are not related by it (compare Part~III, Proposition~8.11).
+
+\Cref{thm:one} is known in essence: for the irreducible module of an even-dimensional space, Besnard and Bizi \cite[Theorem~1]{BesnardBizi} characterise Lorentzian signature by the existence of a vector that makes the invariant form on spinors definite, after Robinson \cite{Robinson} and Baum \cite{Baum}. The version here allows any $\beta$, any module and any subspace, and the proof is a few lines of algebra.
+
+\begin{remark}[What the assumption excludes]\label{rem:six}
+The law $A(n)=e_1(n_1e_1+i\,n_2e_2+i\,n_3e_3+\sum_{a=4}^6n_ae_a)$ is Hermitian, has a positive density and propagates in all six directions, with a cone of signature $(1,5)$: two of the times act as space. It uses $ie_2,ie_3$ and not the multiplication of the arena. This is the \emph{flipped metric} of Part~III, Theorem~8.8. So the bound of four directions rests on the assumption that matter sees the split form $\eta$. Even in the flipped law only one time is a time.
+\end{remark}
+\checks{oc-6}
+
+\subsection{With full symmetry a density needs a triple}
+A law that is invariant under all rotations and boosts of the arena has no clock at all. Here is the precise statement. The invariant bilinear forms on $\Sp$ are the combinations of $\psi\T\omega_T\varphi$ and $\psi\T\omega_S\varphi$. For $\tau\in\Lambda^3V$ let $\cl\tau$ be its Clifford element.
+
+\begin{theorem}[A density needs a triple]\label{thm:triple}
+\begin{enumerate}
+\item Let a first-order law on $\R^{p,q}$, $p,q\ge2$, with Hermitian matrices $A(n)$, be invariant under the identity component of the spin group. Then no covector gives a positive density.
+\item On $\R^{3,3}$ consider the invariant densities $P(\tau)=-a\,\omega_T\cl\tau+b\,\omega_S\cl\tau$, $a,b\in\R$, on $\tau=v_1\wedge v_2\wedge v_3$. If $|a|>|b|$, $P(\tau)$ is definite exactly when the triple $\langle v_1,v_2,v_3\rangle$ is positive definite; if $|b|>|a|$, exactly when it is negative definite; if $|a|=|b|$, never. The sign is fixed by the orientation of the triple.
+\item On $\R^{3,3}$ let an invariant Hermitian density, on one or several copies of $\Sp$, have no argument or be linear in a two-form $\sigma\in\Lambda^2V$, simple or not. Then its trace is zero, so it is not definite.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Write $n=n_++n_-$. A rotation by $\pi$ in a positive plane containing $n_+$ and one in a negative plane containing $n_-$ give an element of the identity component that maps $n$ to $-n$. So $A(-n)=-A(n)$ is congruent to $A(n)$, and if one is positive, both are, which is impossible.
+
+(ii) $X\T\omega+\omega X=0$ for every bivector $X$ and $\omega=\omega_T,\omega_S$, so $P$ is equivariant, and by Witt's theorem a nondegenerate triple can be moved to a coordinate one. Let $R=-\omega_T\cl\tau$ and $\Gamma'=\omega_S\omega_T$. Then $\Gamma'^2=1$, $\tr\Gamma'=0$, and since $-\omega_T^2=1$, $P=(a+b\Gamma')R$. For the triple $\langle e_1,e_2,e_3\rangle$, $R=1$ and $P=a+b\Gamma'$. For $\langle e_4,e_5,e_6\rangle$, $R=\Gamma'$ and $P=a\Gamma'+b$. For a mixed coordinate triple, $R$ is up to sign a product of two or four different generators, with $R^2=1$, commuting with $\Gamma'$, and $\tr R=\tr\Gamma'R=0$. So $R$ has both signs on each eigenspace of $\Gamma'$, and $P$ is not definite. A degenerate triple contains a null vector $v$ orthogonal to it; then $\cl\tau$ has the factor $\cl v$ with $\cl v^2=0$, and $P$ is singular.
+
+(iii) Multiplication by $\omega_T$ identifies the bilinear forms on $\Sp$ with the Clifford algebra, that is, with $\Lambda^0\oplus\dots\oplus\Lambda^6$, as representations of the spin group. $\Lambda^2\cong\Lambda^4$ is the adjoint representation; it is irreducible, also over $\C$, and does not occur in the other summands. So the invariant densities on two-forms are $\omega_T\cl\sigma\otimes a+\omega_S\cl\sigma\otimes b$ with matrices $a,b$ that act on the copies, and those without argument are $\omega_T\otimes a+\omega_S\otimes b$. The elements $\omega_T,\omega_S,\omega_T\cl\sigma,\omega_S\cl\sigma$ are odd. They anticommute with the product of all six generators, which is invertible, so their traces vanish.
+\end{proof}
+\checks{cc-1, cc-2, new-13}
+Part~I found that every healthy Lorentzian sector uses a positive inner product, ``equivalently the temporal triple'' (Section~12.8). The theorem derives this: no covector and no two-form carries an invariant positive density, a triple does, and it must be a definite one. Whether it is the temporal or the spatial triple is decided by the law, through $|a|$ and $|b|$. A clock, a single direction, therefore needs a law with less symmetry. For the laws \eqref{eq:law} it comes from \cref{thm:one}. The next statement finds it for other laws as well, if they are symmetric under the rotations of space.
+
+\subsection{The clock of a law with spatial rotations}
+\begin{proposition}\label{prop:avg}
+Let a first-order law on $V=\R^{3,3}$ with Hermitian matrices $A(n)$, not necessarily of the form \eqref{eq:law}, have the set $N_D=\{n:A(n)>0\}\ne\emptyset$, and let it be invariant under the rotations of the spatial triple.
+\begin{enumerate}
+\item $C=N_D\cap V^+$ is a nonempty open convex cone. Its mean direction $\hat n$, the normalised integral of the unit vectors in $C$, is well defined.
+\item If the law is turned by a rotation $g$ of $V^+$, then $\hat n$ is turned by $g$. So every rotation of $V^+$ that is a symmetry of the law fixes $\hat n$, and the full group $SO(3)$ is never a symmetry.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$N_D$ is open and convex, does not contain $0$, and is invariant under the compact group of spatial rotations. The average of an orbit in it lies again in $N_D$ and is fixed by the group, so it lies in $V^+$. $C$ is a convex cone that does not contain $0$, so some linear function is positive on it, and the integral is not zero. (ii) The construction uses only the Euclidean structure of $V^+$, which $g$ preserves.
+\end{proof}
+\checks{oc-6}
+So positivity breaks the symmetry between the three times, and for a law with the rotations of space it gives a definite clock among them. A law \eqref{eq:law} on a tilted $W$ does not have this symmetry; its clock is given by the nappe of \cref{thm:one} and need not lie in $V^+$. In no case does positivity say where the clock points: turning the whole law gives an equally good one, and no invariant condition can tell the positions apart. (Part~I, Theorems~12.8 and~12.9, and Part~III, Proposition~8.4, find the same for potentials.) In this respect the clock is like the direction of a magnet. ``Which of the three'' has no answer beyond this, and it needs none, because the three times are not distinguished before the choice.
+\section{The charge: which time is the clock}\label{sec:charge}
+
+\subsection{The charge fixes the clock}
+Let light couple to the field by the gauge principle, $\partial_\mu\to\partial_\mu-a_\mu Q$, where $Q$ generates the charge transformation $\psi\mapsto e^{\theta Q}\psi$. The law must be invariant under this transformation for constant $\theta$:
+\begin{equation}\label{eq:inv}
+Q^*A(n)+A(n)Q=0\qquad\text{for all }n\in W .
+\end{equation}
+This is the condition on the terms with derivatives. A fixed mass matrix needs $Q^*M+MQ=0$ as well; if the mass comes from a field that the charge also turns, as in the electroweak theory, the coupling to this field has to be invariant instead. The theorems of this section use \eqref{eq:inv} only and hold in both cases.
+
+We assume that the charge belongs to the arena, up to an ordinary phase: $Q=B+i\alpha$ with a bivector $B\in\spin(p,q)$ and $\alpha\in\R$. Let $b\in\so(p,q)$ be the rotation that $B$ generates, $\cl{bv}=[B,\cl v]$.
+
+\begin{theorem}[The charge fixes the clock]\label{thm:charge}
+Let a positive law \eqref{eq:law} on $W\subseteq\R^{p,q}$, $\dim W\ge2$, be invariant under $Q=B+i\alpha$.
+\begin{enumerate}
+\item $bw=0$ for all $w\in W$: the field propagates only in directions that the charge leaves fixed.
+\item Let $(p,q)=(3,3)$, $\dim W\ge3$ and $B\ne0$. Then $B$ is the rotation of one definite plane $P$, and $\ker b=P^\perp$ has four dimensions and signature $(1,3)$ or $(3,1)$.
+\item If moreover $\dim W=4$, then $W=\ker b$. So the charge determines the space of propagation, and the space determines $B$ up to a factor.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Let $A(m)>0$. From \eqref{eq:inv}, $A(m)^{-1}A(n)=\cl m^{-1}\cl n$ commutes with $Q$ for all $n\in W$. So $\cl m\cl n$ commutes with $B$. Let $n\perp m$, $n\ne0$. Then $\cl m\cl n$ is the bivector $m\wedge n$, and
+\[
+bm\wedge n+m\wedge bn=0 .
+\]
+So the group $e^{\theta b}$ fixes $m\wedge n$, hence it maps the plane $\Pi=\langle m,n\rangle$ to itself. By \cref{thm:one} $\Pi$ has signature $(1,1)$. So $b|_\Pi$ lies in $\so(1,1)$, and its eigenvalues are real, $\pm\lambda$. On the other hand \eqref{eq:inv} says that $e^{\theta Q}$ preserves the positive form $A(m)$. So $e^{\theta Q}$ is bounded in $\theta$, and so are $e^{\theta B}=e^{-i\alpha\theta}e^{\theta Q}$ and the conjugation $\cl{e^{\theta b}v}=e^{\theta B}\cl v\,e^{-\theta B}$. Hence $\lambda=0$ and $bm=bn=0$. Since $W$ is spanned by $m$ and such vectors $n$, (i) follows.
+
+(ii) By the proof of (i) the group $e^{\theta b}$ has compact closure in the identity component of $SO(3,3)$. It is therefore conjugate into the maximal compact subgroup $SO(3)\times SO(3)$, and $b$ to a pair of rotations, one of $V^+$ and one of $V^-$. A nonzero rotation of a three-dimensional space fixes exactly one line. So $\ker b$ has signature $(1,1)$ if both are nonzero, $(1,3)$ if only the first is, and $(3,1)$ if only the second is. The first case is excluded, since $\ker b\supseteq W$ has at least three dimensions.
+
+(iii) $W\subseteq\ker b$, and both have dimension four. The elements of $\so(3,3)$ that annihilate $W$ are the rotations of the plane $W^\perp$, a one-dimensional algebra.
+\end{proof}
+\checks{oc-3, oc-4, new-5}
+The reason for a single clock is visible in the proof: \emph{three times, turned by one charge, leave one time}. A rotation of three-dimensional space has an axis; the clock is the axis of the charge. The number four is $6-2$.
+
+For the plane $P=\langle e_2,e_3\rangle$ the charge is $J=e_2e_3=e_1\omega_T$, and in general, with the unit vector $\hat n\in V^+$ on the axis,
+\begin{equation}\label{eq:axis}
+B=c\,J(\hat n),\qquad J(\hat n)=\cl{\hat n}\,\omega_T,\qquad \cl{\hat n}=-J(\hat n)\,\omega_T .
+\end{equation}
+This is the relation $J=\gamma^0T$ of Part~I (Remark~2.18). There the clock is given and $J$ follows; here $J$ enters as the charge and the clock follows. With the orientation of the triple fixed, reversing the charge reverses the direction of time.
+\checks{oc-5}
+
+\begin{corollary}[One light, one clock]\label{cor:share}
+Let several fields of matter on $\R^{3,3}$ with positive laws, each propagating in at least three directions, carry charges $Q_j=q_jB+i\alpha_j$ with the same bivector $B\ne0$ and $q_j\ne0$. Then their spaces $W_j$ lie in the same four-space $\ker b$, and $W_j=\ker b$ if $\dim W_j=4$.
+\end{corollary}
+\begin{corollary}[The charge is abelian]\label{cor:ab}
+The bivectors $B\in\spin(3,3)$ that generate symmetries \eqref{eq:inv} of a positive law on $W$, $\dim W\ge3$, form an algebra of dimension at most one.
+\end{corollary}
+\begin{proof}
+They annihilate $W$, so they lie in the rotation algebra of $W^\perp$, which has dimension two or three and signature $(2,0)$, $(0,2)$, $(2,1)$ or $(1,2)$. They preserve a positive form, so they generate a group with compact closure, and the compact connected subgroups of $SO(2)$ and $SO(2,1)$ have dimension at most one.
+\end{proof}
+\checks{oc-7}
+Light is the gauge field of an abelian charge. On the first rung this is the only possibility for a charge of the arena itself. (The other generators of the algebra $\mathfrak g_1=\su(2)$ of Part~II do not lie in $\spin(3,3)$, Part~III, Proposition~8.13, and are not touched by this.)
+
+The charge of \cref{thm:charge} is $J$. In Part~I it is the interior charge and the imaginary unit of the Dirac theory; it is \emph{not} the electric charge of a family of particles, which appears at the higher rungs and contains other generators. For a field whose charge is only a phase, $B=0$, \cref{thm:one} still gives one clock, but light does not say which.
+
+\subsection{The electric charge at the second rung}\label{sec:electric}
+On $\R^{3n,3n}$ \cref{thm:one} holds unchanged: one clock and at most $3n$ spaces. The bivector charges of a law on a space of signature $(1,3n)$ form $\so(3n-1)$, the rotations of the other times. For $n\ge2$ a single charge no longer needs to leave one time (oc-8), and the electric charge has to be examined itself.
+
+\paragraph{Conventions (Part~II, Sections 1.4, 7.1 and 8.5).} The arena of the second rung is $\R^{6,6}$ with generators $E_1,\dots,E_{12}$ acting on $\R^{64}$. The six times are $E_1,E_2,E_3,E_7,E_8,E_9$; the six spaces are $E_4,E_5,E_6,E_{10},E_{11},E_{12}$. $\Gamma$ is the product of all twelve, $\Gamma^2=1$. The four-plane of Part~II is $\langle E_1;E_4,E_5,E_6\rangle$ with the clock $E_1$. With $\omega_N=E_{10}E_{11}E_{12}$,
+\begin{gather*}
+H_1=\tfrac12E_2E_3,\qquad H_2=\tfrac12E_7E_8,\qquad H_3=\tfrac12E_9\Gamma,\qquad B-L=\pm\tfrac23(H_1+H_2+H_3),\\
+T_{3L},T_{3R}=\tfrac12(1\pm\omega_N)\,\tfrac12E_{11}E_{12}=\tfrac14(E_{11}E_{12}\mp E_{10}),
+\end{gather*}
+because $\omega_NE_{11}E_{12}=-E_{10}$. So the electric charge and the hypercharge are
+\begin{equation}\label{eq:Q}
+\begin{aligned}
+Q_{\rm em}&=T_{3L}+T_{3R}+\tfrac12(B-L)=\tfrac12E_{11}E_{12}\pm\tfrac13(H_1+H_2+H_3),\\
+Y&=T_{3R}+\tfrac12(B-L)=\tfrac14(E_{11}E_{12}+E_{10})\pm\tfrac13(H_1+H_2+H_3).
+\end{aligned}
+\end{equation}
+These are antisymmetric real matrices with the charges of one family (Part~II, Theorem~8.8). The choice of $E_{10}$ as the axis is a choice of basis in the weak algebras. The generators $E_9\Gamma$ and $E_{10}$ are not bivectors, so \cref{thm:charge} does not apply directly.
+\checks{ec-1}
+
+\begin{theorem}[Directions allowed by a charge]\label{thm:main}
+Let $X=\alpha_1E_2E_3+\alpha_2E_7E_8+\alpha_3E_9\Gamma+\alpha_4E_{11}E_{12}+\alpha_5E_{10}$ with real coefficients, and let a positive law \eqref{eq:law} on $W\subseteq\R^{6,6}$, $\dim W\ge2$, be invariant under $X$.
+\begin{enumerate}
+\item Every term with a nonzero coefficient excludes the directions that occur in it: $W$ is orthogonal to $E_2,E_3$ if $\alpha_1\ne0$, to $E_7,E_8$ if $\alpha_2\neq0$, to $E_9$ if $\alpha_3\ne0$, to $E_{11},E_{12}$ if $\alpha_4\neq0$, and to $E_{10}$ if $\alpha_5\ne0$.
+\item Conversely, if $\alpha_1,\alpha_2,\alpha_3\ne0$, the law $A(n)=E_1\cl n$ is positive and invariant on the whole space of the directions that remain.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) As before, $\cl m\cl n$ commutes with $X$ for $A(m)>0$ and $n\in W$, $n\perp m$, $n\ne0$, and $\langle m,n\rangle$ has signature $(1,1)$. We sort the equation $[X,\cl m\cl n]=0$ by degree. The commutator of a bivector with a bivector is a bivector. The commutator $[E_{10},\cl m\cl n]$ is a vector. $\Gamma$ commutes with bivectors, so $[E_9\Gamma,\cl m\cl n]=[E_9,\cl m\cl n]\Gamma$ is a vector times $\Gamma$, of degree $11$. The three parts are linearly independent, so each vanishes.
+
+\emph{Degrees $11$ and $1$.} $[\cl v,\cl m\cl n]=2\bigl(\eta(v,m)\cl n-\eta(v,n)\cl m\bigr)$ vanishes only if $v$ is orthogonal to $m$ and $n$. This applies to $v=E_9$ if $\alpha_3\neq0$ and to $v=E_{10}$ if $\alpha_5\ne0$.
+
+\emph{Degree $2$.} The bivector part of $X$ generates a map $b$ that rotates the planes $\langle E_2,E_3\rangle$, $\langle E_7,E_8\rangle$, $\langle E_{11},E_{12}\rangle$ with speeds proportional to $\alpha_1,\alpha_2,\alpha_4$. As in the proof of \cref{thm:charge}, $b$ maps $\langle m,n\rangle$ to itself and has real eigenvalues there. But $b$ is antisymmetric in the standard basis, so its eigenvalues are imaginary and it is diagonalisable; hence it vanishes on $\langle m,n\rangle$. So $m$ and $n$ are orthogonal to every plane with a nonzero coefficient. Since $W$ is spanned by $m$ and such $n$, this is (i).
+
+(ii) The remaining directions are $E_1$ and spaces, so $E_1\cl n$ is symmetric, and it is $1$ for $n=E_1$. $E_1E_i$ commutes with the bivectors that contain neither index, with $E_9$ and with $\Gamma$, and with $E_{10}$ if $i\ne10$; if $\alpha_5\neq0$, $E_{10}$ is not among the remaining directions.
+\end{proof}
+\checks{ec-2, ec-3, ec-4}
+
+\begin{corollary}[The charges of the family]\label{cor:table}
+The largest spaces allowed by the charges are those of \cref{tab:charges}.
+\end{corollary}
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{6.0cm}L{5.4cm}L{2.6cm}@{}}\toprule
+charge & directions that remain & times, spaces\\\midrule
+$H_1=\frac12J$, the charge of the first rung & all except $E_2,E_3$ & $4,\ 6$\\
+$T_{3L}$, or all of $\su(2)_L$ & all except $E_{10},E_{11},E_{12}$ & $6,\ 3$\\
+$B-L$, or all of colour $\su(3)$ & $E_1;\ E_4,E_5,E_6,E_{10},E_{11},E_{12}$ & $1,\ 6$\\
+\textbf{electric charge} $Q_{\rm em}$ & $E_1;\ E_4,E_5,E_6,E_{10}$ & $\mathbf{1,\ 4}$\\
+\textbf{hypercharge} $Y$, or $Q_{\rm em}$ and $T_{3L}$ & $E_1;\ E_4,E_5,E_6$ & $\mathbf{1,\ 3}$\\
+all $21$ generators of $\su(4)\oplus\su(2)\oplus\su(2)$ & $E_1;\ E_4,E_5,E_6$ & $1,\ 3$\\\bottomrule
+\end{tabular}
+\caption{Directions of the second rung in which matter with a given charge can propagate. A row with more than one time does not mean that matter propagates in all of them: a positive law lives on a part of the space with one clock (\cref{thm:one}), but the charge does not say which.}\label{tab:charges}
+\end{table}
+\begin{proof}
+Read the coefficients from \eqref{eq:Q}. Colour $\su(3)$ contains $H_1-H_2$ and $H_2-H_3$, which exclude the five times; it commutes with the forms $E_1E_i$, $i\in\{4,5,6,10,11,12\}$, since $\su(4)$ is generated by products of two among $E_2,E_3,E_7,E_8,E_9$ and $\Gamma$, and these commute with $E_1E_i$. The weak generators are combinations of the $E_i$ and $E_iE_j$ with $i,j\in\{10,11,12\}$; $\su(2)_L$ contains $\frac14(E_{11}E_{12}-E_{10})$ and its cyclic images. All of them commute with $E_1E_4,E_1E_5,E_1E_6$.
+\end{proof}
+\checks{ec-2, ec-8}
+
+So for the electric charge the answer is: \emph{one time, yes; three spaces, no}. The time is selected by the part $B-L$ of the charge. The number of spaces is cut by the weak part, and the electric charge contains only the rotation $E_{11}E_{12}$ of the weak directions, not their axis.
+
+\begin{remark}[Why a rotation is not enough]\label{rem:odd}
+The second rung has five times besides the clock, an odd number. A rotation of these times always leaves at least one of them fixed, so no charge made of bivectors of the five times leaves the clock alone. The fifth time is excluded by $H_3=\frac12E_9\Gamma$, which is not a rotation of the arena. In Part~II this generator comes from the rule that replaces the clock $E_1$ by $\Gamma$, the \emph{field reading}. With $E_1$ kept one has $\frac12E_9E_1$ instead; then $\frac12(E_2E_3+E_7E_8+E_9E_1)$ turns all six times, the clock included, and no positive law is left. So the transport rule of Part~II is what makes the charge compatible with a clock.
+\end{remark}
+\checks{ec-6}
+
+\subsection{The fourth space}\label{sec:fourth}
+\paragraph{What it is.} $E_{10}$ is the axis of the rotation $T_{3L}+T_{3R}=\frac12E_{11}E_{12}$, and $T_{3L}-T_{3R}=-\frac12E_{10}$. A motion along $E_{10}$ is neutral for light but not for weak isospin. The forms $E_1E_{10},E_1E_{11},E_1E_{12}$ span with the form $E_1$ a real four-dimensional representation, neutral under $\su(4)$ and of spin $\frac12$ under each weak factor, the $(1,2,2)$ of $\su(4)\oplus\su(2)_L\oplus\su(2)_R$ (ec-10, ec-11). The unit form $E_1E_1$, the density, does not belong to it; it is invariant under all $21$ generators. If $T_{3R}$ is turned against $T_{3L}$, the charge changes and can leave $(1,5)$; the electroweak mass kernel of Part~II, Proposition~9.4, is neutral only for the orientation in \eqref{eq:Q}, so the mass fixes the case treated here (ec-5).
+
+\paragraph{Mass does not remove it.} The mass kernels neutral under $Q_{\rm em}$ and colour that mix with this direction are $M_1=E_1\omega_N$ and $M_2=M_1E_1E_4E_5E_6$. They are real and antisymmetric, they anticommute, and each has the square $-1$. So the Hermitian matrices in \eqref{eq:law} are $M=im(\cos\theta\,M_1+\sin\theta\,M_2)$. A wave with momentum $(\bk,k_5)$, $k_5$ along $E_{10}$, then has the frequency
+\begin{equation}\label{eq:fourth}
+k_0^2=\bk^2+(k_5\pm m\cos\theta)^2+m^2\sin^2\theta .
+\end{equation}
+For $\theta=\frac\pi2$ this is an ordinary relativistic massive field in $1+4$ dimensions, neutral as electric charge and colour require. Light, colour and mass together therefore do not exclude a fourth space.
+\checks{ec-9}
+
+\paragraph{The weak interaction does.} In the electroweak theory $\su(2)_L$ and $Y$ are gauged, and the law stays invariant under them after the vacuum has given masses to $W$ and $Z$. By \cref{tab:charges} a term $E_1E_{10}\,\partial_{10}$ with a constant coefficient is then forbidden. A term in which a field in the representation $(1,2,2)$, such as the Higgs field, multiplies the derivative would be invariant; it is of higher order and lies outside \eqref{eq:law}. With a law of the form \eqref{eq:law} the result is exactly the four-plane that Part~II puts in by hand. This agrees with Part~III, Theorem~8.20(iv): momenta along $E_{10},E_{11},E_{12}$ keep colour, $B-L$ and the electric charge, and make the weak interaction vector-like. The clock is protected by $B-L$, hence by electricity; the number three of spaces is protected by the weak interaction.
+
+\paragraph{The third rung.} The electric charge of Part~I at the third rung (Section~8.2 and Remark~8.61) consists of bivectors only, $-\frac12E_7E_{13}-\frac16(E_{10}E_{16}+E_{11}E_{17}+E_{12}E_{18})$. The degree-$2$ part of the proof applies, and the directions that remain are $7$ times and the $3$ spaces $E_4,E_5,E_6$. So there the charge gives exactly three spaces and does not select a time: at the third rung colour rotates spaces, while at the second it acts on times.
+\checks{ec-7}
+
+\paragraph{Several families.} Why should all families have the same clock? On the first rung \cref{cor:share} gives the reason: the charge has the same bivector for all of them. For the families of Part~III the reason is the same. There the fermions take values in $\R^{64}\otimes F$ with a space $F$ of flavours (Definition~11.9). The Clifford elements act on the first factor, and in the gauge generators $\Gamma$ is replaced by $\Gamma\otimes Z$, where $Z$ is symmetric with $Z^2=1$; the eigenvalue $1$ belongs to families and $-1$ to mirror families. \Cref{thm:main} and its proof remain valid: the term $\alpha_3E_9\Gamma\otimes Z$ gives a commutator of degree $11$, tensored with the invertible $Z$, and this is again independent of the other terms. So every positive law \eqref{eq:law} that is invariant under the hypercharge propagates inside $\langle E_1;E_4,E_5,E_6\rangle$, for the three light families as well as for the heavy ones and for any mass matrix, and if it uses four directions, it uses exactly these. All families then have one cone and one clock. What is put in is that the Clifford multiplication of $\R^{6,6}$ is the same for all flavours and that the third constituent carries flavour but no charge; with the charge of the previous paragraph the argument fails.
+\checks{ec-12}
+
+\paragraph{Limits.} The charge $Q_{\rm em}$ is built from the five times other than $E_1$, so the clock is already set apart in its definition, and any of the six times could play this part. The gauge group rests on the hypotheses (A1), (A2) and (A4) of Part~II. What is shown is that clock and charge fit together and determine each other, not that either follows from nothing.
+\section{Light alone: which laws have positive energy}\label{sec:light}
+We now take four directions as given, a real space $M$ of dimension four, and ask what a law of light on $M$ can be. Up to \cref{sec:speed} the inertial observers of a metric $h=\diag(1,-1,-1,-1)$ are given as well. From \cref{sec:free} on they are not.
+
+\subsection{All local linear laws}
+Maxwell's equations $\dive\bB=0$, $\curl\bE=-\partial_t\bB$, $\dive\bD=0$, $\curl\bH=\partial_t\bD$ do not contain a metric. The metric enters through the \emph{law} that connects $(\bD,\bH)$ with $(\bE,\bB)$. A local linear law has $36$ coefficients. We write the field as a complex vector and pair two fields by the law,
+\begin{equation}\label{eq:pair}
+\bF=\bB+i\bE\in\C^3,\qquad \langle F',F\rangle=\bE'\cdot\bD(F)-\bB'\cdot\bH(F)=-\re(\bF'^{\,\top} X\bF)-\re(\bF'^\dagger K\bF),
+\end{equation}
+where $X$ and $K$ are arbitrary complex $3\times3$ matrices, $18+18=36$ real numbers. A change of inertial observer acts by $\bF\mapsto O\bF$ with $O\in SO(3,\C)$, a rotation by a real orthogonal matrix and a boost by a rotation through an imaginary angle. The pairing is the same for all observers, so
+\begin{equation}\label{eq:trafo}
+X\mapsto OXO\T,\qquad K\mapsto\bar OKO\T .
+\end{equation}
+Maxwell's law of the vacuum is $X=1$, $K=0$. The axion term is $X=i\,x_i1$, $K=0$: $\bD=x_i\bB$, $\bH=-x_i\bE$. It has no effect on the field equations if $x_i$ is constant.
+
+\begin{lemma}\label{lem:lag}
+A law comes from a quadratic Lagrangian, $\bD=\partial L/\partial\bE$, $\bH=-\partial L/\partial\bB$, if and only if $X\T=X$ and $K^\dagger=K$. This leaves $12+9=21$ coefficients. In every law, the energy density is
+\begin{equation}\label{eq:w}
+w=\tfrac12(\bE\cdot\bD+\bB\cdot\bH)=\tfrac12\re(\bF^\dagger X\bF)+\tfrac12\re(\bF\T K\bF) .
+\end{equation}
+\end{lemma}
+\begin{proof}
+A Lagrangian exists exactly when the pairing is symmetric, and then $L=\frac12\langle F,F\rangle$. Exchanging $F$ and $F'$ replaces $X$ by $X\T$ and $K$ by $K^\dagger$. For \eqref{eq:w} pair $F$ with the field $F'$ that has $\bE'=\bE$, $\bB'=-\bB$, so $\bF'=-\bar{\bF}$.
+\end{proof}
+For a law with a Lagrangian, $w=\bE\cdot\partial L/\partial\bE-L$. For the other $15$ coefficients, the \emph{skewon} part, $w$ is the energy component of Minkowski's tensor \cite{Hehl}. From the field equations,
+\begin{equation}\label{eq:balance}
+\partial_tw+\dive(\bE\times\bH)=\tfrac12\bigl(\langle\dot F,F\rangle-\langle F,\dot F\rangle\bigr)
+\end{equation}
+if the coefficients are constant. So without a skewon part $w$ is conserved with the energy flux $\bE\times\bH$, and with one it is not in general.
+
+\subsection{Positive energy for every observer}
+\begin{theorem}[Positive energy for all observers]\label{thm:pos}
+Let a local linear law of light, with all $36$ coefficients, have $w\ge0$ for all fields and for every inertial observer of $h$. Then
+\begin{equation}\label{eq:max}
+\bD=x_r\bE+x_i\bB,\qquad\bH=x_r\bB-x_i\bE,\qquad x_r\ge0,
+\end{equation}
+that is, Maxwell's law up to a factor, with an axion term. Conversely \eqref{eq:max} has $w\ge0$ for every observer.
+\end{theorem}
+\begin{proof}
+\emph{Step 1: one condition for all observers.} For the field $\bF=e^{i\theta}\bv$, $\bv$ a real unit vector, in the frame of the observer reached by $O$, put $\bc=O\T\bv$. Then \eqref{eq:trafo} and \eqref{eq:w} give $2w=\re(\bc\T X\bc)+\re(e^{2i\theta}\,\bc^\dagger K\bc)$. As $O$ runs through $SO(3,\C)$, $\bc$ runs through all complex vectors with $\bc\cdot\bc=1$. So
+\begin{equation}\label{eq:cond}
+\re(\bc\T X\bc)\ \ge\ |\bc^\dagger K\bc|\qquad\text{for all }\bc\in\C^3,\ \bc\cdot\bc=1 .
+\end{equation}
+
+\emph{Step 2: null vectors.} Let $\bn\ne0$, $\bn\cdot\bn=0$, and choose $\bu$ with $\bu\cdot\bu=1$, $\bu\cdot\bn=0$. Then $\bc=\bu+s\bn$ is allowed for every $s\in\C$. Divide \eqref{eq:cond} by $|s|^2$ and let $|s|\to\infty$ with $s=|s|e^{i\varphi}$:
+\[
+\re\bigl(e^{2i\varphi}\,\bn\T X\bn\bigr)\ \ge\ |\bn^\dagger K\bn|\qquad\text{for all }\varphi .
+\]
+The average of the left side over $\varphi$ is zero. So $\bn^\dagger K\bn=0$, and then $\bn\T X\bn=0$.
+
+\emph{Step 3: the symmetric part of $X$, and $K$.} For $\bn=(1,\pm i,0)$ we get $X_{11}-X_{22}\pm i(X_{12}+X_{21})=0$. Permuting the axes, the symmetric part of $X$ is $x1$ with $x=x_r+ix_i$. For $K$ write $K=K_1+iK_2$ with Hermitian $K_1,K_2$; both satisfy $\bn^\dagger K_j\bn=0$, since these numbers are real. Let $K_1=R+iA$ with $R$ real symmetric and $A$ real antisymmetric, and $\bn=\mathbf a+i\mathbf b$ with $\mathbf a,\mathbf b$ real and orthonormal. Then $\bn^\dagger K_1\bn=\mathbf a\T R\mathbf a+\mathbf b\T R\mathbf b-2\mathbf a\T A\mathbf b$. This vanishes for $(\mathbf a,\mathbf b)$ and for $(\mathbf a,-\mathbf b)$, so $\mathbf a\T A\mathbf b=0$ for all orthonormal pairs, hence $A=0$, and with $\mathbf d=\mathbf a\times\mathbf b$ the rest is $\tr R-\mathbf d\T R\mathbf d=0$ for all unit vectors $\mathbf d$. So $R$ is a multiple of $1$, and the multiple is zero. The same holds for $K_2$, and $K=0$.
+
+\emph{Step 4: the antisymmetric part of $X$.} Write $\mathbf a\T X\mathbf b=x\,\mathbf a\cdot\mathbf b+\boldsymbol\xi\cdot(\mathbf a\times\mathbf b)$ with $\boldsymbol\xi\in\C^3$. Since $\bar{\bF}\times\bF=-2i\,\bE\times\bB$, \eqref{eq:w} becomes
+\[
+w=\tfrac12x_r(\bE^2+\bB^2)+\im\boldsymbol\xi\cdot(\bE\times\bB),
+\]
+which is nonnegative for all fields if and only if $|\im\boldsymbol\xi|\le x_r$. Another observer has $O\boldsymbol\xi$ in place of $\boldsymbol\xi$, so $|\im O\boldsymbol\xi|\le x_r$ for all $O$. Suppose $\boldsymbol\xi\ne0$. Choose a real unit vector $\mathbf d$ with $\mathbf d\times\boldsymbol\xi\ne0$, and let $\boldsymbol\xi_\perp=\boldsymbol\xi-(\mathbf d\cdot\boldsymbol\xi)\mathbf d\neq0$. The boosts along $\mathbf d$ give
+\[
+O\boldsymbol\xi=(\mathbf d\cdot\boldsymbol\xi)\,\mathbf d+\cosh\zeta\,\boldsymbol\xi_\perp+i\sinh\zeta\;\mathbf d\times\boldsymbol\xi_\perp .
+\]
+For $\zeta\to\pm\infty$ this grows like $\frac12e^{|\zeta|}(\boldsymbol\xi_\perp\pm i\,\mathbf d\times\boldsymbol\xi_\perp)$. Both vectors are null, and they are not both zero, since their sum is $2\boldsymbol\xi_\perp$. A nonzero null vector is not real. So $|\im O\boldsymbol\xi|$ is unbounded, a contradiction. Hence $\boldsymbol\xi=0$.
+
+Now $X=x1$ and $K=0$ are the same for all observers, and $w=\frac12x_r(\bE^2+\bB^2)$. This gives $x_r\ge0$ and the converse.
+\end{proof}
+\checks{cf-1, cf-2, cf-3 for $21$ coefficients; new-1 to new-4 for $36$}
+So Maxwell's vacuum is the only linear law whose energy is positive for everyone. No symmetry of the law, no causality and no absence of birefringence is assumed, and no Lagrangian. Not everyone has to be asked: fast observers in four directions are enough, in three directions never (\cref{prop:four}). For the skewon part the theorem speaks about a density that is not conserved, by \eqref{eq:balance}; a reader who does not want to call it an energy may restrict the statement to the $21$ coefficients with a Lagrangian, where Steps 1 to 3 are the whole proof.
+
+\subsection{Who sees negative energy}\label{sec:speed}
+The simplest laws with a birefringent vacuum have real \emph{weights} $x_1,x_2,x_3$:
+\begin{equation}\label{eq:weights}
+X=\diag(x_1,x_2,x_3),\ K=0:\qquad D_i=x_iE_i,\quad H_i=x_iB_i .
+\end{equation}
+This is a medium with $\eps_i=1/\mu_i=x_i$. Light along the third axis has the squared speeds $x_2/x_1$ and $x_1/x_2$, and the other axes follow by permutation. (In \cite{Art} the triple $x$ is called a clock. Here ``clock'' always means the one direction of time.)
+
+\begin{proposition}\label{prop:speed}
+Let light have positive weights in the frame of one observer. A second observer who moves along the third axis with speed $v$ finds $w\ge0$ for all fields if and only if
+\[
+v^2\le\min\Bigl(\frac{x_1}{x_2},\frac{x_2}{x_1}\Bigr),
+\]
+that is, if they do not overtake the slower of the two polarisations of light on that axis.
+\end{proposition}
+\begin{proof}
+For symmetric $X$ and $K=0$, $2w=\bE\T(\re X)\bE+\bB\T(\re X)\bB$. The boost is the rotation of the plane $(1,2)$ by an imaginary angle $i\zeta$, $v=\tanh\zeta$. It gives $\re X'=\diag(x_1\cosh^2\zeta-x_2\sinh^2\zeta,\ x_2\cosh^2\zeta-x_1\sinh^2\zeta,\ x_3)$.
+\end{proof}
+\checks{cf-4}
+For a uniaxial crystal this rule is due to Fewster, Pfeifer and Siemssen \cite{FPS}. An ordinary crystal is no contradiction: it has a rest frame, and it supplies the energy, as in Cherenkov radiation. \Cref{thm:pos} applies to the vacuum, where no body defines a rest frame.
+
+\begin{remark}[Light that is too fast is excluded too]\label{rem:iso}
+One might expect positivity to exclude only slow light. Take the isotropic law $\bD=\alpha\bE$, $\bH=\beta\bB$, $\alpha,\beta>0$, that is, $X=\frac{\alpha+\beta}2\,1$ and $K=\frac{\beta-\alpha}2\,1$. Its light has the speed $c'$ with $c'^2=\beta/\alpha$ in the rest frame. In \eqref{eq:cond}, $\bc^\dagger\bc\le\frac{1+v^2}{1-v^2}$ for an observer of speed $v$, and the value is attained. So this observer finds $w\ge0$ for all fields if and only if
+\[
+v^2\le\min(c'^2,1/c'^2) .
+\]
+For $c'<1$ the observer overtakes light. For $c'>1$ the hypersurface that the observer calls space ceases to be spacelike for the field when $v>1/c'$, and the energy density on it is no longer positive. These are the two sides on which a theory with Lorentz violation fails for some observer according to Kosteleck\'y and Lehnert \cite{KL}, energy positivity and microcausality. The energy \emph{density}, unlike the energy of a particle, detects both, and this is why \cref{thm:pos} needs no separate assumption of causality.
+\end{remark}
+\checks{cf-13}
+
+\subsection{Without given observers: cones from the law}\label{sec:free}
+We now drop $h$ and every other metric. Given are the space $M$ and a local linear law with a Lagrangian, that is, a quadratic form $G$ on $\Lambda^2M^*$, $L=G(F)$, with $21$ coefficients. In the words of \cref{sec:words}, an observer is a motion $u\in M$ and a space $n\in M^*$ with $n(u)=1$, and the two are independent. Split $F=e+b$ into the electric part $e\in n\wedge M^*$ and the magnetic part $b\in\Lambda^2(\operatorname{ann}u)$, where $\operatorname{ann}u=\{k:k(u)=0\}$. Since $L$ is quadratic, the energy density is
+\begin{equation}\label{eq:energy}
+w=G(e)-G(b).
+\end{equation}
+The mixed term drops out, so positivity for all $F\ne0$ is one condition on $n$ and one on $u$: $n\in N$ and $u\in U$, where
+\[
+N=\{n: G>0\ \text{on}\ n\wedge M^*\setminus0\},\qquad U=\{u: G<0\ \text{on}\ \Lambda^2(\operatorname{ann}u)\setminus0\}.
+\]
+Call a covector $k\ne0$ \emph{light} if there is a plane wave $k\wedge a\ne0$ that solves the field equations, that is, $G(k\wedge a,k\wedge c)=0$ for all $c$.
+
+\begin{theorem}[Cones from the law]\label{thm:cones}
+Suppose that at least one pair $(n_0,u_0)$ sees positive energy, that is, $N$ and $U$ are not empty. Then
+\begin{enumerate}
+\item $N=N_+\cup(-N_+)$ and $U=U_+\cup(-U_+)$ with open, convex, pointed cones $N_+$, $U_+$, and $n(u)>0$ for all $n\in N_+$, $u\in U_+$. So $U_+\subseteq\inn N_+^*$;
+\item $U$ is exactly the set of motions that no light covector annihilates, the motions slower than all light; and the points of $\partial N_+\setminus0$ are light covectors, while those of $N$ are not;
+\item the following are equivalent: \emph{(a)} $U_+=\inn N_+^*$; \emph{(b)} there is no birefringence, that is, every light covector carries two independent polarisations; \emph{(c)} there is a Lorentzian metric $g$ such that $G$ is Maxwell's law of $g$ with a positive factor, plus an axion term. Then $U_+$ is the future cone of $g$, and $g$ is unique up to a factor.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) If $n(u)=0$, choose $c\in\operatorname{ann}u$ independent of $n$; then $n\wedge c$ lies in both spaces, and $G$ would be positive and negative on it. So $n(u)\neq0$ on $N\times U$. Fix $u\in U$ and take $n\in N$ with $n(u)=1$. Then $n\wedge M^*=\{n\wedge a:a\in\operatorname{ann}u\}$. Replace $n$ by $n+k$ with $k\in\operatorname{ann}u$. For fixed $a$ the function $k\mapsto G((n+k)\wedge a)$ is quadratic with leading part $G(k\wedge a)\le0$, hence concave, so the set where it is positive is convex, and so is the intersection over all $a$. For $U$ fix $n$ and replace $u$ by $u+y$, $n(y)=0$: the elements of $\Lambda^2(\operatorname{ann}(u+y))$ are $b-n\wedge i_yb$, on which $G$ is convex in $y$ because $G>0$ on $n\wedge M^*$. So $N_+=\{n\in N:n(u_0)>0\}$ and $U_+=\{u\in U:n_0(u)>0\}$ are convex cones, and they are open by compactness. On the connected set $N_+\times U_+$ the number $n(u)$ has no zero and is positive at $(n_0,u_0)$. Since $U_+$ is open, $N_+$ is pointed, and conversely.
+
+(ii) Let $k(u)=0$, $k\neq0$, $u\in U$, and $n\in N$. On $k\wedge M^*$ the form $G$ is positive at $k\wedge n$ and negative on the plane $k\wedge\operatorname{ann}u$. So it is nondegenerate there, and $k$ is not light. Now let $u\in\partial U_+$, $u\neq0$. Then $u\notin U$, because $U_+$ and $-U_+$ are open and disjoint, and $G$ is negative semidefinite on $\Lambda^2(\operatorname{ann}u)$ with a kernel vector $b\neq0$, and $b=a\wedge c$, because every two-form in three dimensions is decomposable. In the plane of $a,c$ choose $k\ne0$ with $G(b,k\wedge n)=0$ for some $n$ with $n(u)\neq0$, one linear condition. Then $b=k\wedge a'$ is a wave with covector $k$, and $k(u)=0$. The statement about $N_+$ is the definition of light: on $\partial N_+$ the form $G|_{n\wedge M^*}$ is semidefinite with a kernel, and on $N$ it has none.
+
+\emph{Light on a line.} Fix $n\in N_+$, $u\in U_+$ with $n(u)=1$ and $0\ne k\in\operatorname{ann}u$, and let $M(s)$ be the quadratic form $a\mapsto G((n+sk)\wedge a)$ on $\operatorname{ann}u$. It is positive at $s=0$. For large $|s|$ it has signature $(1,2)$, since it is positive at $a=k$, where it does not depend on $s$, and negative on a plane complementary to $k$, where $M(s)/s^2$ tends to $G(k\wedge\cdot\,)<0$. For a kernel vector $a$ at $s_*>0$ the concave function $G((n+sk)\wedge a)$ of $s$ is positive at $0$ and zero at $s_*$, so its derivative there is negative. This says that $M'(s_*)$ is negative definite on the kernel of $M(s_*)$. Hence positive directions are only lost as $s$ grows. It also gives the order of the zero $s_*$ of $\det M$: on a complement of the kernel $M(s_*)$ is invertible, so near $s_*$ the determinant is a factor without zero times the determinant of the Schur complement on the kernel, $(s-s_*)M'(s_*)+O((s-s_*)^2)$, and the order is the dimension of the kernel. So exactly two light covectors, counted with multiplicity, lie on the line for $s>0$, and in the same way two for $s<0$. The first one on each side is on $\partial N_+$. The polynomial $\det M(s)$ has degree at most four, because the entry at $a=k$ is constant, the mixed entries are linear and the others quadratic; so these are all its zeros, and they depend continuously on $k$.
+
+Now let no light covector vanish on the motion $u'$. We show $u'\in U$. Fix $u\in U_+$; we may assume that $u'$ is not a multiple of $u$. Suppose first that $n(u')=0$ for some $n\in N_+$, and choose $0\ne k\in\operatorname{ann}u\cap\operatorname{ann}u'$. The line $n+sk$ lies in $\operatorname{ann}u'$ and contains light covectors, a contradiction. So $n(u')\ne0$ on $N_+$, and after a change of sign $n(u')>0$ for all $n\in N_+$. Fix $n$ with $n(u)=1$, and let $k$ run through a sphere around $0$ in $\operatorname{ann}u$. The first and the second light covectors with $s>0$ on the lines $n+sk$ form two connected sets, by continuity. Together they are, up to positive factors, all light covectors that are positive on $u$. As $u'$ has no zero on them and is positive at those with $k(u')\geq0$, it is positive on all of them. If $u'\notin U_+$, the segment from $u$ to $u'$ would leave $U_+$ at a point annihilated by a light covector; but a light covector has the same sign at both ends of the segment, so it has no zero on it.
+
+(iii) (a)$\Rightarrow$(b). Let $k'$ be light. By (ii) it has no zero on $U_+$, and up to a sign it is positive there. So $k'\in U_+^*$, which is $\overline{N_+}$ by (a), and $k'\in\partial N_+$. Scale $k'(u)=1$; then $k'$ lies on a line as above. Both light covectors with $s>0$ on this line are on $\partial N_+$, which the half-line meets once. So they coincide, and the kernel has dimension two.
+
+(b)$\Rightarrow$(c). Let $\Delta(k)$ be the determinant of $a\mapsto G((n+k)\wedge a)$ on $\operatorname{ann}u$, a polynomial in $k\in\operatorname{ann}u$, positive at $k=0$. On a line $k=sk_1$ its degree in $s$ is at most four. By (b) it has two double zeros $s_-<0<s_+$ there, so $\Delta(sk_1)=C(s-s_-)^2(s-s_+)^2$ with $C>0$. Near $k=0$ the square root of $\Delta$ is analytic, and on every line through $0$ it is a polynomial of degree two; so its homogeneous parts of degree three and more vanish, and it is a quadratic polynomial $\rho(k)$, whose quadratic part is negative definite. The covectors $n+k$ in $N_+$ are those with $\rho(k)>0$ in the component of $0$, an ellipsoid. So $N_+$ is the cone of future timelike covectors of a Lorentzian metric $g$, unique up to a factor, and the light covectors, being the double zeros, are null for $g$. By (i), $U_+\subseteq\inn N_+^*$, the open future cone of $g$. A point of $\partial U_+\setminus0$ is annihilated by a null covector, by (ii), and no timelike vector is. So $U_+$ is open and closed in the future cone, hence equal to it. Every inertial observer of $g$ therefore sees positive energy, and \cref{thm:pos}, applied to $g$, gives (c), with $x_r>0$.
+
+(c)$\Rightarrow$(a). The axion term is $F\wedge F$ up to a factor and vanishes on $n\wedge M^*$ and on $\Lambda^2(\operatorname{ann}u)$. For Maxwell's law of $g$, $N$ and $U$ are the timelike covectors and vectors.
+\end{proof}
+\checks{cf-14, cf-15, cf-16, cf-18, new-8; independent code: cf-20, cf-21}
+
+So a law with one positive observer creates its own causal order: a future cone of motions, a cone of spaces, and a sign that separates past and future. But positivity for one observer does \emph{not} remove birefringence. For that the two cones have to fit together, and in general there is a gap.
+
+\begin{corollary}[The gap]\label{cor:gap}
+Let light have positive weights \eqref{eq:weights} and $r^2=\min(x_1/x_2,x_2/x_1)$. Along the third axis the motions in $U_+$ have speeds $v<r$, while $\inn N_+^*$ reaches the speeds $v<1/r$. The motions with $r\le v<1/r$, faster than the slow light and slower than the fast light, are the gap (\cref{fig:gap}). It is closed on all axes if and only if the weights are equal.
+\end{corollary}
+\begin{proof}
+On the axis the forms split into $2\times2$ blocks: $u=(1,0,0,v)$ gives $x_1-v^2x_2>0$ and $x_2-v^2x_1>0$, and $n=(1,0,0,-s)$ the same conditions on $s$. The reflections of the first and of the second axis preserve the law and $N_+$. Averaging over them moves $n\in N_+$ into the plane of time and the third axis, without changing $n(u)$ for $u$ in that plane. So $u$ is in $\inn N_+^*$ if and only if $1-sv>0$ for all $|s|\leq r$.
+\end{proof}
+\checks{cf-16}
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=1.0,>={Stealth[length=2mm]}]
+\begin{scope}
+\fill[black!7] (0,0)--(-3.0,2.0)--(3.0,2.0)--cycle;
+\fill[black!22] (0,0)--(-1.33,2.0)--(1.33,2.0)--cycle;
+\draw[thick] (0,0)--(1.33,2.0) (0,0)--(-1.33,2.0);
+\draw[thick] (0,0)--(3.0,2.0) (0,0)--(-3.0,2.0);
+\draw[thick,dashed] (0,0)--(2.0,2.0) (0,0)--(-2.0,2.0);
+\draw[->] (0,0)--(0,2.5) node[above] {time};
+\draw[->] (-3.2,0)--(3.4,0) node[below left] {third axis};
+\node at (0.42,1.55) {$U_+$};
+\node[font=\small,rotate=0] at (1.33,2.2) {slow light};
+\node[font=\small] at (3.25,2.2) {fast light};
+\node[font=\small] at (-2.0,2.2) {matter};
+\end{scope}
+\end{tikzpicture}
+\caption{Motions along one axis for unequal weights. Dark: the cone $U_+$, slower than all light. Light grey: the gap, inside the dual $N_+^*$ of the cone of spaces. Dashed: the cone of a charged field of matter with a limit speed between the two. Its fastest charges overtake the slow light and radiate, and the fast light can decay into pairs. \Cref{thm:order} shows that only the closed gap avoids both.}\label{fig:gap}
+\end{figure}
+
+\subsection{The principle of relativity without a metric}
+What replaces the given observers? One can demand that the gap is closed, but this is the absence of birefringence in other words. A better condition is the principle of relativity itself, stated without a metric: \emph{no motion is special}.
+
+\begin{theorem}[Relativity principle]\label{thm:rel}
+Let a law $L=G(F)$ have at least one positive pair $(n_0,u_0)$. Suppose that its symmetries, the linear maps of $M$ that preserve $G$ up to a factor, can carry every motion in $U_+$ to every other. Then $G$ is Maxwell's law of a Lorentzian metric, up to a positive factor and an axion term.
+\end{theorem}
+\begin{proof}
+\emph{The group.} The symmetries form a real algebraic group $\Sigma$, which contains the dilations. The factor is always positive: if a symmetry changed $G$ into a negative multiple, it would carry $u\in U$ to a $u'$ with $G>0$ on $\Lambda^2(\operatorname{ann}u')\setminus0$; but this space meets $\Lambda^2(\operatorname{ann}u)$, where $G<0$, because $\operatorname{ann}u\cap\operatorname{ann}u'$ has dimension at least two. So $\Sigma$ preserves $U$, and a subgroup of index at most two preserves $U_+$. It has finitely many components and is transitive on $U_+$, so the orbits of the identity component $\Sigma_0$ are open, and since $U_+$ is connected there is only one. By the decompositions of Levi--Mostow and Iwasawa $\Sigma_0=TK$, where $K$ is maximal compact and $T$ is closed, connected and solvable and all eigenvalues of its elements are positive. By Lie's theorem $T$ is triangular in a suitable basis of $M$, and it has no compact subgroup except $1$. $K$ fixes a point of $U_+$, the average of an orbit, so $T$ is transitive on $U_+$. By \cref{thm:cones} $U_+$ is open, convex and pointed, so the stabiliser of a point in the automorphism group of $U_+$ is compact and meets $T$ only in $1$. So $T$ is simply transitive, and $\dim T=4$.
+
+The cone $U_+$ is therefore homogeneous. In four dimensions the homogeneous cones are, up to linear maps, the quadrant cone $\R_+^4$, the product of $\R_+$ with the three-dimensional Lorentz cone, and the four-dimensional Lorentz cone \cite{Vinberg,VOCH,Herrington}. This list is all that we take from outside.
+
+\emph{First two cases.} Here $M=V_1\oplus V_2$ with $\dim V_1=1$, and $T$ contains the independent dilations of $V_1$ and $V_2$. For the quadrant cone the identity component of the automorphism group consists of the positive diagonal matrices and has dimension four, so it is $T$. For the product it is $\R_+\times\R_+\times SO_0(1,2)$. The image of $T$ in the simple group $SO_0(1,2)$ is solvable, so its dimension is at most two, and the kernel, which lies in $\R_+\times\R_+$, has dimension two. Let $\theta$ span $\operatorname{ann}V_2$, so that $\Lambda^2M^*=(\theta\wedge M^*)\oplus\Lambda^2(\operatorname{ann}V_1)$. Under the dilation of $V_1$ the three blocks of $G$ have the weights $2$, $1$, $0$, and only one can be present. If it is not the last, $G$ vanishes on $\Lambda^2(\operatorname{ann}V_1)$, which meets $\Lambda^2(\operatorname{ann}u)$ for every $u$, against $U\neq\emptyset$. If it is the last, $G$ vanishes on $\theta\wedge n$, against $N\ne\emptyset$.
+
+\emph{Lorentz cone.} Now $U_+$ is the future cone of a Lorentzian metric $g$, and $T\subset\R_+\times SO_0(1,3)$. Let $T'$ be the image of $T$ in $SO_0(1,3)$. Its dimension is at least three, its elements have positive eigenvalues, and in the basis above it is triangular, so it has a common eigenvector $v$. If $v$ were timelike, $T'$ would lie in the compact group $SO(3)$ and would be $1$. If $v$ were spacelike, $T'$ would be a solvable group in the stabiliser of its line, whose identity component is $SO_0(1,2)$, and would have dimension at most two. So $v$ is null. The stabiliser of a null line in $SO_0(1,3)$ consists of a rotation, a boost and two null rotations, and the positive eigenvalues exclude the rotation. Counting dimensions, $T'$ is the group of the boost and the two null rotations, and $T$ consists of this group and the dilations. $G$ is invariant under the null rotations, which are commutators in $T$, and is an eigenvector of the boost. By \cref{lem:lag} the laws consist of $x$ (two scalars), of the traceless symmetric part of $X$ (ten components, irreducible) and of $K$ (nine components, irreducible). The laws invariant under the null rotations are the two scalars, of boost weight $0$, and the highest weight vectors $\re(\kappa(\boldsymbol\nu\cdot\bF)^2)$ and $|\boldsymbol\nu\cdot\bF|^2$ with a null $\boldsymbol\nu$, of boost weight $2$. A law of weight $2$ depends on the one complex number $\boldsymbol\nu\cdot\bF$, so it has rank at most two and cannot be positive on the three-dimensional $n\wedge M^*$. So $G$ is a combination of the scalars, which are Maxwell's law and the axion term.
+\end{proof}
+\checks{cf-19; independent code: cf-22}
+No metric, no speed of light and no Lorentz group enter the hypothesis; all three come out. Other groups that could have acted, Galilei's included, are excluded by the law together with one positive observer. That there are few homogeneous cones in four dimensions is known \cite{Vinberg,VOCH,Herrington}, and the axiomatic study of relativity through cones is old \cite{Guts}; that the law of light follows with the cone we have not found stated.
+
+\begin{remark}[Which direction is time]\label{rem:axis}
+For real weights \eqref{eq:weights} of any sign, a positive pair exists if and only if $x_1x_2x_3>0$, and then exactly one coordinate direction is the time: the zeroth for $(+,+,+)$, and the $i$th space axis when only $x_i$ is positive. Indeed, on the coordinate spaces $n\wedge M^*$ the form $G$ has the signs $(x_1,x_2,x_3)$, $(x_1,-x_2,-x_3)$ and permutations. If the product is negative, the same argument applies to $-G$, which is then positive on some $n_0\wedge M^*$; every other $n\wedge M^*$ contains $n\wedge n_0$, where $G<0$, so $N$ is empty. So for light, too, positivity chooses the direction of time, here among the four directions of $M$.
+\end{remark}
+\checks{cf-17}
+
+\subsection{How many observers are needed}\label{sec:four}
+\Cref{thm:pos} asks every inertial observer of $h$. Fast observers in a few directions are enough. A direction is a point $\mathbf d$ of the unit sphere.
+
+\begin{proposition}[Four directions]\label{prop:four}
+Let a local linear law of light, with all $36$ coefficients, and a set $D$ of directions be given.
+\begin{enumerate}
+\item Let $D$ contain four directions that do not lie on one circle of the sphere. If for each of them there are observers who move along it with speeds arbitrarily close to $1$ and find $w\ge0$ for all fields, the law is \eqref{eq:max}.
+\item If $D$ lies on one circle, there are laws other than \eqref{eq:max} for which all observers that move along directions of $D$, at any speed, find $w>0$ for all $F\ne0$.
+\end{enumerate}
+\end{proposition}
+So four directions in general position are enough. Three never are, because any three lie on a circle. The reason is geometric. A direction $\mathbf d$ belongs to the light-like vector $k=(1,\mathbf d)$, and the vectors $k$ of four directions span $M$ exactly if the directions do not lie on one circle.
+\begin{proof}
+(i) \emph{One direction.} Two null lines of $\C^3$ are orthogonal to $\mathbf d$, spanned by a vector $\mu$ and by $\bar\mu$. We name them so that the boost $O$ along $\mathbf d$ with rapidity $\zeta$ has the eigenvectors $\mathbf d,\mu,\bar\mu$ with the eigenvalues $1,e^{-\zeta},e^\zeta$. Expand $X$ and $K$ in products of these vectors. By \eqref{eq:trafo} the terms that grow with $\zeta$ are those of $X$ along $\bar\mu\bar\mu\T$, like $e^{2\zeta}$, and along $\bar\mu\mathbf d\T$, $\mathbf d\bar\mu\T$, like $e^\zeta$, and those of $K$ along $\mu\bar\mu\T$, like $e^{2\zeta}$, and along $\mu\mathbf d\T$, $\mathbf d\bar\mu\T$, like $e^\zeta$. In the independent coordinates $p=\mu\cdot\bF$, $q=\bar\mu\cdot\bF$, $r=\mathbf d\cdot\bF$ of the field their part of $2w$ is
+\[
+e^{2\zeta}\re(a\,\bar pq+b\,pq)+e^\zeta\re(a_1\bar pr+a_2\bar rq+b_1pr+b_2rq)
+\]
+with constants $a,\dots,b_2$. Divide $2w\ge0$ by $e^{2\zeta}$ and let $\zeta\to\infty$: the first bracket is nonnegative. It changes its sign with $q$, so it vanishes, and $a=b=0$. Then divide by $e^\zeta$: the second bracket changes its sign with $r$, so it vanishes too. All growing terms are absent. This means
+\begin{equation*}\tag{$*$}
+\mu\T X\mu=\mu\T X\mathbf d=\mathbf d\T X\mu=0,\qquad \bar\mu\T K\mu=\bar\mu\T K\mathbf d=\mathbf d\T K\mu=0,
+\end{equation*}
+twelve real conditions.
+
+\emph{Several directions, $X$.} A vector orthogonal to $\mu$ and $\mathbf d$ is a multiple of $\mu$, so $X\mu=\lambda\mu$ and $X\T\mu=\lambda'\mu$ with complex numbers $\lambda,\lambda'$. Let $\mu_1,\mu_2,\mu_3$ belong to three different directions and $g_{ij}=\mu_i\cdot\mu_j$. Orthogonal null vectors of $\C^3$ are proportional, so $g_{ij}\ne0$ for $i\ne j$, and the three vectors form a basis, since their Gram determinant is $2g_{12}g_{23}g_{31}$. From $\lambda_jg_{ij}=\mu_i\T X\mu_j=\lambda'_ig_{ij}$ we get $\lambda_j=\lambda'_i$ for $i\neq j$. So all these numbers are equal, and $X=x1$.
+
+\emph{Several directions, $K$.} If $(*)$ holds for $K$, it holds for $K^\dagger$, hence for the Hermitian matrices $K_1,K_2$ in $K=K_1+iK_2$. To every Hermitian matrix belongs exactly one real symmetric tensor $S$ on $M$ of trace zero:
+\begin{equation*}\tag{$**$}
+K_{jk}=S_{00}\delta_{jk}-S_{jk}+i\,\eps_{ijk}S_{0i},\qquad \bF^\dagger K\bF=S_{ab}\Theta^{ab},
+\end{equation*}
+where $\Theta$ is the energy--momentum tensor of the field $\bF$ in Maxwell's vacuum. With $\mathbf d=\mathbf e_3$ and $\mu=(1,-i,0)$ one finds $\bar\mu\T K\mu=S(k,k)$ and $\mathbf d\T K\mu=-S(k,\mu)$. So $(*)$ says that $S(k,\cdot)$ vanishes on $k$, $\re\mu$ and $\im\mu$, that is, on all vectors orthogonal to $k$. In other words, $k$ is an eigenvector of $S$. Two light-like vectors that are not parallel are not orthogonal, so they have the same eigenvalue, and on the span of all the vectors $k$ that occur $S$ is a multiple of the metric. This span is smaller than $M$ exactly if all these directions satisfy one equation $a_0-\mathbf a\cdot\mathbf d=0$ with $(a_0,\mathbf a)\ne0$. This is a plane, and it cuts the sphere in a circle. So for four directions that do not lie on one circle $S$ is a multiple of $h$ and has trace zero. Hence $S=0$ for both $K_1$ and $K_2$, and $K=0$. With $X=x1$, $w\ge0$ gives $x_r\ge0$.
+
+(ii) Let $D$ lie on the circle $\bn\cdot\mathbf d=s$ with a real unit vector $\bn$ and $|s|<1$. The vector $a=(a_0,\mathbf a)=(s,\bn)/\sqrt{1-s^2}$ has the square $h(a,a)=-1$ and is orthogonal to $k=(1,\mathbf d)$ for all $\mathbf d\in D$. Take Maxwell's law of the metric $g$ with
+\[
+g^{\mu\nu}=h^{\mu\nu}-c\,a^\mu a^\nu,\qquad g_{\mu\nu}=h_{\mu\nu}+\frac c{1+c}\,a_\mu a_\nu,\qquad c>0 .
+\]
+It is not of the form \eqref{eq:max}. An observer of $h$ with the velocity $u$ has the space $h(u,\cdot)$. By \cref{thm:cones} this observer finds $w>0$ for all $F\ne0$ exactly if both are timelike for $g$. The vector $u$ always is, since $g(u,u)=1+\frac c{1+c}h(a,u)^2$. The covector is if $1-c\,h(a,u)^2>0$. For a motion along $\mathbf d\in D$ with rapidity $\zeta\ge0$ we have $h(a,u)=a_0\cosh\zeta-\mathbf a\cdot\mathbf d\,\sinh\zeta=a_0e^{-\zeta}$. So if $ca_0^2<1$, all these observers find $w>0$.
+\end{proof}
+The light cone of the metric $g$ in (ii) touches that of $h$ along the vectors $k$ of the circle and along no others, because $g(k,k)=\frac c{1+c}h(a,k)^2$ if $h(k,k)=0$. For observers whose directions lie on the circle, the sign of the energy does not distinguish the two metrics if $ca_0^2<1$. Along every other direction $h(a,u)^2$ grows without a bound, and fast observers find negative energies.
+
+In the algebraic classification of tensors \cite{Milson} a light-like direction with $(*)$ is called aligned; here all components of positive boost weight vanish. For the trace-free symmetric part of $X$, which has the symmetries of Weyl's tensor, $(*)$ is the condition for a repeated principal null direction, and such a tensor has at most two of them unless it is zero.
+\checks{new-12}
+The proof uses observers whose speed only approaches that of light. If one evaluates the limit only for a field that is kept fixed in the laboratory, which gives the density on null hypersurfaces, a direction yields eight conditions instead of twelve. Then at least five directions are needed for the $34$ independent conditions, and $\pm\mathbf e_1$, $\pm\mathbf e_2$, $\mathbf e_3$ are enough (new-12).
+\section{Light and matter: one causal order}\label{sec:order}
+Charged matter and light live on the same four directions $M$. We now ask when two independent laws, one for each, can be coupled without destroying the vacuum. This replaces the given observers and also the principle of relativity by the stability of the coupled system.
+
+\subsection{The cones of matter}
+Let $\psi:M\to\C^m$ obey a first-order linear law with Hermitian matrices $A(n)$, and let $N_D=\{n:A(n)>0\}$. This is an open convex cone. (A law with $N_D\ne\emptyset$ is symmetric hyperbolic.) The energy of such a field has no sign before quantisation; what must be positive is the density. The motions of the matter are those of its currents.
+
+\begin{proposition}[Matter has no gap]\label{prop:dual}
+Let $N_D\ne\emptyset$. Then the closed convex cone generated by all currents $j^\mu=\psi^*A^\mu\psi$ is $N_D^*$. It has interior points if and only if $n\mapsto A(n)$ is injective.
+\end{proposition}
+\begin{proof}
+$A(n)\ge0$ means $n(j)\ge0$ for all currents. Since $N_D\ne\emptyset$, the covectors with $A(n)\ge0$ form the closure of $N_D$, so $\overline{N_D}$ is the dual of the set of currents. Taking duals once more gives the first claim. $N_D^*$ has empty interior if and only if $\overline{N_D}$ contains some $n\neq0$ together with $-n$, that is, $A(n)=0$.
+\end{proof}
+\checks{cc-5}
+So for matter the cone of motions, $U_D:=\inn N_D^*$, is fixed by the cone of spaces. For light the two are independent, and this is what allows a gap. For a Dirac field with metric $g_D$, $N_D$ and $U_D$ are the future cones of $g_D$. For a field with two components, $m=2$ and $A$ injective, a metric follows from positivity alone: $\det A(n)$ is a quadratic form of signature $(1,3)$, and $N_D$ is its future cone. This is well known as a way in which a metric emerges \cite{NielsenRugh,VZ} (cc-6). With more components the cone of matter need not be round: $A(n)=\diag(n_1,n_2,n_3,n_4)$ has the quadrant cone, and symmetries carry every motion to every other. So the principle of relativity alone does not give a metric to matter, as it does to light in \cref{thm:rel} (cc-7).
+
+\subsection{The common condition}
+Let matter have a law with $N_D\neq\emptyset$ and $A$ injective, and light a law $L=G(F)$ with a Lagrangian and with positive energy for \emph{at least one} observer, so that it has the cones of \cref{thm:cones}. We do not assume that the two agree on what is a space or on the direction of time.
+
+\begin{theorem}[One causal order]\label{thm:order}
+Suppose that
+\begin{enumerate}
+\item[(S1)] no light covector vanishes on a motion in $U_D$;
+\item[(S2)] no light covector lies in $N_D$.
+\end{enumerate}
+Then, with the sign of the cones of light chosen suitably, $N_D=N_+$ and $U_D=U_+$. There is a Lorentzian metric $g$, unique up to a factor, with these cones, and $G$ is Maxwell's law of $g$ with a positive factor, plus an axion term. If the matter is a Dirac or Weyl field with metric $g_D$, then $g$ is a multiple of $g_D$. Conversely, (S1) and (S2) hold if light obeys Maxwell's law of the metric of the matter.
+\end{theorem}
+\begin{proof}
+By (S1) and \cref{thm:cones}(ii) $U_D$ lies in $U=U_+\cup(-U_+)$. It is connected, so it lies in one of the two cones, and we choose the sign so that $U_D\subseteq U_+$. By \cref{thm:cones}(i) $U_+\subseteq\inn N_+^*$. Taking duals in $U_D\subseteq\inn N_+^*$ gives $\overline{N_+}\subseteq\overline{N_D}$, and since both cones are open and convex, $N_+\subseteq N_D$. The nonzero points of $\partial N_+$ are light. By (S2) the connected set $N_D$ does not meet $\partial N_+\setminus0$, and it does not contain $0$; as it contains $N_+$, it is equal to $N_+$. Therefore
+\begin{equation}\label{eq:sandwich}
+U_D\ \subseteq\ U_+\ \subseteq\ \inn N_+^*\ =\ \inn N_D^*\ =\ U_D ,
+\end{equation}
+and all are equal. $U_+=\inn N_+^*$ is condition (a) of \cref{thm:cones}(iii), which gives $g$ and the form of $G$. For a Dirac or Weyl field $N_D$ is the future cone of $g_D$, and a metric is determined by its cone up to a factor. Conversely, a null covector does not vanish on a timelike vector and is not timelike.
+\end{proof}
+\checks{cc-9, new-9}
+The middle inclusion in \eqref{eq:sandwich} is where the gap of a birefringent law sits. The proof closes it from both sides: matter must be slower than the slow light and at least as fast as the fast light. That light and matter have the same direction of time is a result, not an assumption. Which of the two directions is called the future remains a convention.
+
+\begin{proposition}[What the conditions mean]\label{prop:kin}
+Let the matter be a Dirac field with metric $g_D$ and mass $m>0$. Choose the sign of the cones of light so that $U_D\cap U_+\ne\emptyset$, if this is possible, and let $k$ denote light covectors of positive energy, $k>0$ on $U_+$.
+\begin{enumerate}
+\item (S1) holds if and only if no charge radiates in empty space. If $U_D\cap U_+\neq\emptyset$, a charge with motion $u\in U_D$ can emit a single quantum $\lambda k$, $\lambda>0$, if and only if $u\notin\overline{U_+}$.
+\item Let $U_D\cap U_+\ne\emptyset$. A quantum $\lambda k$ can decay into a particle and an antiparticle for some $\lambda>0$ if and only if $k\in N_D$. So (S2) holds if and only if no light decays into matter.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Write $\langle\cdot,\cdot\rangle$ for $g_D^{-1}$ and let $p$, $\langle p,p\rangle=m^2$, be the momentum of the charge, so that $\langle p,k\rangle$ is a positive multiple of $k(u)$. The momentum $p'=p-\lambda k$ has mass $m$ if and only if $\lambda\langle k,k\rangle=2\langle p,k\rangle$.
+
+(i) \emph{If $k(u)<0$ and $k$ is spacelike for $g_D$, the charge radiates.} Indeed $\lambda>0$, and $\langle p,p'\rangle=m^2-\lambda\langle p,k\rangle>0$, so $p'$ is a particle. Now let (S1) fail, so that a light covector $k$ vanishes on some $u\in U_D$. Then $k$ is spacelike, because no causal covector vanishes on a timelike vector. Chosen positive on $U_+$, it is negative on motions in $U_D$ near $u$, and these radiate. If (S1) holds, $U_D$ lies in $U_+$ by the proof of \cref{thm:order} and the choice of the sign. So the rest follows from the second sentence.
+
+Let $u\in\overline{U_+}$; then $k(u)\ge0$. If $\langle k,k\rangle\le0$, there is no $\lambda>0$ unless $\langle p,k\rangle=0=\langle k,k\rangle$, which is impossible for $k\ne0$. If $\langle k,k\rangle>0$, then $\langle p,p'\rangle=m^2-2\langle p,k\rangle^2/\langle k,k\rangle\le-m^2$, so $p'$ has negative energy and is not a particle. Let $u\notin\overline{U_+}$ and $u_0\in U_+\cap U_D$. The segment from $u_0$ to $u$ leaves $U_+$ at a point annihilated by a light covector $k$, chosen positive on $U_+$. This point is a motion in $U_D$, so $k$ is spacelike, and $k(u_0)>0$ gives $k(u)<0$. So the charge radiates.
+
+(ii) The sum of two future timelike covectors is future timelike. Conversely, for $k\in N_D$ take both momenta equal to $\lambda k/2$ with $\lambda^2\langle k,k\rangle=4m^2$. Light covectors in $N_D$ have positive energy, because they are positive on $U_D$ and have no zero on $U_+$.
+\end{proof}
+\checks{cc-8, new-15}
+The first process is vacuum Cherenkov radiation, the second photon decay. The statement concerns kinematics; it says nothing about rates, and each process has an energy threshold that grows as the cones approach each other.
+
+\begin{corollary}[Weights]\label{cor:clock}
+Let light have positive weights \eqref{eq:weights}, coupled to charges whose metric is diagonal in the same axes with limit speed $c_D$ along the third one, and let $r^2=\min(x_1/x_2,x_2/x_1)$. On this axis there is no radiation if and only if $c_D\le r$, and no decay if and only if $c_D\ge1/r$. So unequal weights are unstable in the presence of any charged matter, whatever its metric.
+\end{corollary}
+\begin{proof}
+By \cref{cor:gap} $u=(1,0,0,v)$ is in $U_+$ if and only if $v<r$. The light covector of the fast mode is $(1,0,0,-r)$; it is in $N_D$ if and only if $r\,c_D<1$. Both conditions together give $r=1$ on every axis. The last statement is \cref{thm:order}.
+\end{proof}
+\checks{cc-10}
+
+\begin{corollary}[All charged species]\label{cor:univ}
+If several charged fields are coupled to the same light, and (S1) and (S2) hold for each, all of them have the same metric up to a factor.
+\end{corollary}
+
+\subsection{Compared with quantum field theory}
+That stability and causality together force the relativistic cone is known in quantum field theory in a deeper form. Borchers and Buchholz \cite{BorchersBuchholz}, and Bros and Epstein \cite{BrosEpstein} in an elementary presentation, prove: if a field commutes at spacelike distances and its energy is positive in all Lorentz frames, then the dispersion laws of all its stable particles are Lorentz invariant. There the light cone of the observers is given, the fields are quantised, and the conclusion concerns the energy--momentum spectrum. In \cref{thm:order} the reference is the cone of the matter, the fields are classical and linear, and the conclusion is the whole law of light, including its polarisations; the proof uses nothing beyond convex cones. We regard the agreement of the cones as known in substance, and the theorem as its elementary classical counterpart for the general linear law.
+
+For isotropic laws the statement is also known from tests of Lorentz invariance: Coleman and Glashow \cite{CG} introduced the two processes, and Hohensee, Lehnert, Phillips and Walsworth \cite{Hohensee} use both to bound the difference of the two limit speeds from two sides. R\"atzel, Rivera and Schuller \cite{RRS} derive a stability cone from the dispersion relation of light alone, with matter that obeys the same relation. Drummond \cite{Drummond} studies electrons and light with different metrics and finds that loops of the electron then generate a birefringent part of light in general.
+
+\subsection{Positive energy is a triple exactly when the weights are equal}
+The density of matter lives on triples of the arena (\cref{thm:triple}). The energy of light is an object of the same kind, on the other reading of the same space: $\Lambda^2M^*$ with the wedge product is again $\R^{3,3}$, with $\eta(F,F)=-\bE\cdot\bB$, and a positive definite triple $T$ with orthonormal basis $v_i$ is the same as the positive form $H_T=2\sum_iv_i^\flat\otimes v_i^\flat-\eta$, which satisfies $(\eta^{-1}H_T)^2=1$.
+\begin{proposition}\label{prop:energy}
+The energy form $\frac12\sum_ix_i(E_i^2+B_i^2)$ of light with positive weights is a multiple of some $H_T$ if and only if $x_1=x_2=x_3$.
+\end{proposition}
+\begin{proof}
+$\eta^{-1}$ exchanges $E_i$ and $B_i$ up to a common factor, so for the energy form $H$ the map $(\eta^{-1}H)^2$ is a multiple of $\diag(x_1^2,x_2^2,x_3^2)$ on each half. A positive form $H$ is a multiple of some $H_T$ if and only if $(\eta^{-1}H)^2$ is a multiple of $1$; then $T$ is the positive eigenspace of $\eta^{-1}H$.
+\end{proof}
+\checks{cc-3, cc-4}
+So a birefringent vacuum has a positive energy, but the energy is not a triple. The positivity of matter and the positivity of light are the same kind of datum on $\R^{3,3}$ precisely when light obeys Maxwell's law.
+\section{Light outside the four directions}\label{sec:outside}
+So far light was confined to the four directions $W$ of matter. We now let it depend on all six coordinates of the arena and ask whether the coupling to such matter makes the rest harmless.
+
+\subsection{Leaves}
+Let $W=\langle e_1;e_4,e_5,e_6\rangle$ with coordinates $x^\mu=(t,\bx)$. The \emph{normal} directions $W^\perp=\langle e_2,e_3\rangle$ are two times, with coordinates $y=(y^1,y^2)$ and indices $a,b$. The law of matter contains no $\partial_a$, so matter at different $y$ is connected only through other fields. We call a fixed value of $y$ a \emph{leaf}. The gauge principle, applied to the derivatives that occur, couples matter to $A_\mu(x,y)$ only:
+\begin{equation}\label{eq:J}
+J^a=0,\qquad \partial_\mu J^\mu(x,y)=0\ \text{ on every leaf.}
+\end{equation}
+For light we take all laws that are quadratic in $F_{MN}=\partial_MA_N-\partial_NA_M$ and invariant under the Lorentz group of $W$ and the rotations of $W^\perp$. Up to a normalisation and an axion term they are
+\begin{equation}\label{eq:fam}
+L=-\tfrac14F_{\mu\nu}F^{\mu\nu}-\tfrac\kappa2\,\delta^{ab}F_{\mu a}F^{\mu}{}_{b}-\tfrac\lambda2\,F_{12}^2-A_\mu J^\mu ,
+\end{equation}
+with indices $\mu$ moved by $\diag(1,-1,-1,-1)$ and $F_{12}=\partial_{y^1}A_{y^2}-\partial_{y^2}A_{y^1}$. Three cases matter:
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}\toprule
+$\kappa=\lambda=1$ & the \emph{arena's law} $-\frac14F_{MN}F^{MN}$ & signature $(3,3)$\\
+$\kappa=-1,\ \lambda=1$ & the \emph{flipped law}: light sees the normal times as spaces & signature $(1,5)$\\
+$\kappa=\lambda=0$ & the \emph{leafwise law}: Maxwell on every leaf & no metric along $y$\\\bottomrule
+\end{tabular}
+\end{center}
+\checks{la-1}
+
+\begin{proposition}[Stable laws]\label{prop:disp}
+Let $\bp\ne0$ be the wave number along $y$, $\bk$ that along $\bx$, and $k_0$ the frequency. For $\kappa\ne0$ the law \eqref{eq:fam} has, up to gauge, four modes: three with $k_0^2=\bk^2-\kappa\,\bp^2$ and one with $k_0^2=\bk^2-(\lambda/\kappa)\,\bp^2$. Hence
+\begin{enumerate}
+\item no mode grows if and only if $\kappa<0,\ \lambda\ge0$, or $\kappa=0$. For $\kappa>0$ modes grow at the rate $\sqrt{\kappa\bp^2-\bk^2}$, which is not bounded;
+\item the energy density is nonnegative for all fields if and only if $\kappa\le0$ and $\lambda\ge0$. For $\kappa>0$ the total energy is unbounded below;
+\item the components $A_a$ have no source and are not felt by matter. If the current and the fields do not depend on $y$, $A_\mu$ obeys Maxwell's equations and the $A_a$ are free. But if the current depends on $y$, then light does: there is no solution with $F_{\mu a}=0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Choose axes with $\bp$ along $y^1$ and the gauge $A_{y^1}=0$. Then $F_{\mu1}=-\partial_{y^1}A_\mu$, so $A_\mu$ obeys Proca's law with the squared mass $-\kappa\bp^2$, three modes. $A_{y^2}$ has the law $-\frac\kappa2\partial_\mu A_{y^2}\partial^\mu A_{y^2}-\frac\lambda2(\partial_{y^1}A_{y^2})^2$, which gives the fourth. This proves (i); for $\kappa=0$ the waves are those of Maxwell on each leaf and $A_{y^2}$ does not propagate. (ii) The energy density is
+\[
+\tfrac12(\bE^2+\bB^2)-\tfrac\kappa2\sum_a\bigl(F_{0a}^2+\textstyle\sum_iF_{ia}^2\bigr)+\tfrac\lambda2F_{12}^2 .
+\]
+For $\kappa>0$ the static fields $A_{y^1}=f(\bx)$ have the energy $-\frac\kappa2\int|\nabla f|^2$ per unit of normal volume. (iii) The first two sentences follow from \eqref{eq:J} and \eqref{eq:fam}. If $F_{\mu a}=0$, the Bianchi identity gives $\partial_aF_{\mu\nu}=0$, and the equation for $A_\nu$ is $\partial^\mu F_{\mu\nu}=J_\nu$, so $\partial_aJ_\nu=0$.
+\end{proof}
+\checks{la-2, la-3}
+So the extra \emph{components} are harmless and the extra \emph{dependence} is not. A current that does not depend on $y$ is a strange kind of matter: every body then exists identically at all values of the two extra times. A particle on one leaf depends on $y$ as strongly as possible.
+
+\subsection{A charge cannot avoid the growth}\label{sec:source}
+That extra times give growing waves is well known. One could still hope that ordinary sources never start them, or that a condition on the initial data removes them. For the wave equation with several times Craig and Weinstein \cite{CW} give such a condition: the data contain only wave numbers outside the growing region. It makes the free problem well posed. With charges present it does not help.
+
+\begin{theorem}[Sources start growing waves]\label{thm:source}
+Let $\kappa>0$ in \eqref{eq:fam}, with any $\lambda$. Let the current be smooth, satisfy \eqref{eq:J}, and vanish outside a bounded region of the six coordinates, and let there be no field before it starts. Then one of the following holds.
+\begin{enumerate}
+\item After the current has ended $F_{\mu\nu}=0$ everywhere: the source has emitted nothing that a charge can feel.
+\item For almost all $(\bk,\bp)$ with $\bk^2<\kappa\bp^2$ the Fourier component of $F_{\mu\nu}$ grows as $e^{\ell t}$ with $\ell=\sqrt{\kappa\bp^2-\bk^2}$.
+\end{enumerate}
+So a source that emits any light that charges can feel starts waves that grow at rates without a bound.
+\end{theorem}
+\begin{proof}
+The equation of $A_\nu$ is $\partial^\mu F_{\mu\nu}+\kappa\,\partial_aF_{a\nu}=J_\nu$. Take its curl in the directions of $W$ and use the Bianchi identity twice. For every $\lambda$ this gives a closed equation for the field that acts on matter:
+\begin{equation}\label{eq:closed}
+(\partial_t^2-\nabla_{\bx}^2+\kappa\nabla_y^2)F_{\mu\nu}=S_{\mu\nu}:=\partial_\mu J_\nu-\partial_\nu J_\mu .
+\end{equation}
+A Fourier component obeys $\ddot F-\ell^2F=S(t;\bk,\bp)$. With $\tilde S(\sigma)=\int e^{-\sigma s}S(s)\,ds$ the solution after the end of the source is
+\begin{equation}\label{eq:ret}
+F(t)=\frac1{2\ell}\Bigl(e^{\ell t}\,\tilde S(\ell)-e^{-\ell t}\,\tilde S(-\ell)\Bigr),\qquad \ell^2=\kappa\bp^2-\bk^2,
+\end{equation}
+and the same with imaginary $\ell$ for $\bk^2>\kappa\bp^2$.
+
+Since the current has compact support, every component of $\tilde S_{\mu\nu}(\sigma;\bk,\bp)$ is an entire function of six complex variables. Suppose that all components vanish at $\sigma=\ell(\bk,\bp)$ for a set of $(\bk,\bp)$ of positive measure in the region $\bk^2<\kappa\bp^2$. They are real analytic there and the region is connected, so they vanish in all of it. The points $(\ell,\bk,\bp)$ are an open piece of the real points of the complex quadric $\sigma^2=\kappa\bp^2-\bk^2$, of full real dimension five. The quadric has rank six, so its smooth part is connected, and a holomorphic function that vanishes on such a piece vanishes on the whole quadric. Hence $\tilde S(\pm\ell)=0$ for all $(\bk,\bp)$, for real and for imaginary $\ell$, and \eqref{eq:ret} is zero. This is (i). Otherwise some component has $\tilde S(\ell)\ne0$ for almost all $(\bk,\bp)$ in the region, which is (ii).
+\end{proof}
+\checks{la-4, la-5, new-6, new-7}
+The theorem treats every Fourier component by itself. Together the growing components need not define a field after any time, however short, because $\ell$ is not bounded; this is the known failure of the initial value problem.
+
+Case (i) is not empty. Let $\chi$ be a smooth function of the six coordinates that vanishes outside a bounded region, and let $A_{x^1}=\partial_{x^2}\chi$, $A_{x^2}=-\partial_{x^1}\chi$, all other components of $A$ being zero. This field solves the equations for the current $J_\nu=(\partial_t^2-\nabla_{\bx}^2+\kappa\nabla_y^2)A_\nu$, which satisfies \eqref{eq:J}, for every $\kappa$ and $\lambda$, and it ends with $\chi$ (new-14). Such currents are exceptional: the transform of their $S_{\mu\nu}$ has to vanish on the whole quadric.
+
+With the arena's metric, $\kappa=\lambda=1$, the source of case (i) has emitted nothing at all, not even in the other components. On the quadric $\tilde S_{\mu\nu}=0$ makes $\tilde J$ a multiple of the wave covector $q$ along $W$; as $q\cdot\tilde J=0$ and $q^2=-\bp^2\ne0$, $\tilde J=0$ there, and with it the source of every component of $F_{MN}$.
+
+\begin{corollary}[No condition on the data]\label{cor:data}
+A condition that excludes growing waves at one time is violated after the next source of case (ii). For a given current and for each $(\bk,\bp)$ with $\bk^2<\kappa\bp^2$ there is one solution that stays bounded for all times,
+\[
+F(t)=-\frac1{2\ell}\int e^{-\ell|t-s|}S(s)\,ds .
+\]
+For a source of case (ii) it is not zero before the source starts: light would have to know the future of the charges.
+\end{corollary}
+\begin{proof}
+The first sentence is \cref{thm:source}. The integral solves the equation and is bounded, and two bounded solutions differ by a bounded solution of $\ddot F=\ell^2F$, which is zero. Before the source starts, the integral is $-e^{\ell t}\tilde S(\ell)/2\ell$, and in case (ii) this is not zero for almost all $(\bk,\bp)$.
+\end{proof}
+\checks{la-6}
+\begin{remark}\label{rem:shake}
+Charges that exist forever are covered by linearity. If a charge is shaken for a while and then returns to its old motion, the difference between its current and that of the undisturbed charge vanishes outside a bounded region, and the theorem applies to the difference of the fields. A charge on a single leaf is also covered, because the transform of a distribution with compact support is entire too. Making the extra times compact does not help such matter. Then $\bp$ is discrete, and the proof applies to every $\bp\ne0$ separately, with the quadric $\sigma^2+\bk^2=\kappa\bp^2$ in the four variables $(\sigma,\bk)$, which is connected too. A current on one leaf has components of the same size at every $\bp$, and $\ell$ is not bounded (compare Part~I, Example~12.3). A current that does not depend on $y$ has only the component $\bp=0$ and excites no growing wave.
+\end{remark}
+
+\subsection{What excludes the arena's law}
+\begin{theorem}[Radiation and decay]\label{thm:stab}
+Let charged particles of mass $m>0$ obey $P^2=m^2$ on $W$, and consider single quanta of \eqref{eq:fam} with $\bp\neq0$ and $F_{\mu\nu}\ne0$.
+\begin{enumerate}
+\item If $\kappa>0$, every moving charge can radiate in empty space, for every wave number $k<2|\mathbf P|$ in its direction of motion and a suitable $\bp$. At a given $\bp$ a charge with momentum $\mathbf P$ can radiate if and only if $|\mathbf P|>\frac12\sqrt\kappa\,|\bp|$. If $\kappa\le0$, no charge can.
+\item If $\kappa<0$, light with $|\kappa|\bp^2>4m^2$ can decay into a particle and an antiparticle. If $\kappa\geq0$, no light can.
+\end{enumerate}
+So neither process occurs, for all $\bp$, if and only if $\kappa=0$.
+\end{theorem}
+\begin{proof}
+The momentum $q$ of the quantum along $W$ has $q^2=-\kappa\bp^2$. The normal momentum $\bp$ has to be conserved, but this forbids nothing: the law of matter does not contain it, so matter takes up any $\bp$ at no cost.
+
+(i) Emission requires $(P-q)^2=m^2$, that is, $2P\cdot q=q^2$. Let $\kappa>0$. For $\bk$ along the motion, with $\alpha=\kappa\bp^2$, this is $f(\alpha)=E\sqrt{k^2-\alpha}-|\mathbf P|k+\frac\alpha2=0$. Here $f(0)=(E-|\mathbf P|)k>0$ and $f(k^2)=k(\frac k2-|\mathbf P|)<0$ for $k<2|\mathbf P|$, so there is a solution with positive frequency. At fixed $\alpha$ the same expression increases with $k$, from $-|\mathbf P|\sqrt\alpha+\frac\alpha2$ at $k=\sqrt\alpha$, where the frequency is zero, to $\infty$, and for other directions of $\bk$ it is larger; so there is a solution with positive frequency if and only if $|\mathbf P|>\frac12\sqrt\alpha$. The final momentum $P-q$ is future directed, since otherwise $q$ would be timelike. Let $\kappa\leq0$. Then $q$ is causal and future directed, so $P\cdot q>0$. For $q^2=0$ this contradicts $2P\cdot q=q^2$. For $q^2>0$ the condition in the rest frame of $P$ is $q^2=2mq_0$, and the final energy $m-q_0$ must be positive. So $q_0<m$ and $q^2=2mq_0>q_0^2\ge q^2$, a contradiction. (ii) Decay requires $q=P+P'$, which is possible if and only if $q^2\ge4m^2$.
+\end{proof}
+\checks{la-7, new-16}
+If the normal times are compact, $\bp$ is discrete and only sufficiently fast charges radiate, but the last statement of the theorem holds as before, since there are fast charges and arbitrarily large $\bp$.
+The two conditions are (S1) and (S2) of \cref{thm:order}, now for light with normal dependence. Without the symmetry assumed in \eqref{eq:fam} they still give: \emph{for every wave of light with $F_{\mu\nu}\neq0$, whatever its dependence on $y$, the part $q$ of its wave covector along $W$ is null for the metric of matter.} For $q$ may not lie in the open cone (S2), and a spacelike $q$ vanishes on some motion of matter (S1). So all light that charges can see moves along the leaves at the limiting speed of matter.
+
+\begin{proposition}[Energy, and what charges cannot feel]\label{prop:shift}
+\begin{enumerate}
+\item Let light propagate on a space $U\supseteq W$ of $\R^{3,3}$ with the law $-\frac14F_{MN}F^{MN}$ of the arena's metric on $U$. If its energy is bounded below, $U=W$.
+\item The law of matter with its coupling is invariant under $A_a\mapsto A_a+\xi_a(x,y)$ for arbitrary functions $\xi_a$. If the law \eqref{eq:fam} of light is required to have the same invariance, then $\kappa=\lambda=0$.
+\item The effective law of light that arises by integrating out the matter field is a sum over the leaves of the four-dimensional effective law of $A_\mu(\cdot,y)$. It contains no $F_{\mu a}$ and no $F_{12}$, to any order in the field.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $W^\perp$ is positive definite. If $U\neq W$, $U$ contains a unit vector of $W^\perp$, and the fields with a single component along it have negative energy as in \cref{prop:disp}(ii), up to a slow cutoff along the normal directions. (ii) $A_a$ does not occur in the law of matter. The shift changes $F_{\mu a}$ by $\partial_\mu\xi_a$ and $F_{12}$ by a curl of $\xi$, which are arbitrary, so neither can occur in $L$. (iii) The operator $\beta\gamma^\mu(\partial_\mu-A_\mu(x,y)Q)+\dots$ contains $y$ only as a parameter. It is a direct sum over the leaves, and the logarithm of its determinant is the sum of the logarithms.
+\end{proof}
+\checks{la-8}
+In (iii) the sum over a continuum of leaves needs a density of leaves, a cutoff that nothing here fixes. The leading term on each leaf is the usual vacuum polarisation, a multiple of $F_{\mu\nu}F^{\mu\nu}$ with the metric of matter. That matter confined to a surface induces a law of light on it is the mechanism of Dvali, Gabadadze and Shifman \cite{DGSh}; there the law in the full space remains, while here there is matter on every leaf.
+
+\subsection{The two laws that remain}\label{sec:options}
+\Cref{tab:options} collects what each requirement leaves of the family \eqref{eq:fam}.
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{6.4cm}L{7.6cm}@{}}\toprule
+requirement & what remains of \eqref{eq:fam}\\\midrule
+no growing waves & $\kappa=0$, or $\kappa<0$ with $\lambda\ge0$\\
+positive energy, any $\kappa$ & $\kappa\leq0$, $\lambda\geq0$\\
+positive energy, with the arena's metric & light on $W$ only\\
+no radiation from a uniformly moving charge & $\kappa\le0$\\
+also no decay of light, for all $\bp$ & $\kappa=0$\\
+what no charge can feel is not physical & $\kappa=\lambda=0$\\
+light arises from loops of matter & $\kappa=\lambda=0$ with the metric of matter\\\bottomrule
+\end{tabular}
+\caption{Each requirement excludes the arena's law $\kappa=\lambda=1$.}\label{tab:options}
+\end{table}
+\paragraph{The leafwise law, $\kappa=0$.} Light and matter live on the same leaves, and different leaves do not know of each other. The coordinate $y$ is a label without observable meaning, so one leaf can be taken as the world. This gives four dimensions without a compact space and without matter that is the same at all $y$. It does not say that the fields have no momentum along $y$, only that this momentum has no effect on a leaf (\cref{sec:limits}).
+
+\paragraph{The flipped law, $\kappa<0$.} Light sees $1+5$ dimensions, matter only $1+3$. The field is stable, the normal components are harmless scalars of positive energy, and a component with $\bp\ne0$ acts like a photon of mass $\sqrt{|\kappa|}\,|\bp|$, with the static potential $e^{-\sqrt{|\kappa|}|\bp|r}/r$. (In the arena's law it is $\cos(\sqrt\kappa\,|\bp|r)/r$.) If the normal directions are not compact, the force between charges on one leaf falls as $1/r^4$ and not as $1/r^2$, against observation; so they must be compact and small. This is the ordinary situation of matter on a brane. The decay in \cref{thm:stab}(ii) is then that of heavy photons, which is no contradiction with experience. So $\kappa<0$ is excluded only if one demands that no light of any normal wave number decays.
+\checks{la-9}
+\paragraph{The second rung.} For $W$ of signature $(1,3)$ in $\R^{6,6}$ the normal space has five times and three spaces. The growth appears as soon as light depends on one of the times with the arena's metric. \Cref{prop:shift}(ii) and (iii) hold unchanged, also for non-abelian fields. Part (i) becomes weaker: light with the arena's metric and positive energy may use $W$ and up to three more spaces. So here too the number of spaces needs more than positivity, as for the electric charge.
+\section{Gravity on the leaves}\label{sec:gravity}
+Gravity cannot be left out: if the graviton needed the extra directions, light on the leaves would not be the whole story. The question is the same as for light. Can gravity follow matter, with a law on every leaf separately?
+
+\subsection{Einstein's law on every leaf}
+Let each leaf have a metric $h_{\mu\nu}(x,y)$ of signature $(1,3)$. The laws of matter on the leaves and of light with $\kappa=\lambda=0$ are sums over the leaves of four-dimensional covariant laws without $\partial_a$. So they are invariant under a \emph{different} change of coordinates on every leaf,
+\begin{equation}\label{eq:leafdiff}
+x^\mu\mapsto x'^\mu(x,y).
+\end{equation}
+
+\begin{theorem}[The symmetry of the leaves selects Einstein's law]\label{thm:leaf}
+Let gravity be described by the metrics $h_{\mu\nu}(x,y)$ alone, with a fixed measure on the set of leaves. Let its law come from a local action that is invariant under \eqref{eq:leafdiff}, for every leaf independently, with field equations that contain at most two derivatives. Then their left side on every leaf is $a(y)\bigl(R_{\mu\nu}-\frac12Rh_{\mu\nu}\bigr)+b(y)h_{\mu\nu}$. Where $a\neq0$ these are Einstein's equations, those of
+\begin{equation}\label{eq:EH}
+S=\int\rho(y)\,d^2y\int d^4x\,\sqrt{|h|}\;\frac{R_4[h]-2\Lambda(y)}{16\pi G(y)} ,
+\end{equation}
+with a cosmological and a gravitational constant that can depend on the leaf. The symmetry fixes neither the sign of $a$ nor any relation between the constants of different leaves.
+\end{theorem}
+\begin{proof}
+Let $\mathcal E^{\mu\nu}$ be the variation of the action with respect to $h_{\mu\nu}$. It is covariant under \eqref{eq:leafdiff}. Fix a leaf $y_0$ and take transformations $x\mapsto x+\xi(x,y)$ with $\xi(x,y_0)=0$. They leave $h$ on this leaf and $\mathcal E^{\mu\nu}(\cdot,y_0)$ unchanged.
+
+First let $\partial_a\xi=0$ on the leaf and $\partial_a\partial_b\xi^\mu=\zeta^\mu_{ab}(x)$. Then $\partial_ah$ and its derivatives along the leaf do not change either, and $\partial_a\partial_bh_{\mu\nu}$ changes by $\nabla_\mu\zeta_{ab\,\nu}+\nabla_\nu\zeta_{ab\,\mu}$. At a given point this can be prescribed arbitrarily, through the first derivatives of $\zeta_{ab}$. So $\mathcal E^{\mu\nu}$ does not depend on $\partial_a\partial_bh$.
+
+Now let $\partial_a\xi^\mu=\zeta_a^\mu(x)$ on the leaf. Then $\partial_ah_{\mu\nu}$ changes by $\nabla_\mu\zeta_{a\nu}+\nabla_\nu\zeta_{a\mu}$. At a given point this and its first derivatives along the leaf can be prescribed arbitrarily, through the first and second derivatives of $\zeta_a$. (For the first derivatives this is the algebra by which the first derivatives of a metric determine its Christoffel symbols and conversely.) So $\mathcal E^{\mu\nu}$ does not depend on $\partial_ah$ or $\partial_\mu\partial_ah$.
+
+What remains is, on each leaf, a symmetric tensor density built from the metric and its first two derivatives, with vanishing divergence because of the invariance. Divided by $\sqrt{|h|}$ it is, in four dimensions, a combination of the Einstein tensor and the metric, by Lovelock's theorem \cite{Lovelock}, with coefficients that depend on the leaf only.
+\end{proof}
+\checks{new-10, new-18}
+This is the counterpart of \cref{prop:shift}(ii) for light: what matter on the leaves cannot feel does not enter the law. The law \eqref{eq:EH} is known. Khoury, Muntz and Padilla \cite{KMP0,KMP} use it for a five-dimensional spacetime divided into leaves along one compact extra \emph{space} direction, with the same symmetry and for another purpose, the cosmological constant.
+
+In the setting of Part~III, a six-dimensional metric with a norm field that marks the four-plane of matter at each point, the law belongs to the actions with two derivatives considered there: if the planes fit together to leaves, $R_4$ is the combination (8.1) of the eight invariants of Proposition~8.9 (lg-1, lg-2). In that form the existence of leaves is preserved: at linear order the mixed components of the metric enter only multiplied by the curvature $F$ of the planes, so their equation is $\partial^\mu F^a{}_{\mu\nu}=0$ without a source, and $F$ stays zero if it is zero at the start. Beyond linear order we have not shown this; in \cref{thm:leaf} the leaves are assumed.
+
+\begin{proposition}[The normal volume]\label{prop:rho}
+Let the volume $\sqrt\sigma$ of the normal directions in $\sqrt\sigma\sqrt{|h|}R_4$ be a field that may vary along the leaf, without a derivative term or a potential of its own, and let matter and light be coupled to $h$ only. Then the law on each leaf is that of Brans and Dicke with $\omega=0$. The ratio of the two gravitational potentials of a static source is $\gamma=\frac12$ instead of $1$.
+\end{proposition}
+\begin{proof}
+The volume multiplies $R_4$ and has no derivative term. In the theory of Brans and Dicke $\gamma=(1+\omega)/(2+\omega)$ \cite{Will}.
+\end{proof}
+\checks{lg-5}
+If the volume also multiplies the law of matter, nothing changes: from Dirac's law it drops out when $\psi$ is rescaled. If it multiplies the law of light, the electric coupling varies with it, and the energy of the electromagnetic field becomes a further source, which we neglect here. The value $\gamma=\frac12$ is that of a massless volume whose effect is not screened. The deflection and delay of light by the Sun exclude it by a wide margin \cite{Will}. So the volume must not depend on $x$, or it must get a large derivative term or a mass. Nothing here derives this additional condition. It is consistent: a function of $y$ alone stays one under all changes of coordinates $x'(x,y)$, $y'(y)$.
+
+\subsection{The arena's metric and the flipped metric}
+\begin{theorem}[Spin 2]\label{thm:spin2}
+Let $T^{\mu\nu}$ be the energy and momentum of matter and light on the leaves, $\partial_\mu T^{\mu\nu}=0$ on each leaf, and let the spin-$2$ part $\chi$ of the linear gravitational field obey
+\[
+(\partial_t^2-\nabla_{\bx}^2+\kappa\nabla_y^2)\,\chi=c\,\Pi\,T,\qquad c\ne0,
+\]
+where $\Pi$ projects on the part that is transverse and traceless with respect to the wave covector along the leaf.
+\begin{enumerate}
+\item If $\kappa>0$, every source of finite extent and duration that emits ordinary gravitational waves starts spin-$2$ waves that grow at unbounded rates.
+\item If $\kappa>0$, moving bodies can radiate gravitational waves in empty space. If $\kappa<0$, waves with $|\kappa|\bp^2>4m^2$ can decay into pairs of mass $m$. Neither happens, for all $\bp$, if and only if $\kappa=0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Take $\kappa=1$ by a change of units of $y$. As in \cref{thm:source} the growing part is proportional to $\tilde T^{\mu\nu}$, contracted with the spin-$2$ projector of the wave covector $q$ along the leaf, at the points of the quadric $\sigma^2=\bp^2-\bk^2$. The projector is a polynomial in $q$ divided by powers of $q^2=-\bp^2$. So the contraction, times a power of $\bp^2$, is an entire function restricted to the quadric. If it vanished on a set of positive measure with $|\bk|<|\bp|$, it would vanish everywhere on the quadric, also at real frequencies. But if ordinary waves are emitted, there is a real null $q_0$ with $\bp=0$ and a transverse traceless polarisation $\eps_0$ with $\eps_{0\mu\nu}\tilde T^{\mu\nu}(q_0)\neq0$. Near $q_0$ on the quadric there are points with $\bp\ne0$ and transverse traceless polarisations close to $\eps_0$, and there the spin-$2$ part does not vanish. (ii) is the kinematics of \cref{thm:stab}, which uses only $q^2=-\kappa\bp^2$.
+\end{proof}
+\checks{lg-7}
+The metric of the arena has $\kappa=1$ (Part~III, Theorem~8.6 with $c_E=0$). So it cannot be the law of gravity, for the same reason as for light, and again two options are left: the leafwise law with $\kappa=0$, and the flipped metric with $\kappa=-1$, in which the two normal times count as spaces (Part~III, Theorem~8.8).
+
+The two differ in what they accept as matter. Matter on the leaves has the current of normal momentum
+\[
+J^\mu{}_a=\re\,\psi^*A^\mu(-i\partial_a)\psi ,\qquad \partial_\mu J^\mu{}_a=\partial_aL=0\ \text{ on every leaf},
+\]
+which is not zero in general when the phase of the field depends on $y$. There is no opposite component: matter transports nothing across the leaves. A metric couples to a symmetric energy--momentum tensor, and $J^\mu{}_a$ has no partner $T_a{}^\mu$. At linear order the equations of the flipped action have a solution only if $J^\mu{}_a=0$ (compare Part~III, Theorem~8.12), unless the tilts of the four-planes get derivative terms of their own, which adds two vector fields. In the leafwise law the equations have a solution for every such current.
+\checks{lg-4, lg-6}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{4.4cm}L{4.7cm}L{4.9cm}@{}}\toprule
+ & leafwise, $\kappa=0$ & flipped, $\kappa=-1$\\\midrule
+growing waves & none & none\\
+extra directions & no size, not observable & compact and small\\
+gravity on one leaf & Einstein's law & Einstein's law with corrections at short distance and extra scalars and vectors\\
+leaves act on each other & no & yes, through gravity\\
+current $J^\mu{}_a$ of matter & allowed & must vanish, or two more vector fields\\
+symmetry \eqref{eq:leafdiff} of matter and light & kept & broken by gravity\\
+what must be added & normal volume constant along each leaf; $G(y)$, $\Lambda(y)$ & size and stability of the normal plane\\\bottomrule
+\end{tabular}
+\caption{The two options for gravity.}\label{tab:gravity}
+\end{table}
+
+\paragraph{How small.} In the flipped case the force between two bodies on one leaf changes its form at distances comparable to the size of the normal plane. The torsion-balance experiment of Lee and others finds no additional force of the strength of gravity with a range above $38.6\,\mu$m \cite{Lee}. So the size must be below a few tens of micrometres. We have not derived a precise number for this geometry.
+
+\paragraph{No interaction between leaves.} The leafwise law describes a continuous family of massless gravitons, one for each leaf, without mutual coupling. For a finite number of massless gravitons Boulanger, Damour, Gualtieri and Henneaux \cite{BDGH} prove that no consistent coupling between them with at most two derivatives exists, free of ghosts; the only possibility is a sum of separate Einstein laws. This agrees with \cref{thm:leaf}. Loops of matter and light on the leaves respect the symmetry \eqref{eq:leafdiff}, if the cutoff does, so they can produce only $\Lambda$, $R_4$ and terms with more derivatives on each leaf.
+
+\paragraph{What this means for the extra times.} In the leafwise version the two extra times are not places where anything happens. They are labels of worlds that do not know of each other. What the arena contributes is its algebra: the Clifford structure, the charge, and the choice of the four directions.
+\section{The chain and its assumptions}\label{sec:chain}
+
+\subsection{Proof of Theorem A}
+\begin{proof}[Proof of Theorem A]
+(i) By \cref{thm:one} $W$ is Lorentzian, and by \cref{thm:charge}(ii),(iii) $W=\ker b=P^\perp$, where $P$ is the definite plane in which the charge turns. If $\eta$ is positive on $P$, the signature of $W$ is $(1,3)$, $P$ consists of two times, and the remaining time is their orthogonal complement in $V^+$, up to the motion that brings $P$ into $V^+$. (ii) By \cref{thm:one}(ii) the spaces of matter are the future cone of $\eta|_W$, so matter has the metric $g_D=\eta|_W$, and $A$ is injective because $\beta$ is invertible. \Cref{thm:order} gives the claim. (iii) Let $q$ be the wave covector along $W$ of a wave of light with $F_{\mu\nu}\ne0$ and normal wave number $\bp\neq0$. By \eqref{eq:closed}, without a source, $q^2=-\kappa\bp^2$, and by \cref{prop:disp} there are such waves for every $\bp$. If $\kappa>0$, $q$ is spacelike for $\eta|_W$ and vanishes on some motion of matter, against (S1). If $\kappa<0$, $q$ is timelike, so $q$ or $-q$ lies in $N_D$, against (S2). Hence $\kappa=0$, and \eqref{eq:fam} is Maxwell's law for $A_\mu(\cdot,y)$ on every leaf; the term with $\lambda$ contains only the components $A_a$, which have no source and are not felt by matter. (iv) is \cref{thm:leaf}. No mass was used.
+\end{proof}
+The assumptions do not contradict each other. The standard example is
+\[
+W=\langle e_1;e_4,e_5,e_6\rangle,\qquad A(n)=e_1\cl n,\qquad M=m\,e_1,\qquad Q=J=e_2e_3,
+\]
+with Maxwell's law for light and Einstein's law for gravity on every leaf. Its waves have $k_0^2=\bk^2+m^2$ (new-9).
+
+\subsection{What each assumption does}
+\Cref{tab:assumptions} takes the assumptions one by one and names, for each, a law that becomes possible without it.
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{4.6cm}L{4.1cm}L{5.4cm}@{}}\toprule
+assumption & what it gives & what is possible without it\\\midrule
+(P) the law of matter uses the Clifford multiplication of the arena & at most three spaces & the flipped law, one time and five spaces (\cref{rem:six})\\
+(P) positive density & one time & laws in all six directions, with states of negative norm (\cref{thm:triple}(i))\\
+(P) $\dim W=4$ & every direction that the charge allows is used & matter in $1+1$ or $1+2$ dimensions\\
+(Q) the charge is a rotation of the arena & the clock is the axis of the charge & still one clock (\cref{thm:one}), but light does not say which\\
+(L) one observer sees positive energy & the cones and the sign of the law of light & Maxwell's law with the opposite sign, or no causal order\\
+(S1) no radiation in empty space & light is not slower than matter & a limit speed of matter above the slowest light\\
+(S2) no decay of light & light is not faster than matter & a limit speed of matter below the fastest light\\
+(S) for all normal wave numbers & light on leaves & the flipped law, with two small compact extra spaces (\cref{sec:options})\\
+gravity is a metric on each leaf, with the symmetry of the leaves & Einstein's law on every leaf & the flipped gravity of Part~III (\cref{tab:gravity})\\\bottomrule
+\end{tabular}
+\caption{The assumptions of Theorem~A one by one.}\label{tab:assumptions}
+\end{table}
+
+\subsection{What is not derived}\label{sec:limits}
+\begin{itemize}
+\item \emph{That momenta along the hidden times vanish.} The laws contain no derivative along these times, but the fields may depend on them. This is taken up at the end of this subsection.
+\item \emph{That all four directions are used.} \Cref{thm:one} gives a maximum. A positive law can also live in $1+1$ or $1+2$ dimensions. That matter uses every direction the charge leaves free is an assumption, $\dim W=4$.
+\item \emph{What is called time.} The case of signature $(3,1)$ is the mirror image of $(1,3)$: exchanging the two triples changes $\eta$ into $-\eta$ and leaves the algebra as it is. We call the direction that occurs once the time.
+\item \emph{Where the clock points.} All directions in the temporal triple are equivalent (\cref{prop:avg}). The clock is fixed relative to the charge, not absolutely, and nothing here singles out $e_1$.
+\item \emph{The electric charge.} The charge in Theorem~A is the rotation $J$. The electric charge of a family of particles needs the second rung, where it leaves one time and four spaces. The fourth is excluded by the weak interaction for laws of the form \eqref{eq:law}, and the charges themselves rest on hypotheses of Part~II.
+\item \emph{Light itself.} That the charge is coupled to a field with a local linear law, and the strength of the coupling, are put in.
+\item \emph{Interactions and quantum theory.} The laws are linear and local and the fields classical. Quanta occur only in the kinematics of \cref{prop:kin,thm:stab}, and loops only in \cref{prop:shift}(iii). The two processes are excluded at \emph{all} energies, which no experiment can test.
+\item \emph{Gravity.} That the volume of the normal directions is constant along each leaf, and the values of $G$ and $\Lambda$, are inputs. Matter as a source of gravity is treated at linear order.
+\item \emph{A new effect.} If the laws are leafwise, the other two times cannot be seen by light, by matter or by gravity. The chain then explains the form of known laws and predicts no deviation from them.
+\end{itemize}
+\paragraph{Laws and states.} Assumption~2.16 of Part~I is a statement about \emph{states}: the temporal part of every momentum is parallel to $\hat n$, so the momenta along the other two times vanish. What follows here is a statement about \emph{laws}: they contain no derivative along these directions. The two are different. If $\psi_0(x)$ solves the law of matter on a leaf, so does $\psi(x,y)=e^{i\bp\cdot y}\psi_0(x)$ for every $\bp$, and nothing sets $\bp$ to zero.
+
+What is derived is the \emph{autonomy} of the leaves. The fields on one leaf determine their own future, and neither the matter nor the light on it depends on another leaf. The normal momentum is a relation between leaves and cannot be seen on one of them. For a field of definite charge $q$ there is even a transformation that changes it: $\psi\mapsto e^{\theta(y)Q}\psi$, with $\theta$ constant on every leaf, is a gauge transformation that leaves $A_\mu$ as it is and changes only the components $A_a$, which nothing feels (\cref{prop:shift}(ii)); it shifts the normal momentum by $q\,\partial_a\theta$. So a uniform normal momentum of a single charged field is a matter of gauge, and of several charged fields only the differences of the $\bp_j/q_j$ are left.
+
+An observer on a leaf therefore finds the world that Assumption~2.16 describes, but the assumption itself is not derived. It needs one more principle: a constraint that sets the normal momenta to zero, or the rule that states which agree on the leaf count as the same state. The choice matters as soon as another field couples to the normal momentum, as the gravity of the flipped metric does. The condition $J^\mu{}_a=0$ that it imposes (\cref{sec:gravity}) is weaker than the assumption, since fields with opposite normal momenta satisfy it together (Part~III, Theorem~8.12).
+
+The second part of the assumption, that the clock is $\hat n$, is reduced to the choice of a charge. Neither part is a consequence of the algebra alone.
+
+\subsection{What experiments say}\label{sec:exp}
+The two processes in (S) have been searched for in cosmic rays. For an isotropic law of light with the speed $c'$, in units of the limit speed of the charges, Duenkel, Niechciol and Risse obtain from the development of air showers, each at $98\,\%$ confidence,
+\[
+-3\times10^{-20}\ <\ c'-1\ <\ 6\times10^{-21} .
+\]
+The lower bound comes from the absence of vacuum Cherenkov radiation of electrons \cite{DNR23}, the upper one from the absence of the decay of photons \cite{DNR21}. (Their parameter is $\approx1-c'$.) These are two separate statements, not one interval at a common confidence level, and they test (S1) and (S2) only up to the energies reached. The two bounds correspond to threshold energies of about $2\times10^{15}$~eV for the electrons and $9\times10^{15}$~eV for the photons (new-11). A splitting of light in a magnetic field, which would mean unequal weights there, is bounded in the laboratory by the PVLAS experiment (\cref{app:weights}). The flipped version of gravity can be tested at short distances (\cref{sec:gravity}).
+
+\subsection{Open questions}
+\begin{enumerate}
+\item Why does matter use all the directions that the charge leaves free, and not fewer?
+\item What removes the momenta along the hidden times, or makes them meaningless, if a field couples to them?
+\item All families of the second rung have one clock because they share the Clifford multiplication (\cref{sec:fourth}). Does anything force them to share it?
+\item Is there any observable difference between the leafwise theory and an ordinary theory in four dimensions, for example through the charges and the families, which still know the arena?
+\item Is there a quantitative form of \cref{thm:order} for general laws: if the two processes are absent only up to some energy, how far apart can the cones of light and matter be?
+\item At the third rung the electric charge of Part~I leaves seven times. Which interaction selects the clock there?
+\item Can the leafwise laws of light and gravity be obtained entirely from loops of matter on the leaves, as \cref{prop:shift}(iii) suggests for light?
+\item Does the mechanism of \cite{KMP0,KMP} for the vacuum energy work for leaves with two extra times?
+\end{enumerate}
+\section{Relation to the literature}\label{sec:lit}
+The literature was searched in December 2026 (arXiv, general scholarly indexes, and the text of the closest papers). Books and older journals were read only in part. ``Not found'' below means that we did not find the statement in this search; it is not a proof of novelty.
+
+\paragraph{How many times.} That more than one time causes difficulties has been argued in several ways: the equations lose their predictive form (Tegmark \cite{Tegmark}); the relevant irreducible unitary representations are infinite dimensional except for the trivial one (van Dam and Ng \cite{vDN}); the Weyl equation singles out $3+1$ dimensions (Nielsen and Rugh \cite{NielsenRugh}); the equations of motion of massless particles with an internal space restrict the signature (Manko\v c Bor\v stnik and Nielsen \cite{MBN}). The link between a definite density on spinors and Lorentzian signature is due to Robinson \cite{Robinson} and Baum \cite{Baum} and, in the form of a theorem on signatures, to Besnard and Bizi \cite{BesnardBizi}. Theories that keep two times are discussed by Foster and M\"uller \cite{FM} and by Chen, Hu and Mao \cite{CHM}. In the two-time physics of Bars \cite{Bars} a gauge symmetry removes one time and which time remains depends on the choice of gauge; here there is no such symmetry, and the charge fixes the time.
+
+\paragraph{Charge and time.} Arcod\'ia and Bellini \cite{AB} add one time to Minkowski space and read the rotation of the two times as the complex structure, with particles and antiparticles as its eigenstates. This is close to $J=e_2e_3$, except that there the rotated plane contains the physical time. That positivity and the charge together fix the space of propagation, \cref{thm:charge}, was not found.
+
+\paragraph{Laws of light without a metric.} The study of general linear laws is due to Hehl, Obukhov and others \cite{HO}. A light cone follows from the absence of birefringence \cite{LH,FB,ItinNB}, or from closure and symmetry \cite{Rubilar}, and its signature from electric--magnetic reciprocity \cite{IH}. Perlick \cite{Perlick} characterises the laws whose evolution equations are symmetric hyperbolic; this is the condition of one positive observer. Fewster, Pfeifer and Siemssen \cite{FPS} write the energy density as an electric and a magnetic form and find the exact critical speed for a uniaxial crystal, from which it already follows that some observer sees negative energy in that case. Colladay and Kosteleck\'y \cite{CK} find a nonnegative energy density for a small violation of Lorentz symmetry; there is no contradiction to \cref{thm:pos}, because the coefficients grow without limit under boosts, as Kosteleck\'y and Lehnert \cite{KL} point out for fermions. R\"atzel, Rivera and Schuller \cite{RRS,RS} require that all observers agree on the sign of the energy, but admit only the observers defined by the law itself; laws with birefringence then survive. \Cref{thm:pos}, which also covers the $15$ skewon coefficients, \cref{prop:four} and \cref{thm:rel} were not found; the conditions that one direction gives in \cref{prop:four} are known from the algebraic classification of tensors \cite{Milson}.
+
+\paragraph{Light and matter.} See the end of \cref{sec:order}: the agreement of the cones is known in quantum field theory \cite{BorchersBuchholz,BrosEpstein} and, for isotropic laws, from tests of Lorentz symmetry \cite{CG,Hohensee}. The classical statement for the general linear law was not found. The law at which \cref{thm:order} arrives, a Lorentzian metric with an axion term, is the general law without birefringence and without a skewon part, as Favaro and Bergamin \cite{FB} have shown; what the theorem adds is the way there, from the absence of two processes.
+
+\paragraph{Extra times seen by light and gravity.} Dvali, Gabadadze and Senjanovi\'c \cite{DGS} study matter confined to one time while gravity sees several, and find tachyonic modes of the graviton and a complex self-energy. Craig and Weinstein \cite{CW} give the condition on the initial data under which the wave equation with several times is well posed. They treat free data. The question here is whether such a condition survives a source that acts later, and \cref{thm:source} says that it does not, except for special sources whose field ends with them; this was not found. Yndur\'ain \cite{Yndurain} derived bounds on the size of extra times from the decay of matter. Two later papers are more optimistic. Erdem and \"Un \cite{EU} find that the worst processes are forbidden if the momentum along the extra times is conserved. For matter on leaves this does not help, since its law does not contain that momentum (proof of \cref{thm:stab}). Quiros \cite{Quiros} argues that for a compact extra time causality is not violated if the energy is counted in both times together. This is another reading of the same modes; for matter with a law in one time they grow.
+
+\paragraph{Gravity.} The law \eqref{eq:EH} for one extra space is due to Khoury, Muntz and Padilla \cite{KMP0,KMP}. Laws that are invariant only under changes of coordinates that keep a foliation have been used since Ho\v rava \cite{Horava}, there with space as the leaves. That the metric and its curvature are the only possibilities in four dimensions is Lovelock's theorem \cite{Lovelock}.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{5.6cm}L{9.0cm}@{}}\toprule
+statement & status\\\midrule
+\cref{thm:one}, positive matter is Lorentzian & known in essence \cite{BesnardBizi,Robinson,Baum}; here for any module, any $\beta$ and any subspace\\
+\cref{thm:triple}, a density needs a triple & proved here; not searched separately outside the framework\\
+\cref{thm:charge}, the charge fixes the clock & proved here; not found\\
+\cref{thm:main}, \cref{tab:charges} & proved here, specific to Part~II\\
+\cref{thm:pos}, positive energy for all observers & proved here for $36$ coefficients; not found; close results in \cite{FPS,CK,KL}\\
+\cref{prop:four}, four directions & proved here; not found; the conditions for one direction are those of \cite{Milson}\\
+\cref{prop:speed} & known for the uniaxial crystal \cite{FPS}\\
+\cref{thm:cones}, cones from the law & (b)$\Leftrightarrow$(c) known \cite{LH,FB,ItinNB}; cones related to those of \cite{RRS,RS}; the form with the energy density is proved here\\
+\cref{thm:rel}, relativity principle & proved here; the list of the homogeneous cones in four dimensions is taken from \cite{Vinberg,VOCH,Herrington}; not found\\
+\cref{thm:order}, one causal order & agreement of the cones known in quantum field theory \cite{BorchersBuchholz,BrosEpstein} and for isotropic laws \cite{CG,Hohensee}, the resulting law as the one without birefringence \cite{FB}; the classical theorem for general laws not found\\
+\cref{prop:energy}, energy as a triple & proved here; not searched separately outside the framework\\
+\cref{thm:source}, sources start growing waves & proved here; related \cite{CW,DGS}; not found\\
+\cref{thm:stab}, radiation and decay & standard kinematics, applied to normal wave numbers\\
+\cref{thm:leaf}, Einstein's law on the leaves & law known \cite{KMP0,KMP}; follows from Lovelock's theorem \cite{Lovelock}\\
+\cref{app:weights} & mostly known, as marked there\\\bottomrule
+\end{tabular}
+\caption{What is known and what is proved here.}\label{tab:status}
+\end{table}
+\section*{Methods}
+\addcontentsline{toc}{section}{Methods}
+\paragraph{Verification.} Every statement with a proof was also tested by computer, by direct numerical or symbolic calculation in an explicit representation, not by repeating the proof. \Cref{app:checks} lists the $87$ checks; all of them pass. A check establishes only the identity or number it states. Where a theorem is quantified over all laws or all fields, the check is a random sample.
+
+\paragraph{Use of AI tools.} This text was developed in dialogue with the AI system Claude (Anthropic). The question, the framework it belongs to and the direction of the work are the author's. Claude proposed formulations and proofs, wrote the programs for the checks, searched the literature and drafted the text, under the author's direction. ChatGPT (OpenAI) was used for review only, to check a draft and to confirm or refute points about which the author had doubts; each comment was verified before it was applied. No AI system is an author. Checking by an AI tool is not peer review; the proofs are given in full so that each statement can be verified without the tools.
+
+\section*{Statements}
+\addcontentsline{toc}{section}{Statements}
+\paragraph{Status.} Preprint. It has not been peer reviewed.
+\paragraph{Supplementary material.} The programs of \cref{app:checks} and their recorded output.
+\paragraph{Funding.} None.
+\paragraph{Data availability.} No data were used apart from the published bounds that are cited. The source of this article and its programs are at \url{https://github.com/driss-bencheikh/The-Spacetime-Electromagnetic-Framework-Articles}. Parts~I to~III of the framework and their verification programs are public: \url{https://github.com/driss-bencheikh/spacetime-electromagnetic-framework}, \url{https://github.com/driss-bencheikh/The-Spacetime-Electromagnetic-Framework-Part-2}, \url{https://github.com/driss-bencheikh/The-Spacetime-Electromagnetic-Framework-Part-III}.
+\paragraph{Conflicts of interest.} None.
+
+\appendix
+\section{The weights as fields}\label{app:weights}
+\Cref{thm:pos,thm:rel} make the three weights of light equal by an inequality. This appendix asks whether equations of motion could do the same. They cannot. It also says what the weights are when they are fields. We put
+\[
+\cS=\tfrac12(\bE^2-\bB^2),\qquad\cP=\bE\cdot\bB,\qquad \bF\cdot\bF=-2\cS+2i\cP .
+\]
+
+\subsection{The weights in every frame}
+Other observers see the diagonal law \eqref{eq:weights} as $X\mapsto OXO\T$. The laws obtained in this way span the real multiples of $1$ and all traceless complex symmetric matrices. We also admit an imaginary multiple of $1$, the axion term, and write
+\begin{equation}\label{eq:split}
+\begin{gathered}
+X=x\,1+Y,\qquad x=x_r+ix_i\in\C,\qquad \tr Y=0,\\
+L=-\tfrac12\re(\bF\T X\bF)=x_r\cS+x_i\cP-\tfrac12\re(\bF\T Y\bF).
+\end{gathered}
+\end{equation}
+$Y$ has ten real components and transforms like a Weyl tensor. Drummond \cite{Drummond} reaches the same object from general linear electrodynamics and classifies the breaking of Lorentz symmetry by its Petrov type. Equal weights means $Y=0$.
+
+\begin{proposition}[Which laws of this kind are metrics]\label{prop:metric}
+Let $X\ne0$ be complex symmetric. $L=-\frac12\re(\bF\T X\bF)$ is a multiple of $F_{\mu\nu}F^{\mu\nu}$ for some nondegenerate metric $g$ if and only if $X^2=\chi^2\,1$ with real $\chi>0$. Then $g$ is Lorentzian, and up to a factor either $g=h$, for $X=\pm\chi\,1$, or $g=-h|_T\oplus h|_{T^\perp}$, for $X=\pm\chi(2\bn\bn\T-1)$ with $\bn\cdot\bn=1$, where $T$ is the timelike plane given by $\bn$: time and one length are exchanged.
+\end{proposition}
+\begin{proof}
+The wedge pairing is $\eta(F,F)=-\cP=-\frac12\im(\bF\cdot\bF)$, so $\re(\bF\T X\bF)=\eta(F,\mathcal JF)$ with $\mathcal J=-2iX$. If the form comes from a metric, $\mathcal J$ is a real multiple of its Hodge star, whose square is $\pm1$; so $X^2=\rho1$ with $\rho$ real, $\rho\ne0$. If $\rho<0$, the star has square $+1$, as for signature $(4,0)$ or $(2,2)$, and its two eigenspaces have dimension three. But $\mathcal J$ is complex linear, so its eigenspaces have even real dimension, a contradiction. If $\rho=\chi^2$, $X/\chi$ is a symmetric involution, hence $\pm1$ or $\pm(2\bn\bn\T-1)$. $SO(3,\C)$ is transitive on the $\bn$ with $\bn\cdot\bn=1$, and for $\bn=(1,0,0)$, $X/\chi=\pm\diag(1,-1,-1)$ belongs to the metric $\diag(-1,1,-1,-1)$.
+\end{proof}
+\checks{cf-6}
+
+\subsection{No potential and no kinetic term selects equal weights}
+\begin{proposition}\label{prop:pot}
+Let $X$ be a field with the Lagrangian $-\frac12\re(\bF\T X\bF)-W(X)$, where $W(OXO\T)=W(X)$.
+\begin{enumerate}
+\item If $W$ is continuous, equal weights are not a strict local minimum in the directions $Y$: $W(x1+\bn\bn\T)=W(x1)$ for every null $\bn$.
+\item If $W$ is twice differentiable at $X=x1$, its second-order part in $Y$ is $\frac12\re(\mu\tr Y^2)$ with $\mu\in\C$. For $\mu\ne0$ this form has signature $(5,5)$, a saddle.
+\item If $W$ is differentiable and the field equation of $X$ holds at a point with equal weights, then $F=0$ at that point: a field always pulls dynamical weights apart.
+\item Up to total derivatives, the only Lorentz-invariant terms with two derivatives and quadratic in $Y$ are $\re(\nu\,\partial_\lambda Y_{ij}\,\partial^\lambda Y_{ij})$, $\nu\in\C$. For $\nu\ne0$ five of the ten real components have a kinetic term of the wrong sign.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) A null $\bn$ is an eigenvector of boosts, $O\bn=e^{-\zeta}\bn$. So $W(x1+\bn\bn\T)=W(x1+e^{-2\zeta}\bn\bn\T)\to W(x1)$. The same holds for every multiple of $\bn\bn\T$, however small. (ii) The invariant real quadratic forms on this irreducible representation, of type $(2,0)$, are the real parts of the complex multiples of $\tr Y^2$; there is no invariant Hermitian form, because $(2,0)$ and its conjugate $(0,2)$ are inequivalent. Multiplying $Y$ by $i$ changes the sign, so the signature is $(5,5)$. (iii) The equation is $-\frac12\re\tr(\delta X\,\bF\bF\T)=dW(\delta X)$. At $X=x1$ the linear map $dW$ is invariant, so it vanishes on traceless $\delta X$. Hence $\bF\bF\T$ is a multiple of $1$, and as its rank is at most one, $\bF=0$. (iv) Two commuting derivatives are of type $(1,1)\oplus(0,0)$, products $YY$ of types $(j,0)$ and $Y\bar Y$ of type $(2,2)$. An invariant needs equal types, so only $\tr Y^2$ occurs, with its complex coefficient. Write $\nu=|\nu|e^{2i\beta}$ and $e^{i\beta}Y=Y_1+iY_2$; the term is $|\nu|(\partial Y_1^2-\partial Y_2^2)$.
+\end{proof}
+\checks{cf-5, cf-11}
+The common weight is different: for $x$ the invariant $|\partial x|^2$ exists, with a positive function of $x$ in front. It is the pair of dilaton and axion.
+
+\subsection{Heavy weights leave nonlinear electrodynamics}
+Without derivative terms $X$ can be eliminated, and the result is a Lagrangian $L(\cS,\cP)$. Near $x=1$ let $W=\frac12\,\delta x\T M\,\delta x+\frac12\re(\mu\tr Y^2)+\dots$ with $\delta x=(x_r-1,x_i)$, $M$ real symmetric and invertible, and $1/\mu=a+ib$.
+\begin{proposition}\label{prop:heavy}
+To second order in $\cS,\cP$,
+\begin{equation}\label{eq:N}
+L=\cS+\tfrac12\,(\cS,\cP)\,N\begin{pmatrix}\cS\\\cP\end{pmatrix},\qquad N=M^{-1}+\tfrac23\begin{pmatrix}a&b\\b&-a\end{pmatrix}.
+\end{equation}
+Light that crosses a weak constant magnetic field $B$ at a right angle has the refractive indices $n=1+\frac12\lambda B^2$ to leading order, with $\lambda$ the eigenvalues of $N$. To this order no mode is faster than light if and only if $N\ge0$, and there is no splitting if and only if $N$ is a multiple of $1$. If the common weight is rigid, $M^{-1}=0$, one mode is faster than light for every $\mu$.
+\end{proposition}
+\begin{proof}
+The equation of $Y$ gives $Y=-\frac1{2\mu}(\bF\bF\T-\frac13(\bF\cdot\bF)1)$, and the value of the two terms with $Y$ is $\frac1{12}\re((\bF\cdot\bF)^2/\mu)$. Insert $(\bF\cdot\bF)^2=4(\cS^2-\cP^2)-8i\cS\cP$. The equation of $\delta x$ gives $\frac12(\cS,\cP)M^{-1}(\cS,\cP)\T$. For the waves, let $\mathbf e,\mathbf b$ be the wave and $s_1=-\bB\cdot\mathbf b$, $s_2=\bB\cdot\mathbf e$ the first-order changes of $\cS$ and $\cP$. The part of $L$ quadratic in the wave is $\frac12(\mathbf e^2-\mathbf b^2)(1+O(B^2))+\frac12(s_1,s_2)N(s_1,s_2)\T$ up to a multiple of $\mathbf e\cdot\mathbf b$, which does not contribute, and $(s_1,s_2)$ is $B|\mathbf e|$ times a unit vector that runs through all directions with the polarisation. So the modes are the eigenvectors of $N$. The second matrix in \eqref{eq:N} has trace zero.
+\end{proof}
+\checks{cf-7, cf-8}
+The criteria are those of the order $B^2$. Where $N$ has a zero eigenvalue, higher orders decide: $L=\cS+\alpha\cS^3$ has $N=0$, and across a magnetic field one of its modes has the speed $v^2=(4+15\alpha B^4)/(4+3\alpha B^4)$, which exceeds $1$ for every $\alpha>0$ (new-17).
+
+That causality requires a convex $L(\cS,\cP)$ is known \cite{ShabadUsov,Adams}. What is added is the share of each part of the weights: the unequal part always contributes with trace zero, so it can never be causal alone. Light depends on $N$ only, so a heavy unequal part cannot be observed separately from a common weight that responds to the field.
+
+\subsection{The common weight: Born--Infeld and hyperbolic distance}
+For $X=x1$ with $x_r>0$ the Lagrangian is $L=x_r\cS+x_i\cP-W(x)$. The half-plane $x_r>0$ has the hyperbolic distance $\cosh d(x,x')=1+|x-x'|^2/(2x_rx_r')$. The field equations are invariant under duality rotations if and only if $W$ is a function of $d=d(x,1)$. The potential $W=b^2(\cosh d-1)$ gives the theory of Born and Infeld, $L=b^2\bigl(1-\sqrt{1-2\cS/b^2-\cP^2/b^4}\bigr)$. On the circle $d=\gamma$ with $W=0$ the stationary values are $\cosh\gamma\,\cS\pm\sinh\gamma\sqrt{\cS^2+\cP^2}$; the maximum, with the sign $+$, is the ModMax theory \cite{ModMax} (cf-9, cf-10, new-17). None of this is new: see Gaillard and Zumino \cite{GZ}, Ro\v cek and Tseytlin \cite{RoT}, and Russo and Townsend \cite{RT2}, whose variable $\phi$ is the distance $d$. Among the theories with a weak-field limit Born--Infeld is the only one in which light never splits \cite{RT}. In the words used here it is the theory in which the three weights stay equal and the potential of the common weight grows with the distance from the vacuum as $\cosh d-1$.
+
+\subsection{The unequal part: the tide of gravity}
+$Y$ has exactly the components of the Weyl tensor $C$. With its electric and magnetic parts $\mathcal E_{ij}=C_{0i0j}$ and $\mathcal B_{ij}$, and $\mathcal Q=\mathcal E+i\mathcal B$ with the sign of $\mathcal B$ fixed by the orientation,
+\begin{equation}\label{eq:CFF}
+C_{\mu\nu\rho\sigma}F^{\mu\nu}F^{\rho\sigma}=-4\re(\bF\T\mathcal Q\bF),\qquad L=\cS+\lambda\,CFF\iff X=1+8\lambda\,\mathcal Q .
+\end{equation}
+This coupling is generated by vacuum polarisation \cite{Shore}. Here $Y$ is not an independent field; its dynamics is that of the metric. The weights are then unequal exactly where there is a tide. Outside a spherical mass, for observers at rest, light along the radius is not split, and light across it has the two speeds $1\pm12\lambda\,GM/r^3$, with $|\lambda|=\alpha/(360\pi m_e^2)$ in units $\hbar=c=1$, the known one-loop value. One of the two modes is faster than light at low frequency; the literature discusses why this does not by itself violate causality \cite{Shore}. \Cref{thm:pos} is not contradicted, since the tide defines preferred frames.
+\checks{cf-12}
+
+\subsection{What the vacuum in a magnetic field says}
+Take \eqref{eq:N} with $M=m1$ and $b=0$. The difference of the indices for polarisations parallel and perpendicular to the field is $\Delta n=-\frac23aB^2$. The PVLAS experiment found $\Delta n=(12\pm17)\times10^{-23}$ at $2.5$~T \cite{PVLAS}. With two standard deviations, $|\Delta n|<4.6\times10^{-22}$, and $|a|<1.1\times10^{-22}\ \mathrm T^{-2}$. So, under these assumptions, the weights in a laboratory field of $2.5$~T differ by less than about one part in $10^{21}$. This is the known bound on vacuum birefringence in other words. Quantum electrodynamics itself predicts $\Delta n=4.0\times10^{-24}\,B^2/\mathrm T^2$, in \eqref{eq:N} the matrix $N\propto\diag(4,7)$.
+\section{Computer checks}\label{app:checks}
+The checks are contained in eight independent programs (Python with numpy, scipy and sympy). \texttt{run\_all.py} runs them in less than a minute and writes the file \texttt{checks\_output.txt}, in which every check states what it found. All $87$ pass. ``Random'' means drawn from a fixed random sequence, so that the numbers are reproducible.
+
+{\small
+\begin{longtable}{@{}L{2.3cm}L{3.0cm}L{8.9cm}@{}}\toprule
+checks & used for & content\\\midrule\endhead\bottomrule\endfoot
+oc-1, oc-2 & \cref{thm:one} & a density $\beta\cl n$ can be positive on (tilted) subspaces of $\R^{3,3}$ exactly for $5$ Lorentzian signatures, not for $13$ others; the positive covectors are one nappe of the cone ($1200$ covectors)\\
+oc-6 & \cref{rem:six}, \cref{prop:avg} & a positive covector can be averaged into the temporal triple; the flipped law on six directions\\
+cc-1, cc-2 & \cref{thm:triple} & no density on covectors; densities on three-covectors are positive exactly on oriented definite triples\\
+new-13 & \cref{thm:triple}(iii) & the invariant densities on two-forms are two; $600$ samples have trace zero and both signs\\
+oc-3, oc-4, oc-5, oc-7 & \cref{thm:charge}, \cref{cor:ab} & the charges of random positive laws annihilate $W$; signatures of kernels; clock and orientation; two independent charges leave no space of three directions\\
+new-5 & \cref{thm:charge} & the same for tilted planes and three-spaces, complex matrices and a phase in the charge\\
+oc-8 & \cref{sec:electric} & charges at the second rung form $\so(5)$\\
+ec-1 & \eqref{eq:Q} & electric charge and hypercharge of one family\\
+ec-2, ec-3, ec-4, ec-8 & \cref{thm:main}, \cref{cor:table} & directions left by each charge, tilted ones included; laws on them\\
+ec-5, ec-9 to ec-11 & \cref{sec:fourth} & orientation of $T_{3R}$; masses and frequencies with a fourth space; the representation $(1,2,2)$\\
+ec-6, ec-7 & \cref{rem:odd}, \cref{sec:fourth} & rotations of six times only; the charge at the third rung\\
+ec-12 & \cref{sec:fourth} & families and mirror families have the same directions\\
+new-1, new-2 & \eqref{eq:w}, \eqref{eq:trafo}, \cref{lem:lag} & energy density; action of explicit Lorentz matrices; the ranks $36$ and $21$\\
+cf-1, cf-2, cf-3 & \cref{thm:pos} & the steps of the proof for $21$ coefficients; $60$ laws near Maxwell's\\
+new-3, new-4 & \cref{thm:pos} & $80$ laws with $36$ coefficients tested with $2500$ observers; $300$ skewon laws\\
+new-12 & \cref{prop:four} & ranks of the conditions for one to five directions; laws that pass on a great and on a small circle; the metric $g$ of the proof for $12$ random circles\\
+cf-4, cf-13 & \cref{prop:speed}, \cref{rem:iso} & critical speeds of observers\\
+cf-14 to cf-16, cf-18 & \cref{thm:cones}, \cref{cor:gap} & cones of random laws without a metric; boundaries; dual cones; crossings on lines\\
+cf-20, cf-21 & \cref{thm:cones} & independent code: degree four in $s$ (exact, $21$ free coefficients); $150$ laws, $1800$ lines\\
+new-8 & \cref{thm:cones}(ii) & $36$ laws, $2160$ motions: positive energy if and only if no light covector vanishes on the motion\\
+cf-19, cf-22 & \cref{thm:rel} & laws invariant under null rotations; dimension of the orbits of the symmetries\\
+cf-17 & \cref{rem:axis} & signs of the weights and the direction of time\\
+cc-5 to cc-7 & \cref{prop:dual} & cones and currents of matter; two components; matter with other cones\\
+cc-8, cc-9, cc-10 & \cref{prop:kin,thm:order}, \cref{cor:clock} & emission with recoil; $60$ pairs of different laws, each with at least one of the two processes; weights\\
+new-15 & \cref{prop:kin} & a charge exactly at the threshold of radiation\\
+cc-3, cc-4 & \cref{prop:energy} & positive forms and triples\\
+la-1, la-2, la-3 & \cref{prop:disp} & the family \eqref{eq:fam}: frequencies, energy\\
+la-4, la-5, la-6 & \cref{thm:source}, \cref{cor:data} & sources of finite duration; the bounded solution\\
+new-6, new-7 & \eqref{eq:closed}, \eqref{eq:ret} & the closed equation for all $\kappa,\lambda$ (symbolic); full equations with a source for five pairs $(\kappa,\lambda)$\\
+new-14 & \cref{thm:source}(i) & a source whose field ends with it, for all $\kappa,\lambda$ (symbolic)\\
+la-7, la-8, la-9 & \cref{thm:stab}, \cref{prop:shift}, \cref{sec:options} & kinematics; determinant of matter as a sum over leaves; static potentials\\
+new-16 & \cref{thm:stab}(i) & the threshold at a given normal wave number\\
+new-10, new-18 & \cref{thm:leaf} & what a change of coordinates can do to $\partial_ah$ and $\partial_a\partial_bh$ at a point\\
+lg-1 to lg-4 & \cref{sec:gravity} & the leafwise law inside the family of Part~III, Chapter~8; spin 2; solvability\\
+lg-5 to lg-8 & \cref{prop:rho}, \cref{thm:spin2} & $\gamma=\frac12$; the current $J^\mu{}_a$; spin-2 amplitude; what multiplies $R_4$\\
+cf-5 to cf-12 & \cref{app:weights} & potentials, metrics, heavy weights, Born--Infeld and ModMax, kinetic terms, Weyl tide\\
+new-17 & \cref{app:weights} & $L=\cS+\alpha\cS^3$ in a magnetic field; the hyperbolic circle\\
+new-9 & Theorem~A & the standard example satisfies all assumptions\\
+new-11 & \cref{sec:exp} & threshold energies\\
+\end{longtable}}
+\begin{thebibliography}{99}\small
+\bibitem{Adams} A.~Adams, N.~Arkani-Hamed, S.~Dubovsky, A.~Nicolis, R.~Rattazzi. Causality, analyticity and an IR obstruction to UV completion. JHEP 10 (2006) 014. \arx{hep-th/0602178}.
+\bibitem{AB} M.~R.~A.~Arcod\'ia, M.~Bellini. Particle--antiparticle duality from an extra time-like dimension. Eur. Phys. J. C 79 (2019) 796. \arx{1810.05296}.
+\bibitem{ModMax} I.~Bandos, K.~Lechner, D.~Sorokin, P.~K.~Townsend. A non-linear duality-invariant conformal extension of Maxwell's equations. Phys. Rev. D 102 (2020) 121703. \arx{2007.09092}.
+\bibitem{Bars} I.~Bars. Survey of two-time physics. Class. Quantum Grav. 18 (2001) 3113--3130. \arx{hep-th/0008164}.
+\bibitem{Baum} H.~Baum. Spin-Strukturen und Dirac-Operatoren \"uber pseudoriemannschen Mannigfaltigkeiten. Humboldt-Universit\"at zu Berlin, 1980.
+\bibitem{PartI} D.~Bencheikh. \emph{The Spacetime--Electromagnetic Framework I: Mathematical Structures and Obstructions in Split-Signature Clifford Geometry}. Zenodo preprint, version 1.0.3, 2026. \doi{10.5281/zenodo.25557942}.
+\bibitem{PartII} D.~Bencheikh. \emph{The Spacetime--Electromagnetic Framework II: Field Dynamics, Clifford Transport and a One-Family Pati--Salam Construction}. Zenodo preprint, version 1.0.0, 2026. \doi{10.5281/zenodo.24517088}.
+\bibitem{PartIII} D.~Bencheikh. \emph{The Spacetime--Electromagnetic Framework III: Clifford Sectors, Three Chiral Families and a Conditional Parent Action with Gravity}. Zenodo preprint, version 1.0.1, 2026. \doi{10.5281/zenodo.25518935}.
+\bibitem{Art} D.~Bencheikh. \emph{Displacements and electromagnetic fields in signature $(3,3)$}. Preprint, 2026. \url{https://github.com/driss-bencheikh/The-Spacetime-Electromagnetic-Framework-Articles/blob/main/two_readings/two_readings.pdf}.
+\bibitem{BesnardBizi} F.~Besnard, N.~Bizi. On the definition of spacetimes in noncommutative geometry, Part I. \arx{1611.07830}.
+\bibitem{BorchersBuchholz} H.~J.~Borchers, D.~Buchholz. The energy--momentum spectrum in local field theories with broken Lorentz-symmetry. Commun. Math. Phys. 97 (1985) 169--185.
+\bibitem{BDGH} N.~Boulanger, T.~Damour, L.~Gualtieri, M.~Henneaux. Inconsistency of interacting, multi-graviton theories. Nucl. Phys. B 597 (2001) 127--171. \arx{hep-th/0007220}.
+\bibitem{BrosEpstein} J.~Bros, H.~Epstein. Microcausality and energy-positivity in all frames imply Lorentz invariance of dispersion laws. Phys. Rev. D 65 (2002) 085023. \arx{hep-th/0107240}.
+\bibitem{CHM} B.~Chen, Z.~Hu, X.-C.~Mao. Quantum field theory in flat spacetime with multiple time directions. Phys. Rev. D 112 (2025) 085008. \arx{2506.21994}.
+\bibitem{CG} S.~Coleman, S.~L.~Glashow. High-energy tests of Lorentz invariance. Phys. Rev. D 59 (1999) 116008. \arx{hep-ph/9812418}.
+\bibitem{CK} D.~Colladay, V.~A.~Kosteleck\'y. Lorentz-violating extension of the standard model. Phys. Rev. D 58 (1998) 116002. \arx{hep-ph/9809521}.
+\bibitem{CW} W.~Craig, S.~Weinstein. On determinism and well-posedness in multiple time dimensions. Proc. R. Soc. A (2009), \doi{10.1098/rspa.2009.0097}. \arx{0812.0210}.
+\bibitem{Drummond} I.~T.~Drummond. Bimetric QED. Phys. Rev. D 95 (2017) 025006. \arx{1603.09211}.
+\bibitem{DNR21} F.~Duenkel, M.~Niechciol, M.~Risse. Photon decay in UHE air showers: stringent bound on Lorentz violation. Phys. Rev. D 104 (2021) 015010. \arx{2106.01012}.
+\bibitem{DNR23} F.~Duenkel, M.~Niechciol, M.~Risse. A new bound on Lorentz violation based on the absence of vacuum Cherenkov radiation in ultra-high energy air showers. Phys. Rev. D 107 (2023) 083004. \arx{2303.05849}.
+\bibitem{DGS} G.~Dvali, G.~Gabadadze, G.~Senjanovi\'c. Constraints on extra time dimensions. In: The Many Faces of the Superworld, World Scientific (1999). \arx{hep-ph/9910207}.
+\bibitem{DGSh} G.~Dvali, G.~Gabadadze, M.~Shifman. (Quasi)localized gauge field on a brane: dissipating cosmic radiation to extra dimensions? Phys. Lett. B 497 (2001) 271--280. \arx{hep-th/0010071}.
+\bibitem{PVLAS} A.~Ejlli, F.~Della Valle, U.~Gastaldi, G.~Messineo, R.~Pengo, G.~Ruoso, G.~Zavattini. The PVLAS experiment: a 25 year effort to measure vacuum magnetic birefringence. Phys. Rep. 871 (2020) 1. \arx{2005.12913}.
+\bibitem{EU} R.~Erdem, C.~S.~\"Un. Reconsidering extra time-like dimensions. Eur. Phys. J. C 47 (2006) 845--850. \arx{hep-ph/0510207}.
+\bibitem{FB} A.~Favaro, L.~Bergamin. The non-birefringent limit of all linear, skewonless media and its unique light-cone structure. Ann. Phys. (Berlin), \doi{10.1002/andp.201000140}. \arx{1008.2343}.
+\bibitem{FPS} C.~J.~Fewster, C.~Pfeifer, D.~Siemssen. Quantum energy inequalities in premetric electrodynamics. Phys. Rev. D 97 (2018) 025019. \arx{1709.01760}.
+\bibitem{FM} J.~G.~Foster, B.~M\"uller. Physics with two time dimensions. \arx{1001.2485}.
+\bibitem{GZ} M.~K.~Gaillard, B.~Zumino. Self-duality in nonlinear electromagnetism. \doi{10.1007/BFb0105236}. \arx{hep-th/9705226}.
+\bibitem{Guts} A.~K.~Guts. Axiomatic relativity theory. Russian Math. Surveys 37:2 (1982) 41--89.
+\bibitem{Hehl} F.~W.~Hehl. Maxwell's equations in Minkowski's world: their premetric generalization and the electromagnetic energy--momentum tensor. Ann. Phys. (Berlin) (2008), \doi{10.1002/andp.200810320}. \arx{0807.4249}.
+\bibitem{HO} F.~W.~Hehl, Yu.~N.~Obukhov. Spacetime metric from local and linear electrodynamics: a new axiomatic scheme. Lect. Notes Phys. 702 (2006) 163--187. \arx{gr-qc/0508024}.
+\bibitem{Herrington} E.~Herrington. Continuing the classification of homogeneous Kobayashi-hyperbolic manifolds with high-dimensional automorphism group. \arx{2202.13861}.
+\bibitem{Hohensee} M.~A.~Hohensee, R.~Lehnert, D.~F.~Phillips, R.~L.~Walsworth. Limits on isotropic Lorentz violation in QED from collider physics. Phys. Rev. D 80 (2009) 036010. \arx{0809.3442}.
+\bibitem{Horava} P.~Ho\v rava. Quantum gravity at a Lifshitz point. Phys. Rev. D 79 (2009) 084008. \arx{0901.3775}.
+\bibitem{ItinNB} Y.~Itin. No-birefringence conditions for spacetime. Phys. Rev. D 72 (2005) 087502. \arx{hep-th/0508144}.
+\bibitem{IH} Y.~Itin, F.~W.~Hehl. Is the Lorentz signature of the metric of spacetime electromagnetic in origin? Ann. Phys. 312 (2004) 60--83. \arx{gr-qc/0401016}.
+\bibitem{KMP0} J.~Khoury, B.~Muntz, A.~Padilla. A lapse in the cosmological constant problem. \arx{2604.08659}.
+\bibitem{KMP} J.~Khoury, B.~Muntz, A.~Padilla. A lapse in the cosmological constant problem with bulk dynamics. \arx{2608.12460}.
+\bibitem{KL} V.~A.~Kosteleck\'y, R.~Lehnert. Stability, causality, and Lorentz and CPT violation. Phys. Rev. D 63 (2001) 065008. \arx{hep-th/0012060}.
+\bibitem{LH} C.~L\"ammerzahl, F.~W.~Hehl. Riemannian light cone from vanishing birefringence in premetric vacuum electrodynamics. Phys. Rev. D 70 (2004) 105022. \arx{gr-qc/0409072}.
+\bibitem{Lee} J.~G.~Lee, E.~G.~Adelberger, T.~S.~Cook, S.~M.~Fleischer, B.~R.~Heckel. New test of the gravitational $1/r^2$ law at separations down to $52\,\mu$m. Phys. Rev. Lett. 124 (2020) 101101. \arx{2002.11761}.
+\bibitem{Lovelock} D.~Lovelock. The Einstein tensor and its generalizations. J. Math. Phys. 12 (1971) 498--501, \doi{10.1063/1.1665613}; The four-dimensionality of space and the Einstein tensor. J. Math. Phys. 13 (1972) 874.
+\bibitem{MBN} N.~Manko\v c Bor\v stnik, H.~B.~Nielsen. Why Nature has made a choice of one time and three space coordinates? J. Phys. A 35 (2002) 10563--10573. \arx{hep-ph/0108269}.
+\bibitem{Milson} R.~Milson, A.~Coley, V.~Pravda, A.~Pravdov\'a. Alignment and algebraically special tensors in Lorentzian geometry. Int. J. Geom. Meth. Mod. Phys. 2 (2005) 41--61. \arx{gr-qc/0401010}.
+\bibitem{NielsenRugh} H.~B.~Nielsen, S.~E.~Rugh. Why do we live in 3+1 dimensions? \arx{hep-th/9407011}.
+\bibitem{Perlick} V.~Perlick. On the hyperbolicity of Maxwell's equations with a local constitutive law. J. Math. Phys. 52 (2011) 042903. \arx{1011.2536}.
+\bibitem{Quiros} I.~Quiros. Causality and unitarity are not violated in space-times with an additional compact time-like dimension. \arx{0706.2400}.
+\bibitem{RRS} D.~R\"atzel, S.~Rivera, F.~P.~Schuller. Geometry of physical dispersion relations. Phys. Rev. D 83 (2011) 044047. \arx{1010.1369}.
+\bibitem{RS} S.~Rivera, F.~P.~Schuller. Quantization of general linear electrodynamics. Phys. Rev. D 83 (2011) 064036. \arx{1101.0491}.
+\bibitem{Robinson} P.~L.~Robinson. Spinors and canonical Hermitian forms. Glasgow Math. J. 30 (1988) 263--270.
+\bibitem{RoT} M.~Ro\v cek, A.~A.~Tseytlin. Partial breaking of global $D=4$ supersymmetry, constrained superfields, and 3-brane actions. Phys. Rev. D 59 (1999) 106001. \arx{hep-th/9811232}.
+\bibitem{Rubilar} G.~F.~Rubilar. Linear pre-metric electrodynamics and deduction of the light cone. Ann. Phys. (Leipzig) 11 (2002) 717--782. \arx{0706.2193}.
+\bibitem{RT} J.~G.~Russo, P.~K.~Townsend. Nonlinear electrodynamics without birefringence. JHEP 01 (2023) 039. \arx{2211.10689}.
+\bibitem{RT2} J.~G.~Russo, P.~K.~Townsend. Simplified self-dual electrodynamics. \arx{2505.08869}.
+\bibitem{ShabadUsov} A.~E.~Shabad, V.~V.~Usov. Effective Lagrangian in nonlinear electrodynamics and its properties of causality and unitarity. Phys. Rev. D 83 (2011) 105006. \arx{1101.2343}.
+\bibitem{Shore} G.~M.~Shore. ``Faster than light'' photons in gravitational fields: causality, anomalies and horizons. Nucl. Phys. B 460 (1996) 379--396. \arx{gr-qc/9504041}.
+\bibitem{Tegmark} M.~Tegmark. On the dimensionality of spacetime. Class. Quantum Grav. 14 (1997) L69--L75. \arx{gr-qc/9702052}.
+\bibitem{vDN} H.~van Dam, Y.~J.~Ng. Why 3+1 metric rather than 4+0 or 2+2? Phys. Lett. B 520 (2001) 159--162. \arx{hep-th/0108067}.
+\bibitem{VOCH} A.~Valiakhmetov, E.~Obzherin, A.~Chernov, R.~Hildebrand. Four-dimensional semi-homogeneous convex cones: a complete classification. \arx{2611.00101}.
+\bibitem{Vinberg} \`E.~B.~Vinberg. The theory of homogeneous convex cones. Trudy Moskov. Mat. Ob\v s\v c. 12 (1963) 303--358; English translation Trans. Moscow Math. Soc. 12 (1963) 340--403.
+\bibitem{VZ} G.~E.~Volovik, M.~A.~Zubkov. Emergent Weyl spinors in multi-fermion systems. Nucl. Phys. B 881 (2014) 514--538. \arx{1402.5700}.
+\bibitem{Will} C.~M.~Will. The confrontation between general relativity and experiment. Living Rev. Relativ. 17 (2014) 4. \arx{1403.7377}.
+\bibitem{Yndurain} F.~J.~Yndur\'ain. Phys. Lett. B 256 (1991) 15--16. Read only as described in \cite{EU,FM}.
+\end{thebibliography}
+\end{document}

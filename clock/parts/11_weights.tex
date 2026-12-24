@@ -1,0 +1,70 @@
+\section{The weights as fields}\label{app:weights}
+\Cref{thm:pos,thm:rel} make the three weights of light equal by an inequality. This appendix asks whether equations of motion could do the same. They cannot. It also says what the weights are when they are fields. We put
+\[
+\cS=\tfrac12(\bE^2-\bB^2),\qquad\cP=\bE\cdot\bB,\qquad \bF\cdot\bF=-2\cS+2i\cP .
+\]
+
+\subsection{The weights in every frame}
+Other observers see the diagonal law \eqref{eq:weights} as $X\mapsto OXO\T$. The laws obtained in this way span the real multiples of $1$ and all traceless complex symmetric matrices. We also admit an imaginary multiple of $1$, the axion term, and write
+\begin{equation}\label{eq:split}
+\begin{gathered}
+X=x\,1+Y,\qquad x=x_r+ix_i\in\C,\qquad \tr Y=0,\\
+L=-\tfrac12\re(\bF\T X\bF)=x_r\cS+x_i\cP-\tfrac12\re(\bF\T Y\bF).
+\end{gathered}
+\end{equation}
+$Y$ has ten real components and transforms like a Weyl tensor. Drummond \cite{Drummond} reaches the same object from general linear electrodynamics and classifies the breaking of Lorentz symmetry by its Petrov type. Equal weights means $Y=0$.
+
+\begin{proposition}[Which laws of this kind are metrics]\label{prop:metric}
+Let $X\ne0$ be complex symmetric. $L=-\frac12\re(\bF\T X\bF)$ is a multiple of $F_{\mu\nu}F^{\mu\nu}$ for some nondegenerate metric $g$ if and only if $X^2=\chi^2\,1$ with real $\chi>0$. Then $g$ is Lorentzian, and up to a factor either $g=h$, for $X=\pm\chi\,1$, or $g=-h|_T\oplus h|_{T^\perp}$, for $X=\pm\chi(2\bn\bn\T-1)$ with $\bn\cdot\bn=1$, where $T$ is the timelike plane given by $\bn$: time and one length are exchanged.
+\end{proposition}
+\begin{proof}
+The wedge pairing is $\eta(F,F)=-\cP=-\frac12\im(\bF\cdot\bF)$, so $\re(\bF\T X\bF)=\eta(F,\mathcal JF)$ with $\mathcal J=-2iX$. If the form comes from a metric, $\mathcal J$ is a real multiple of its Hodge star, whose square is $\pm1$; so $X^2=\rho1$ with $\rho$ real, $\rho\ne0$. If $\rho<0$, the star has square $+1$, as for signature $(4,0)$ or $(2,2)$, and its two eigenspaces have dimension three. But $\mathcal J$ is complex linear, so its eigenspaces have even real dimension, a contradiction. If $\rho=\chi^2$, $X/\chi$ is a symmetric involution, hence $\pm1$ or $\pm(2\bn\bn\T-1)$. $SO(3,\C)$ is transitive on the $\bn$ with $\bn\cdot\bn=1$, and for $\bn=(1,0,0)$, $X/\chi=\pm\diag(1,-1,-1)$ belongs to the metric $\diag(-1,1,-1,-1)$.
+\end{proof}
+\checks{cf-6}
+
+\subsection{No potential and no kinetic term selects equal weights}
+\begin{proposition}\label{prop:pot}
+Let $X$ be a field with the Lagrangian $-\frac12\re(\bF\T X\bF)-W(X)$, where $W(OXO\T)=W(X)$.
+\begin{enumerate}
+\item If $W$ is continuous, equal weights are not a strict local minimum in the directions $Y$: $W(x1+\bn\bn\T)=W(x1)$ for every null $\bn$.
+\item If $W$ is twice differentiable at $X=x1$, its second-order part in $Y$ is $\frac12\re(\mu\tr Y^2)$ with $\mu\in\C$. For $\mu\ne0$ this form has signature $(5,5)$, a saddle.
+\item If $W$ is differentiable and the field equation of $X$ holds at a point with equal weights, then $F=0$ at that point: a field always pulls dynamical weights apart.
+\item Up to total derivatives, the only Lorentz-invariant terms with two derivatives and quadratic in $Y$ are $\re(\nu\,\partial_\lambda Y_{ij}\,\partial^\lambda Y_{ij})$, $\nu\in\C$. For $\nu\ne0$ five of the ten real components have a kinetic term of the wrong sign.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) A null $\bn$ is an eigenvector of boosts, $O\bn=e^{-\zeta}\bn$. So $W(x1+\bn\bn\T)=W(x1+e^{-2\zeta}\bn\bn\T)\to W(x1)$. The same holds for every multiple of $\bn\bn\T$, however small. (ii) The invariant real quadratic forms on this irreducible representation, of type $(2,0)$, are the real parts of the complex multiples of $\tr Y^2$; there is no invariant Hermitian form, because $(2,0)$ and its conjugate $(0,2)$ are inequivalent. Multiplying $Y$ by $i$ changes the sign, so the signature is $(5,5)$. (iii) The equation is $-\frac12\re\tr(\delta X\,\bF\bF\T)=dW(\delta X)$. At $X=x1$ the linear map $dW$ is invariant, so it vanishes on traceless $\delta X$. Hence $\bF\bF\T$ is a multiple of $1$, and as its rank is at most one, $\bF=0$. (iv) Two commuting derivatives are of type $(1,1)\oplus(0,0)$, products $YY$ of types $(j,0)$ and $Y\bar Y$ of type $(2,2)$. An invariant needs equal types, so only $\tr Y^2$ occurs, with its complex coefficient. Write $\nu=|\nu|e^{2i\beta}$ and $e^{i\beta}Y=Y_1+iY_2$; the term is $|\nu|(\partial Y_1^2-\partial Y_2^2)$.
+\end{proof}
+\checks{cf-5, cf-11}
+The common weight is different: for $x$ the invariant $|\partial x|^2$ exists, with a positive function of $x$ in front. It is the pair of dilaton and axion.
+
+\subsection{Heavy weights leave nonlinear electrodynamics}
+Without derivative terms $X$ can be eliminated, and the result is a Lagrangian $L(\cS,\cP)$. Near $x=1$ let $W=\frac12\,\delta x\T M\,\delta x+\frac12\re(\mu\tr Y^2)+\dots$ with $\delta x=(x_r-1,x_i)$, $M$ real symmetric and invertible, and $1/\mu=a+ib$.
+\begin{proposition}\label{prop:heavy}
+To second order in $\cS,\cP$,
+\begin{equation}\label{eq:N}
+L=\cS+\tfrac12\,(\cS,\cP)\,N\begin{pmatrix}\cS\\\cP\end{pmatrix},\qquad N=M^{-1}+\tfrac23\begin{pmatrix}a&b\\b&-a\end{pmatrix}.
+\end{equation}
+Light that crosses a weak constant magnetic field $B$ at a right angle has the refractive indices $n=1+\frac12\lambda B^2$ to leading order, with $\lambda$ the eigenvalues of $N$. To this order no mode is faster than light if and only if $N\ge0$, and there is no splitting if and only if $N$ is a multiple of $1$. If the common weight is rigid, $M^{-1}=0$, one mode is faster than light for every $\mu$.
+\end{proposition}
+\begin{proof}
+The equation of $Y$ gives $Y=-\frac1{2\mu}(\bF\bF\T-\frac13(\bF\cdot\bF)1)$, and the value of the two terms with $Y$ is $\frac1{12}\re((\bF\cdot\bF)^2/\mu)$. Insert $(\bF\cdot\bF)^2=4(\cS^2-\cP^2)-8i\cS\cP$. The equation of $\delta x$ gives $\frac12(\cS,\cP)M^{-1}(\cS,\cP)\T$. For the waves, let $\mathbf e,\mathbf b$ be the wave and $s_1=-\bB\cdot\mathbf b$, $s_2=\bB\cdot\mathbf e$ the first-order changes of $\cS$ and $\cP$. The part of $L$ quadratic in the wave is $\frac12(\mathbf e^2-\mathbf b^2)(1+O(B^2))+\frac12(s_1,s_2)N(s_1,s_2)\T$ up to a multiple of $\mathbf e\cdot\mathbf b$, which does not contribute, and $(s_1,s_2)$ is $B|\mathbf e|$ times a unit vector that runs through all directions with the polarisation. So the modes are the eigenvectors of $N$. The second matrix in \eqref{eq:N} has trace zero.
+\end{proof}
+\checks{cf-7, cf-8}
+The criteria are those of the order $B^2$. Where $N$ has a zero eigenvalue, higher orders decide: $L=\cS+\alpha\cS^3$ has $N=0$, and across a magnetic field one of its modes has the speed $v^2=(4+15\alpha B^4)/(4+3\alpha B^4)$, which exceeds $1$ for every $\alpha>0$ (new-17).
+
+That causality requires a convex $L(\cS,\cP)$ is known \cite{ShabadUsov,Adams}. What is added is the share of each part of the weights: the unequal part always contributes with trace zero, so it can never be causal alone. Light depends on $N$ only, so a heavy unequal part cannot be observed separately from a common weight that responds to the field.
+
+\subsection{The common weight: Born--Infeld and hyperbolic distance}
+For $X=x1$ with $x_r>0$ the Lagrangian is $L=x_r\cS+x_i\cP-W(x)$. The half-plane $x_r>0$ has the hyperbolic distance $\cosh d(x,x')=1+|x-x'|^2/(2x_rx_r')$. The field equations are invariant under duality rotations if and only if $W$ is a function of $d=d(x,1)$. The potential $W=b^2(\cosh d-1)$ gives the theory of Born and Infeld, $L=b^2\bigl(1-\sqrt{1-2\cS/b^2-\cP^2/b^4}\bigr)$. On the circle $d=\gamma$ with $W=0$ the stationary values are $\cosh\gamma\,\cS\pm\sinh\gamma\sqrt{\cS^2+\cP^2}$; the maximum, with the sign $+$, is the ModMax theory \cite{ModMax} (cf-9, cf-10, new-17). None of this is new: see Gaillard and Zumino \cite{GZ}, Ro\v cek and Tseytlin \cite{RoT}, and Russo and Townsend \cite{RT2}, whose variable $\phi$ is the distance $d$. Among the theories with a weak-field limit Born--Infeld is the only one in which light never splits \cite{RT}. In the words used here it is the theory in which the three weights stay equal and the potential of the common weight grows with the distance from the vacuum as $\cosh d-1$.
+
+\subsection{The unequal part: the tide of gravity}
+$Y$ has exactly the components of the Weyl tensor $C$. With its electric and magnetic parts $\mathcal E_{ij}=C_{0i0j}$ and $\mathcal B_{ij}$, and $\mathcal Q=\mathcal E+i\mathcal B$ with the sign of $\mathcal B$ fixed by the orientation,
+\begin{equation}\label{eq:CFF}
+C_{\mu\nu\rho\sigma}F^{\mu\nu}F^{\rho\sigma}=-4\re(\bF\T\mathcal Q\bF),\qquad L=\cS+\lambda\,CFF\iff X=1+8\lambda\,\mathcal Q .
+\end{equation}
+This coupling is generated by vacuum polarisation \cite{Shore}. Here $Y$ is not an independent field; its dynamics is that of the metric. The weights are then unequal exactly where there is a tide. Outside a spherical mass, for observers at rest, light along the radius is not split, and light across it has the two speeds $1\pm12\lambda\,GM/r^3$, with $|\lambda|=\alpha/(360\pi m_e^2)$ in units $\hbar=c=1$, the known one-loop value. One of the two modes is faster than light at low frequency; the literature discusses why this does not by itself violate causality \cite{Shore}. \Cref{thm:pos} is not contradicted, since the tide defines preferred frames.
+\checks{cf-12}
+
+\subsection{What the vacuum in a magnetic field says}
+Take \eqref{eq:N} with $M=m1$ and $b=0$. The difference of the indices for polarisations parallel and perpendicular to the field is $\Delta n=-\frac23aB^2$. The PVLAS experiment found $\Delta n=(12\pm17)\times10^{-23}$ at $2.5$~T \cite{PVLAS}. With two standard deviations, $|\Delta n|<4.6\times10^{-22}$, and $|a|<1.1\times10^{-22}\ \mathrm T^{-2}$. So, under these assumptions, the weights in a laboratory field of $2.5$~T differ by less than about one part in $10^{21}$. This is the known bound on vacuum birefringence in other words. Quantum electrodynamics itself predicts $\Delta n=4.0\times10^{-24}\,B^2/\mathrm T^2$, in \eqref{eq:N} the matrix $N\propto\diag(4,7)$.

@@ -1,0 +1,35 @@
+% One Clock from Three Times. clock.tex is assembled from parts/ by build.sh; edit the parts, not clock.tex.
+% verification/run_all.py runs the checks (record: verification/checks_output.txt).
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,longtable,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}\usepackage[capitalise,noabbrev]{cleveref}
+\hypersetup{pdftitle={One clock from three times},pdfauthor={Driss Bencheikh},pdfsubject={Mathematical physics},pdfkeywords={split signature, extra times, Clifford algebras, premetric electrodynamics, birefringence, causality}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newtheorem{proposition}{Proposition}[section]\newtheorem{theorem}[proposition]{Theorem}\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{lemma}[proposition]{Lemma}\newtheorem*{chain}{Theorem A}
+\theoremstyle{definition}\newtheorem{definition}[proposition]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[proposition]{Remark}
+\newcommand{\checks}[1]{\par\smallskip\noindent{\small\emph{Checks: #1.}}\par\smallskip}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Sp}{\mathbb S}
+\newcommand{\diag}{\operatorname{diag}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}
+\newcommand{\inn}{\operatorname{int}}\newcommand{\curl}{\nabla\times}\newcommand{\dive}{\nabla\!\cdot}
+\newcommand{\bE}{\mathbf E}\newcommand{\bB}{\mathbf B}\newcommand{\bD}{\mathbf D}\newcommand{\bH}{\mathbf H}\newcommand{\bF}{\mathbf f}
+\newcommand{\bk}{\mathbf k}\newcommand{\bp}{\mathbf p}\newcommand{\bx}{\mathbf x}\newcommand{\bv}{\mathbf v}\newcommand{\bc}{\mathbf c}\newcommand{\bn}{\mathbf n}\newcommand{\bu}{\mathbf u}
+\newcommand{\so}{\mathfrak{so}}\newcommand{\spin}{\mathfrak{spin}}\newcommand{\su}{\mathfrak{su}}
+\newcommand{\cS}{\mathcal S}\newcommand{\cP}{\mathcal P}
+\newcommand{\T}{^{\!\top}}
+\newcommand{\cl}[1]{\gamma(#1)}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{3em}
+\usepackage{etoolbox}
+\AtBeginEnvironment{theorem}{\renewcommand{\labelenumi}{(\roman{enumi})}}
+\AtBeginEnvironment{proposition}{\renewcommand{\labelenumi}{(\roman{enumi})}}
+\AtBeginEnvironment{corollary}{\renewcommand{\labelenumi}{(\roman{enumi})}}
+\AtBeginEnvironment{chain}{\renewcommand{\labelenumi}{(\roman{enumi})}}
+\title{\bfseries One Clock from Three Times\\[6pt]
+\large\mdseries Positivity, charge and stability in signature $(3,3)$}
+\author{Driss Bencheikh\\[2pt]\normalsize Independent Researcher, Tangier, Morocco}
+\date{22 December 2026}

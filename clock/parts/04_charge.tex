@@ -1,0 +1,136 @@
+\section{The charge: which time is the clock}\label{sec:charge}
+
+\subsection{The charge fixes the clock}
+Let light couple to the field by the gauge principle, $\partial_\mu\to\partial_\mu-a_\mu Q$, where $Q$ generates the charge transformation $\psi\mapsto e^{\theta Q}\psi$. The law must be invariant under this transformation for constant $\theta$:
+\begin{equation}\label{eq:inv}
+Q^*A(n)+A(n)Q=0\qquad\text{for all }n\in W .
+\end{equation}
+This is the condition on the terms with derivatives. A fixed mass matrix needs $Q^*M+MQ=0$ as well; if the mass comes from a field that the charge also turns, as in the electroweak theory, the coupling to this field has to be invariant instead. The theorems of this section use \eqref{eq:inv} only and hold in both cases.
+
+We assume that the charge belongs to the arena, up to an ordinary phase: $Q=B+i\alpha$ with a bivector $B\in\spin(p,q)$ and $\alpha\in\R$. Let $b\in\so(p,q)$ be the rotation that $B$ generates, $\cl{bv}=[B,\cl v]$.
+
+\begin{theorem}[The charge fixes the clock]\label{thm:charge}
+Let a positive law \eqref{eq:law} on $W\subseteq\R^{p,q}$, $\dim W\ge2$, be invariant under $Q=B+i\alpha$.
+\begin{enumerate}
+\item $bw=0$ for all $w\in W$: the field propagates only in directions that the charge leaves fixed.
+\item Let $(p,q)=(3,3)$, $\dim W\ge3$ and $B\ne0$. Then $B$ is the rotation of one definite plane $P$, and $\ker b=P^\perp$ has four dimensions and signature $(1,3)$ or $(3,1)$.
+\item If moreover $\dim W=4$, then $W=\ker b$. So the charge determines the space of propagation, and the space determines $B$ up to a factor.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Let $A(m)>0$. From \eqref{eq:inv}, $A(m)^{-1}A(n)=\cl m^{-1}\cl n$ commutes with $Q$ for all $n\in W$. So $\cl m\cl n$ commutes with $B$. Let $n\perp m$, $n\ne0$. Then $\cl m\cl n$ is the bivector $m\wedge n$, and
+\[
+bm\wedge n+m\wedge bn=0 .
+\]
+So the group $e^{\theta b}$ fixes $m\wedge n$, hence it maps the plane $\Pi=\langle m,n\rangle$ to itself. By \cref{thm:one} $\Pi$ has signature $(1,1)$. So $b|_\Pi$ lies in $\so(1,1)$, and its eigenvalues are real, $\pm\lambda$. On the other hand \eqref{eq:inv} says that $e^{\theta Q}$ preserves the positive form $A(m)$. So $e^{\theta Q}$ is bounded in $\theta$, and so are $e^{\theta B}=e^{-i\alpha\theta}e^{\theta Q}$ and the conjugation $\cl{e^{\theta b}v}=e^{\theta B}\cl v\,e^{-\theta B}$. Hence $\lambda=0$ and $bm=bn=0$. Since $W$ is spanned by $m$ and such vectors $n$, (i) follows.
+
+(ii) By the proof of (i) the group $e^{\theta b}$ has compact closure in the identity component of $SO(3,3)$. It is therefore conjugate into the maximal compact subgroup $SO(3)\times SO(3)$, and $b$ to a pair of rotations, one of $V^+$ and one of $V^-$. A nonzero rotation of a three-dimensional space fixes exactly one line. So $\ker b$ has signature $(1,1)$ if both are nonzero, $(1,3)$ if only the first is, and $(3,1)$ if only the second is. The first case is excluded, since $\ker b\supseteq W$ has at least three dimensions.
+
+(iii) $W\subseteq\ker b$, and both have dimension four. The elements of $\so(3,3)$ that annihilate $W$ are the rotations of the plane $W^\perp$, a one-dimensional algebra.
+\end{proof}
+\checks{oc-3, oc-4, new-5}
+The reason for a single clock is visible in the proof: \emph{three times, turned by one charge, leave one time}. A rotation of three-dimensional space has an axis; the clock is the axis of the charge. The number four is $6-2$.
+
+For the plane $P=\langle e_2,e_3\rangle$ the charge is $J=e_2e_3=e_1\omega_T$, and in general, with the unit vector $\hat n\in V^+$ on the axis,
+\begin{equation}\label{eq:axis}
+B=c\,J(\hat n),\qquad J(\hat n)=\cl{\hat n}\,\omega_T,\qquad \cl{\hat n}=-J(\hat n)\,\omega_T .
+\end{equation}
+This is the relation $J=\gamma^0T$ of Part~I (Remark~2.18). There the clock is given and $J$ follows; here $J$ enters as the charge and the clock follows. With the orientation of the triple fixed, reversing the charge reverses the direction of time.
+\checks{oc-5}
+
+\begin{corollary}[One light, one clock]\label{cor:share}
+Let several fields of matter on $\R^{3,3}$ with positive laws, each propagating in at least three directions, carry charges $Q_j=q_jB+i\alpha_j$ with the same bivector $B\ne0$ and $q_j\ne0$. Then their spaces $W_j$ lie in the same four-space $\ker b$, and $W_j=\ker b$ if $\dim W_j=4$.
+\end{corollary}
+\begin{corollary}[The charge is abelian]\label{cor:ab}
+The bivectors $B\in\spin(3,3)$ that generate symmetries \eqref{eq:inv} of a positive law on $W$, $\dim W\ge3$, form an algebra of dimension at most one.
+\end{corollary}
+\begin{proof}
+They annihilate $W$, so they lie in the rotation algebra of $W^\perp$, which has dimension two or three and signature $(2,0)$, $(0,2)$, $(2,1)$ or $(1,2)$. They preserve a positive form, so they generate a group with compact closure, and the compact connected subgroups of $SO(2)$ and $SO(2,1)$ have dimension at most one.
+\end{proof}
+\checks{oc-7}
+Light is the gauge field of an abelian charge. On the first rung this is the only possibility for a charge of the arena itself. (The other generators of the algebra $\mathfrak g_1=\su(2)$ of Part~II do not lie in $\spin(3,3)$, Part~III, Proposition~8.13, and are not touched by this.)
+
+The charge of \cref{thm:charge} is $J$. In Part~I it is the interior charge and the imaginary unit of the Dirac theory; it is \emph{not} the electric charge of a family of particles, which appears at the higher rungs and contains other generators. For a field whose charge is only a phase, $B=0$, \cref{thm:one} still gives one clock, but light does not say which.
+
+\subsection{The electric charge at the second rung}\label{sec:electric}
+On $\R^{3n,3n}$ \cref{thm:one} holds unchanged: one clock and at most $3n$ spaces. The bivector charges of a law on a space of signature $(1,3n)$ form $\so(3n-1)$, the rotations of the other times. For $n\ge2$ a single charge no longer needs to leave one time (oc-8), and the electric charge has to be examined itself.
+
+\paragraph{Conventions (Part~II, Sections 1.4, 7.1 and 8.5).} The arena of the second rung is $\R^{6,6}$ with generators $E_1,\dots,E_{12}$ acting on $\R^{64}$. The six times are $E_1,E_2,E_3,E_7,E_8,E_9$; the six spaces are $E_4,E_5,E_6,E_{10},E_{11},E_{12}$. $\Gamma$ is the product of all twelve, $\Gamma^2=1$. The four-plane of Part~II is $\langle E_1;E_4,E_5,E_6\rangle$ with the clock $E_1$. With $\omega_N=E_{10}E_{11}E_{12}$,
+\begin{gather*}
+H_1=\tfrac12E_2E_3,\qquad H_2=\tfrac12E_7E_8,\qquad H_3=\tfrac12E_9\Gamma,\qquad B-L=\pm\tfrac23(H_1+H_2+H_3),\\
+T_{3L},T_{3R}=\tfrac12(1\pm\omega_N)\,\tfrac12E_{11}E_{12}=\tfrac14(E_{11}E_{12}\mp E_{10}),
+\end{gather*}
+because $\omega_NE_{11}E_{12}=-E_{10}$. So the electric charge and the hypercharge are
+\begin{equation}\label{eq:Q}
+\begin{aligned}
+Q_{\rm em}&=T_{3L}+T_{3R}+\tfrac12(B-L)=\tfrac12E_{11}E_{12}\pm\tfrac13(H_1+H_2+H_3),\\
+Y&=T_{3R}+\tfrac12(B-L)=\tfrac14(E_{11}E_{12}+E_{10})\pm\tfrac13(H_1+H_2+H_3).
+\end{aligned}
+\end{equation}
+These are antisymmetric real matrices with the charges of one family (Part~II, Theorem~8.8). The choice of $E_{10}$ as the axis is a choice of basis in the weak algebras. The generators $E_9\Gamma$ and $E_{10}$ are not bivectors, so \cref{thm:charge} does not apply directly.
+\checks{ec-1}
+
+\begin{theorem}[Directions allowed by a charge]\label{thm:main}
+Let $X=\alpha_1E_2E_3+\alpha_2E_7E_8+\alpha_3E_9\Gamma+\alpha_4E_{11}E_{12}+\alpha_5E_{10}$ with real coefficients, and let a positive law \eqref{eq:law} on $W\subseteq\R^{6,6}$, $\dim W\ge2$, be invariant under $X$.
+\begin{enumerate}
+\item Every term with a nonzero coefficient excludes the directions that occur in it: $W$ is orthogonal to $E_2,E_3$ if $\alpha_1\ne0$, to $E_7,E_8$ if $\alpha_2\neq0$, to $E_9$ if $\alpha_3\ne0$, to $E_{11},E_{12}$ if $\alpha_4\neq0$, and to $E_{10}$ if $\alpha_5\ne0$.
+\item Conversely, if $\alpha_1,\alpha_2,\alpha_3\ne0$, the law $A(n)=E_1\cl n$ is positive and invariant on the whole space of the directions that remain.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) As before, $\cl m\cl n$ commutes with $X$ for $A(m)>0$ and $n\in W$, $n\perp m$, $n\ne0$, and $\langle m,n\rangle$ has signature $(1,1)$. We sort the equation $[X,\cl m\cl n]=0$ by degree. The commutator of a bivector with a bivector is a bivector. The commutator $[E_{10},\cl m\cl n]$ is a vector. $\Gamma$ commutes with bivectors, so $[E_9\Gamma,\cl m\cl n]=[E_9,\cl m\cl n]\Gamma$ is a vector times $\Gamma$, of degree $11$. The three parts are linearly independent, so each vanishes.
+
+\emph{Degrees $11$ and $1$.} $[\cl v,\cl m\cl n]=2\bigl(\eta(v,m)\cl n-\eta(v,n)\cl m\bigr)$ vanishes only if $v$ is orthogonal to $m$ and $n$. This applies to $v=E_9$ if $\alpha_3\neq0$ and to $v=E_{10}$ if $\alpha_5\ne0$.
+
+\emph{Degree $2$.} The bivector part of $X$ generates a map $b$ that rotates the planes $\langle E_2,E_3\rangle$, $\langle E_7,E_8\rangle$, $\langle E_{11},E_{12}\rangle$ with speeds proportional to $\alpha_1,\alpha_2,\alpha_4$. As in the proof of \cref{thm:charge}, $b$ maps $\langle m,n\rangle$ to itself and has real eigenvalues there. But $b$ is antisymmetric in the standard basis, so its eigenvalues are imaginary and it is diagonalisable; hence it vanishes on $\langle m,n\rangle$. So $m$ and $n$ are orthogonal to every plane with a nonzero coefficient. Since $W$ is spanned by $m$ and such $n$, this is (i).
+
+(ii) The remaining directions are $E_1$ and spaces, so $E_1\cl n$ is symmetric, and it is $1$ for $n=E_1$. $E_1E_i$ commutes with the bivectors that contain neither index, with $E_9$ and with $\Gamma$, and with $E_{10}$ if $i\ne10$; if $\alpha_5\neq0$, $E_{10}$ is not among the remaining directions.
+\end{proof}
+\checks{ec-2, ec-3, ec-4}
+
+\begin{corollary}[The charges of the family]\label{cor:table}
+The largest spaces allowed by the charges are those of \cref{tab:charges}.
+\end{corollary}
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{6.0cm}L{5.4cm}L{2.6cm}@{}}\toprule
+charge & directions that remain & times, spaces\\\midrule
+$H_1=\frac12J$, the charge of the first rung & all except $E_2,E_3$ & $4,\ 6$\\
+$T_{3L}$, or all of $\su(2)_L$ & all except $E_{10},E_{11},E_{12}$ & $6,\ 3$\\
+$B-L$, or all of colour $\su(3)$ & $E_1;\ E_4,E_5,E_6,E_{10},E_{11},E_{12}$ & $1,\ 6$\\
+\textbf{electric charge} $Q_{\rm em}$ & $E_1;\ E_4,E_5,E_6,E_{10}$ & $\mathbf{1,\ 4}$\\
+\textbf{hypercharge} $Y$, or $Q_{\rm em}$ and $T_{3L}$ & $E_1;\ E_4,E_5,E_6$ & $\mathbf{1,\ 3}$\\
+all $21$ generators of $\su(4)\oplus\su(2)\oplus\su(2)$ & $E_1;\ E_4,E_5,E_6$ & $1,\ 3$\\\bottomrule
+\end{tabular}
+\caption{Directions of the second rung in which matter with a given charge can propagate. A row with more than one time does not mean that matter propagates in all of them: a positive law lives on a part of the space with one clock (\cref{thm:one}), but the charge does not say which.}\label{tab:charges}
+\end{table}
+\begin{proof}
+Read the coefficients from \eqref{eq:Q}. Colour $\su(3)$ contains $H_1-H_2$ and $H_2-H_3$, which exclude the five times; it commutes with the forms $E_1E_i$, $i\in\{4,5,6,10,11,12\}$, since $\su(4)$ is generated by products of two among $E_2,E_3,E_7,E_8,E_9$ and $\Gamma$, and these commute with $E_1E_i$. The weak generators are combinations of the $E_i$ and $E_iE_j$ with $i,j\in\{10,11,12\}$; $\su(2)_L$ contains $\frac14(E_{11}E_{12}-E_{10})$ and its cyclic images. All of them commute with $E_1E_4,E_1E_5,E_1E_6$.
+\end{proof}
+\checks{ec-2, ec-8}
+
+So for the electric charge the answer is: \emph{one time, yes; three spaces, no}. The time is selected by the part $B-L$ of the charge. The number of spaces is cut by the weak part, and the electric charge contains only the rotation $E_{11}E_{12}$ of the weak directions, not their axis.
+
+\begin{remark}[Why a rotation is not enough]\label{rem:odd}
+The second rung has five times besides the clock, an odd number. A rotation of these times always leaves at least one of them fixed, so no charge made of bivectors of the five times leaves the clock alone. The fifth time is excluded by $H_3=\frac12E_9\Gamma$, which is not a rotation of the arena. In Part~II this generator comes from the rule that replaces the clock $E_1$ by $\Gamma$, the \emph{field reading}. With $E_1$ kept one has $\frac12E_9E_1$ instead; then $\frac12(E_2E_3+E_7E_8+E_9E_1)$ turns all six times, the clock included, and no positive law is left. So the transport rule of Part~II is what makes the charge compatible with a clock.
+\end{remark}
+\checks{ec-6}
+
+\subsection{The fourth space}\label{sec:fourth}
+\paragraph{What it is.} $E_{10}$ is the axis of the rotation $T_{3L}+T_{3R}=\frac12E_{11}E_{12}$, and $T_{3L}-T_{3R}=-\frac12E_{10}$. A motion along $E_{10}$ is neutral for light but not for weak isospin. The forms $E_1E_{10},E_1E_{11},E_1E_{12}$ span with the form $E_1$ a real four-dimensional representation, neutral under $\su(4)$ and of spin $\frac12$ under each weak factor, the $(1,2,2)$ of $\su(4)\oplus\su(2)_L\oplus\su(2)_R$ (ec-10, ec-11). The unit form $E_1E_1$, the density, does not belong to it; it is invariant under all $21$ generators. If $T_{3R}$ is turned against $T_{3L}$, the charge changes and can leave $(1,5)$; the electroweak mass kernel of Part~II, Proposition~9.4, is neutral only for the orientation in \eqref{eq:Q}, so the mass fixes the case treated here (ec-5).
+
+\paragraph{Mass does not remove it.} The mass kernels neutral under $Q_{\rm em}$ and colour that mix with this direction are $M_1=E_1\omega_N$ and $M_2=M_1E_1E_4E_5E_6$. They are real and antisymmetric, they anticommute, and each has the square $-1$. So the Hermitian matrices in \eqref{eq:law} are $M=im(\cos\theta\,M_1+\sin\theta\,M_2)$. A wave with momentum $(\bk,k_5)$, $k_5$ along $E_{10}$, then has the frequency
+\begin{equation}\label{eq:fourth}
+k_0^2=\bk^2+(k_5\pm m\cos\theta)^2+m^2\sin^2\theta .
+\end{equation}
+For $\theta=\frac\pi2$ this is an ordinary relativistic massive field in $1+4$ dimensions, neutral as electric charge and colour require. Light, colour and mass together therefore do not exclude a fourth space.
+\checks{ec-9}
+
+\paragraph{The weak interaction does.} In the electroweak theory $\su(2)_L$ and $Y$ are gauged, and the law stays invariant under them after the vacuum has given masses to $W$ and $Z$. By \cref{tab:charges} a term $E_1E_{10}\,\partial_{10}$ with a constant coefficient is then forbidden. A term in which a field in the representation $(1,2,2)$, such as the Higgs field, multiplies the derivative would be invariant; it is of higher order and lies outside \eqref{eq:law}. With a law of the form \eqref{eq:law} the result is exactly the four-plane that Part~II puts in by hand. This agrees with Part~III, Theorem~8.20(iv): momenta along $E_{10},E_{11},E_{12}$ keep colour, $B-L$ and the electric charge, and make the weak interaction vector-like. The clock is protected by $B-L$, hence by electricity; the number three of spaces is protected by the weak interaction.
+
+\paragraph{The third rung.} The electric charge of Part~I at the third rung (Section~8.2 and Remark~8.61) consists of bivectors only, $-\frac12E_7E_{13}-\frac16(E_{10}E_{16}+E_{11}E_{17}+E_{12}E_{18})$. The degree-$2$ part of the proof applies, and the directions that remain are $7$ times and the $3$ spaces $E_4,E_5,E_6$. So there the charge gives exactly three spaces and does not select a time: at the third rung colour rotates spaces, while at the second it acts on times.
+\checks{ec-7}
+
+\paragraph{Several families.} Why should all families have the same clock? On the first rung \cref{cor:share} gives the reason: the charge has the same bivector for all of them. For the families of Part~III the reason is the same. There the fermions take values in $\R^{64}\otimes F$ with a space $F$ of flavours (Definition~11.9). The Clifford elements act on the first factor, and in the gauge generators $\Gamma$ is replaced by $\Gamma\otimes Z$, where $Z$ is symmetric with $Z^2=1$; the eigenvalue $1$ belongs to families and $-1$ to mirror families. \Cref{thm:main} and its proof remain valid: the term $\alpha_3E_9\Gamma\otimes Z$ gives a commutator of degree $11$, tensored with the invertible $Z$, and this is again independent of the other terms. So every positive law \eqref{eq:law} that is invariant under the hypercharge propagates inside $\langle E_1;E_4,E_5,E_6\rangle$, for the three light families as well as for the heavy ones and for any mass matrix, and if it uses four directions, it uses exactly these. All families then have one cone and one clock. What is put in is that the Clifford multiplication of $\R^{6,6}$ is the same for all flavours and that the third constituent carries flavour but no charge; with the charge of the previous paragraph the argument fails.
+\checks{ec-12}
+
+\paragraph{Limits.} The charge $Q_{\rm em}$ is built from the five times other than $E_1$, so the clock is already set apart in its definition, and any of the six times could play this part. The gauge group rests on the hypotheses (A1), (A2) and (A4) of Part~II. What is shown is that clock and charge fit together and determine each other, not that either follows from nothing.

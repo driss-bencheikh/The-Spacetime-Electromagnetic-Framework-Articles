@@ -1,0 +1,114 @@
+87 checks passed, 0 failed; 8 of 8 scripts ended without error
+Python 3.13.18, numpy 2.5.3, scipy 1.18.1, sympy 1.14.0
+
+== cf_checks.py: light alone, the weights as fields
+PASS cf-1: energy density = E(A-Kr)E/2 + B(A+Kr)B/2; covariance under SO(3,C); X and K span all 21 quadratic forms
+PASS cf-2: n.Xn = 0 on all null n: 2 real dimensions (complex multiples of 1); n*Kn = 0 on all null n: 0
+PASS cf-3: 60 random laws within 2 per cent of Maxwell: 60 have negative energy for some observer; Maxwell with an axion constant: least eigenvalue 1.000
+PASS cf-4: observer moving along axis 3: Re X' = diag(x1 ch^2 - x2 sh^2, x2 ch^2 - x1 sh^2, x3), positive iff v^2 < min(x1/x2, x2/x1)
+PASS cf-5: invariant quadratic forms on Y: 2 (Re, Im of tr Y^2), signature (5, 5); a boost shrinks a null Y to 2.5e-03
+PASS cf-6: X with X^2 = 1, det X = 1, X != 1: q_X is F^2/2 of the metric that exchanges time with a length in a plane (20 random positions)
+PASS cf-7: the traceless part of the weights leaves Re(q^2/mu)/12 = (1/2)(S,P)(2/3)R(S,P)^T with R = [[a,b],[b,-a]], 1/mu = a+ib, trace zero
+PASS cf-8: across a weak B the two indices are n - 1 = lambda B^2/2 with lambda the eigenvalues of N; the frozen common weight always gives one mode faster than light
+PASS cf-9: Born-Infeld: W = b^2 (cosh d(x,1) - 1); D.H = E.B iff W is constant on hyperbolic circles about 1; ModMax: d(x,1) = gamma
+PASS cf-10: random strong backgrounds: Born-Infeld splitting below 1e-07 (double roots, numerical), never above c; ModMax has one mode at c (to 1e-07) and splits
+PASS cf-11: Lorentz-invariant two-derivative terms (dY dY): (2, 2) for the two orientations, only Re(nu dY.dY), so five components of ten have the wrong sign
+PASS cf-12: C F F = -4 Re(z^T Q z), Q = electric + i magnetic part; Schwarzschild: no splitting along the radius, speed shifts -+12 lambda GM/r^3 across it; with the QED coefficient alpha/(30 pi)
+PASS cf-13: isotropic law with light speed c': positive iff v^2 < min(c'^2, 1/c'^2); 40 of 40 random k_F of size 1e-3 fail for some observer
+PASS cf-14: 12 random laws, no metric used: positive on n^M* (418 conormals), negative on L^2(ann u) (588 directions); both sets are +-convex cones and n(u) > 0 throughout
+PASS cf-15: boundary of the worldline cone: each u meets a light covector k with k(u) = 0; boundary of the space cone: light covectors, not degenerate in 72 of 72 cases
+PASS cf-16: metric laws: the two cones are the timelike vectors and covectors, exactly dual; weights: along an axis v < r and slowness < r, while the dual cone allows slowness < 1/r
+PASS cf-17: signs of the weights: a positive frame exists iff x1 x2 x3 > 0; time axis {'+++': 0, '+--': 1, '-+-': 2, '--+': 3}
+PASS cf-18: for u in U and k(u) = 0 the form on k^M* has signature (1,2), so k is not light; 2 + 2 real crossings on every line; 12 generic laws split, 6 metric laws have double roots
+PASS cf-19: N-invariant laws: 5, boost weights [0.0, 0.0, 2.0, 2.0, 2.0]; weight 0 is Maxwell and axion, weight 2 has rank 2 < 6
+numbers: PVLAS |Delta n| < 46e-23 at 2.5 T, so |a| < 1.10e-22 T^-2 and |a|^(-1/2) > 9.5e+10 T; QED Delta n/B^2 = 3.96e-24 T^-2
+ALL PASS
+
+== cf_recheck.py: cones from the law, independent code
+PASS cf-20: exact, all 21 coefficients free: det M(s) has degree 4 in s and the (k,k) entry does not depend on s
+PASS cf-21: 150 laws of the most general form with a positive pair, 1800 lines: n(u) > 0, both cones convex, 2 + 2 real light covectors, signature (1,2) if k(u) = 0, -G never positive; fast/slow ratio up to 9797
+PASS cf-22: orbit dimension of the symmetries on the positive motions: {'Maxwell': 4, 'Maxwell+axion': 4, "isotropic, c'=1.3": 4, 'two equal weights': 3, 'uniaxial eps only': 3, 'three weights': 1, 'Maxwell+.2 null (type N)': 3, 'Maxwell+.2|null|^2': 4, 'generic': 1}; it is 4 exactly for the laws of a metric (Maxwell + .2|null|^2 is the law of h^-1 + c nu nu)
+ALL PASS
+
+== cc_checks.py: light and matter
+PASS cc-1: arena: the invariant densities i(a wT + b wS)n on covectors have a spectrum symmetric about 0: no n gives a positive density
+PASS cc-2: arena: a density on three-covectors is positive exactly on the oriented positive-definite triples (|a|>|b|) or the negative-definite ones (|b|>|a|), never if a = b; positive cases by signature {(True, 2): np.int64(0), (True, 1): np.int64(0), (True, 3): np.int64(77), (True, 0): np.int64(0), (False, 1): np.int64(0), (False, 3): np.int64(0), (False, 2): np.int64(0), (False, 0): np.int64(68)}
+PASS cc-3: a triple gives a Euclidean form of determinant 1 on the half-spinor space M, and a positive form H on R^(3,3) with (eta^-1 H)^2 = 1
+PASS cc-4: field reading: the energy form of light with positive weights is a multiple of such a form H iff the three weights are equal
+PASS cc-5: matter: n(j) = psi* A(n) psi, so A(n) > 0 iff n > 0 on all currents (468 positive, 532 not): the space cone and the current cone are dual
+PASS cc-6: two components: det A(n) is a quadratic form of signature (1,3), its cone is the space cone, and all currents are null
+PASS cc-7: matter laws with transitive symmetry and other cones exist: the quadrant cone (4 components) and Lorentz_3 x R_+ (3 components)
+PASS cc-8: kinematics: a massive charge with motion u can emit a light quantum iff u is outside U (80 emitting with exact recoil, 98 not)
+PASS cc-9: stability: {'cherenkov': 2, 'decay': 2, 'both': 56, 'none': 0} for 60 pairs of different light and matter laws; with the same metric neither process occurs (12 cases)
+PASS cc-10: weights, and charges with limit speed cD on an axis: no Cherenkov radiation iff cD <= r, no decay of the fast light iff cD >= 1/r
+ALL PASS
+
+== oc_checks.py: positive matter, the charge
+PASS oc-1: a density beta n^ on a (tilted) subspace of R^(3,3) can be positive exactly on Lorentzian subspaces: (1,1), (1,2), (1,3), (2,1), (3,1); not on (0,2), (0,3), (2,0), (2,2), (2,3), (3,0), (3,2), (3,3), (0,0,2), (1,0,1), (1,2,1), (1,1,2), (2,2,1)
+PASS oc-2: for positive laws of general form the positive covectors are exactly one nappe of the light cone of W (1200 covectors)
+PASS oc-3: a charge in spin(3,3) that leaves a positive law invariant annihilates W; for dim W = 4 it is a multiple of the rotation of the complementary plane and W is its kernel (numbers of charges found by dim W: {4: {0, 1}, 3: {0, 1}})
+PASS oc-4: kernels of compact generators of so(3,3) have signature [(1, 1), (1, 3), (3, 1)]; no generator has a kernel of dimension above 4
+PASS oc-5: n = -J T: with the oriented triple the charge J fixes the clock direction, and reversing the charge reverses it
+PASS oc-6: space-isotropic laws: a positive covector gives a positive covector in the temporal triple; the law e1(n1 e1 + i n2 e2 + i n3 e3 + n_S) on all six directions is positive on a cone of signature (1,5) and symmetric under rotations about e1
+PASS oc-7: so(3) of the times, so(3) of the spaces and two independent commuting charges leave no Lorentzian space of three or more directions
+PASS oc-8: second rung: the charges of the law on (1,6) form an algebra of dimension 10 = dim so(5)
+ALL PASS
+
+== ec_checks.py: the electric charge at the second rung
+PASS ec-1: on the left-handed fields (two Lorentz components each) 6Q has the values {-6: 2, -4: 6, -2: 6, 0: 4, 2: 6, 4: 6, 6: 2} and 6Y the values {-4: 6, -3: 4, 0: 2, 1: 12, 2: 6, 6: 2}: one family
+PASS ec-2: directions left by a charge, (times, spaces): H1 (charge of the first rung) (4, 6), B-L (1, 6), colour (1, 6), T3L (6, 3), su(2)_L (6, 3), Q (1, 4), Y (1, 3), all (1, 3)
+PASS ec-3: for 116 random directions m, tilted ones included, a space of three or more neutral directions through m exists only inside the listed one
+PASS ec-4: the law E1 n^ is positive and Q-invariant on the (1,4) space, Y-invariant on (1,3); the fifth direction E10 is Q-neutral but breaks Y and T3L
+PASS ec-5: orientation of T3R against T3L: {'aligned': {(1, 4)}, 'opposite': {(1, 5)}, 'general': {(1, 4)}}; the mass G2 wS is neutral only for the aligned one, so the electroweak vacuum gives (1,4)
+PASS ec-6: with rotations of the six times only, (E2 E3 + E7 E8 + E9 E1)/2, the directions left are (0, 6): no time, so no positive density
+PASS ec-7: third rung, charge Bem of Part I: directions left (7, 3); colour alone (9, 3), with both weak factors (5, 3): three spaces, but not one time
+PASS ec-8: all 21 gauge generators keep the four kinetic forms of E1, E4, E5, E6; no combination of the other three spaces is kept by su(2)_L
+PASS ec-9: M1 = E1 wN and M2 = M1 Om are real, antisymmetric, of square -1, anticommute, and are neutral under Q and colour; with the Hermitian mass i m (cos t M1 + sin t M2): w^2 = k^2 + (k5 +- m cos t)^2 + m^2 sin^2 t (largest difference 0e+00)
+PASS ec-10: the forms E1 E10, E1 E11, E1 E12 with the form E1 span one real four-dimensional space with both weak Casimirs -3/4 and no su(4) action: a (1,2,2); the unit form is invariant and does not belong to it
+PASS ec-11: stabilisers in the gauge algebra: E1 E10 18, G2 wS 18
+PASS ec-12: families and mirror families (clock image Gamma or -Gamma): the electric charge leaves the same (1,4) directions, the hypercharge the same (1,3)
+ALL PASS
+
+== la_checks.py: light outside the four directions
+PASS la-1: K = Lm = 1 is -F_MN F^MN/4 with the metric of signature (3,3)
+PASS la-2: modulo gauge, det = +- K p^2 (q^2 + K p^2)^3 (K q^2 + Lm p^2), q^2 = w^2 - k^2: three modes with w^2 = k^2 - K p^2, one with w^2 = k^2 - (Lm/K) p^2
+PASS la-3: no growing mode iff K < 0 and Lm >= 0 (or K = 0); energy density >= 0 iff K <= 0 and Lm >= 0
+PASS la-4: arena metric, source of finite duration: the field equations give F_MN(t) = [e^(l t) S(l) - e^(-l t) S(-l)]/(2 l), l^2 = p^2 - k^2 (rel. error 1e-09, Gauss 4e-13), for F_mu nu and F_mu a
+PASS la-5: a source of the form box K leaves no growing field (ratio 2e-06); for K = -1 and K = 0 velocities stay bounded up to t = 40 (largest change 0.02)
+PASS la-6: the only bounded solution of A'' - l^2 A = J is -int e^(-l|t-s|) J ds/(2 l); it is nonzero before the source starts (value -2.0e-04 one unit earlier)
+PASS la-7: K > 0: a moving charge can emit a wave with normal dependence for every wave number k < 2|P|, with positive frequency; K < 0: q^2 = |K| p^2 exceeds 4 m^2 for large p
+PASS la-8: the determinant of matter without normal derivative is a sum over the leaves, invariant under a different gauge function on each leaf, and quadratic in the field strength of each leaf
+PASS la-9: complement of W: (2, 0) at the first rung, (5, 3) at the second; static potentials cos(a r)/r for K > 0 and e^(-a r)/r for K < 0
+ALL PASS
+
+== lg_checks.py: gravity on the leaves
+PASS lg-1: no normal momentum in all 29 fields: only I_F (Part III, nm-6); in the metric of the leaves and of the normal plane: 5 combinations, among them G = R - 2I_F + I_S - 3/4 I_T - 2J_A + 2J_S - J_T - R_PP
+PASS lg-2: G: leaf metric with the four-dimensional Einstein-Hilbert form at every normal momentum (gauge invariant on the leaf, rank 6), the normal metric only through its volume times R_4, and the complement n only in the product with the curvature of the tilts
+PASS lg-3: R + c_E N_E on transverse traceless leaf metrics is proportional to q^2 + (1 + c_E) p^2: arena 1, leafwise 0 at c_E = -1, flipped -1
+PASS lg-4: leaf matter with normal-momentum current J: the equations of G are solvable, those of the flipped R[g~] only for J = 0, unless the tilts get terms of their own
+PASS lg-5: static source: gamma = 0.500 if the volume of the normal plane is a free field, 1.000 if it is fixed
+PASS lg-6: a leaf field with several normal wave numbers: the current J^mu_a = Re psi^* A^mu (-i d_a) psi is conserved on every leaf and not zero
+PASS lg-7: a source that emits ordinary gravitational waves has a nonzero spin-2 part at nearby normal momenta (same helicity-2 amplitude in the limit p -> 0)
+PASS lg-8: at c_E = -1 the frame action removes the normal momentum from spin 2 only; G removes it from the whole leaf metric
+ALL PASS
+
+== new_checks.py: statements added in the paper
+PASS new-1: energy density w = Re(f*Xf)/2 + Re(f^T K f)/2; Lorentz matrices act on f by SO(3,C), X -> OXO^T, K -> O'KO^T with O' the conjugate (60 random laws, largest error below 1e-9)
+PASS new-2: X and K are all local linear laws: rank 36; those with a Lagrangian (X symmetric, K Hermitian): rank 21
+PASS new-3: laws as 6x6 matrices, observers as Lorentz matrices (2500): Maxwell with and without axion term has least energy 0.500, 0.500; changed by 5 per cent, 40 of 40 general laws and 40 of 40 pure skewon laws have negative energy for some observer
+PASS new-4: antisymmetric part of X: w = x_r(E^2+B^2)/2 + Im xi.(E x B), and Im(O xi) grows without bound under boosts: 150 of 150 such laws and 150 of 150 with an anti-Hermitian K of size 0.001 to 0.1 have negative energy for some observer
+PASS new-5: positive laws with real or complex matrices on tilted planes and three-spaces: every bivector charge annihilates W, a phase changes nothing (dimensions of the charge algebra by dim W: {(2, 'special'): [2], (3, 'special'): [1], (2, 'generic'): [0], (3, 'generic'): [0]})
+PASS new-6: the field equation d^mu F_mu nu + kappa d_a F_a nu = J_nu follows from the Lagrangian, and (d_t^2 - Laplace_x + kappa Laplace_y) F_mu nu = d_mu J_nu - d_nu J_mu is an identity for all kappa, lambda (symbolic)
+PASS new-7: a source of finite duration, full equations for five pairs (kappa, lambda) with kappa of both signs: afterwards F_mu nu = [e^(lt)S(l) - e^(-lt)S(-l)]/(2l), l^2 = kappa p^2 - k^2, independent of lambda (largest relative difference 2e-10)
+PASS new-8: 36 general laws with a positive pair: of 2160 random motions the 182 with positive energy are annihilated by no light covector, the 1978 others by at least one (20 of them found by minimising)
+PASS new-9: the standard example (W = <e1; e4,e5,e6>, A(n) = e1 n, M = m e1, Q = J, Maxwell's law) satisfies every assumption of Theorem A; frequencies k0^2 = k^2 + m^2
+PASS new-10: at a point, d_a h (10 numbers) and its first derivatives along the leaf (40 numbers) can be shifted to any value by the first and second derivatives of zeta: ranks (10, 40)
+PASS new-11: thresholds for c' - 1 = -3e-20 (radiation of electrons): 2.1e+15 eV; for c' - 1 = 6e-21 (decay of light into electron pairs): 9.3e+15 eV
+PASS new-12: conditions from observers near the speed of light in 1, 2, 3, 4 directions: ranks [12, 24, 32, 34] (e1, e2, e3, -e1) and [12, 24, 32, 34] (random), and only Maxwell and axion are left; five directions on a circle: [12, 24, 32, 32, 32]; with fields fixed in the laboratory, +-e1, +-e2, e3: [8, 16, 24, 32, 34]. Other laws pass on a circle: least 2w 0.50 on a great circle (-40688 along its axis), 0.89 on a small one (at most -24 for 25 random directions); Maxwell's law of the metric g of the proof on 12 random circles: positive for all observers along the circle, and for 360 random observers exactly if 1 - c h(a, u)^2 > 0, exceptions: 0
+PASS new-13: the invariant densities on two-forms are the combinations of w_T s (symmetric) and i w_S s (Hermitian): dimension 2; 600 of them, half on planes, on one to three copies of the spinors: trace zero and both signs
+PASS new-14: a source of case (i): A = (0, d_2 chi, -d_1 chi, 0; 0, 0) with an arbitrary function chi solves all field equations for the conserved current J = (d_t^2 - Laplace_x + kappa Laplace_y) A, for every kappa and lambda (symbolic); it ends where chi ends, and F_12 is not zero
+PASS new-15: light of speed 1/2 and a charge exactly at the threshold, p = (2,1,0,0): the light covector k = (1,-2,0,0) vanishes on the motion, (p - lambda k)^2 - p^2 = -3*lambda**2, and k(p) >= 0 for all other directions (200000): nothing is emitted
+PASS new-16: kappa > 0, fixed normal wave number p: a charge with momentum P can radiate exactly if |P| > sqrt(kappa) |p|/2 (300 pairs, 0 exceptions)
+PASS new-17: L = S + alpha S^3 in a magnetic field: v^2 = (4 + 15 alpha B^4)/(4 + 3 alpha B^4) and 1, although N = 0; the circle at hyperbolic distance gamma from x = 1 is cosh g + sinh g cos t + i sinh g sin t (symbolic)
+PASS new-18: changes of coordinates with vanishing first normal derivative shift only the second normal derivatives of h, by a Lie derivative that takes every value (rank 30); those with a first normal derivative shift d_a h by a Lie derivative (largest differences 3e-06, 4e-06)
+ALL PASS

@@ -1,0 +1,68 @@
+\section{Matter: a positive density allows one clock}\label{sec:matter}
+
+\subsection{Laws of matter}
+Let $\psi$ take values in $\Sp\otimes\C^k$, or in any complex module of the Clifford algebra of $\R^{p,q}$. A \emph{law of matter} on a subspace $W\subseteq\R^{p,q}$ is a first-order law
+\begin{equation}\label{eq:law}
+L=\tfrac i2\bigl(\psi^*A^\mu\partial_\mu\psi-\partial_\mu\psi^*A^\mu\psi\bigr)-\psi^*M\psi,\qquad A(n)=\beta\,\cl n\ \text{ Hermitian for all }n\in W,
+\end{equation}
+with derivatives in the directions of $W$ only and $M$ Hermitian. So the law uses the Clifford multiplication of the arena; the matrix $\beta$ is free, and no invariance is assumed. The current $\psi^*A^\mu\psi$ is conserved, and the density on a space with covector $n$ is $\psi^*A(n)\psi$. The law is \emph{positive} if $A(m)>0$ for some $m\in W$. A field without such an $m$ has no probability density and, when quantised, states of negative norm.
+
+\subsection{Positive matter is Lorentzian}
+\begin{theorem}[Positive matter is Lorentzian]\label{thm:one}
+Let a law \eqref{eq:law} on $W\subseteq\R^{p,q}$, $\dim W\ge2$, be positive, $A(m)>0$. Then
+\begin{enumerate}
+\item $W$ is Lorentzian, and $m$ has the sign that occurs once;
+\item the covectors $n\in W$ with $A(n)>0$ are exactly the nappe of the light cone of $\eta|_W$ that contains $m$.
+\end{enumerate}
+Conversely, every Lorentzian $W$ carries a positive law. In particular $\dim W\le4$ in $\R^{3,3}$, with equality exactly for the signatures $(1,3)$ and $(3,1)$.
+\end{theorem}
+\begin{proof}
+$\beta\cl m$ is invertible, so $m^2\ne0$. Let $n\in W$, $n\perp m$, and $X=\cl m^{-1}\cl n$. Then $A(m)X=A(n)$ is Hermitian, so $X$ is self-adjoint for the inner product given by $A(m)$, and $X^2\ge0$. Since $\cl m$ and $\cl n$ anticommute, $X^2=-(n^2/m^2)\,1$. So $n^2/m^2\le0$, and if $n^2=0$, then $X=0$ and $n=0$. Hence $\eta$ is definite on $m^\perp\cap W$, with the sign opposite to that of $m^2$. This is (i).
+
+(ii) Write $n=am+n'$ with $n'\perp m$. Then $A(n)=A(m)(a+X')$ with $X'=\cl m^{-1}\cl{n'}$ and $X'^2=r^2$, $r^2=-n'^2/m^2\ge0$. For $n'\neq0$ both eigenvalues $\pm r$ occur, because $\cl m$ anticommutes with $X'$. So $A(n)>0$ if and only if $a>r$, that is, $a>0$ and $n^2/m^2>0$.
+
+Conversely, let $W$ be Lorentzian and $m\in W$ a unit vector of the sign that occurs once. Complete $m$ and an orthonormal basis of $m^\perp\cap W$ to an orthonormal basis of $\R^{p,q}$. The products of its Clifford elements form, up to sign, a finite group. Averaging an inner product of the module over this group gives an invariant one, $\psi^*H\psi$ with a positive matrix $H$. For it every basis element is unitary, hence self-adjoint if its square is $1$ and anti-self-adjoint if its square is $-1$. If $m^2=1$, take $\beta=H\cl m$: then $A(m)=H>0$, and $A(n)=H\cl m\cl n$ is Hermitian for $n\in m^\perp\cap W$, because the product of a self-adjoint and an anti-self-adjoint element that anticommute is self-adjoint. If $m^2=-1$, take $\beta=-H\cl m$. A Lorentzian subspace of $\R^{3,3}$ has at most $1+3$ dimensions.
+\end{proof}
+\checks{oc-1, oc-2}
+So the number of clocks is not a separate assumption. A Dirac field cannot propagate in two times and in space with a positive density, and it cannot propagate in more than four directions of $\R^{3,3}$. The two maximal cases are mirror images under the exchange of time and space, which the algebra does not distinguish; we take $(1,3)$ below. The field may still depend on the other two times. The law then contains no derivative along them, and the values at different points of these directions are not related by it (compare Part~III, Proposition~8.11).
+
+\Cref{thm:one} is known in essence: for the irreducible module of an even-dimensional space, Besnard and Bizi \cite[Theorem~1]{BesnardBizi} characterise Lorentzian signature by the existence of a vector that makes the invariant form on spinors definite, after Robinson \cite{Robinson} and Baum \cite{Baum}. The version here allows any $\beta$, any module and any subspace, and the proof is a few lines of algebra.
+
+\begin{remark}[What the assumption excludes]\label{rem:six}
+The law $A(n)=e_1(n_1e_1+i\,n_2e_2+i\,n_3e_3+\sum_{a=4}^6n_ae_a)$ is Hermitian, has a positive density and propagates in all six directions, with a cone of signature $(1,5)$: two of the times act as space. It uses $ie_2,ie_3$ and not the multiplication of the arena. This is the \emph{flipped metric} of Part~III, Theorem~8.8. So the bound of four directions rests on the assumption that matter sees the split form $\eta$. Even in the flipped law only one time is a time.
+\end{remark}
+\checks{oc-6}
+
+\subsection{With full symmetry a density needs a triple}
+A law that is invariant under all rotations and boosts of the arena has no clock at all. Here is the precise statement. The invariant bilinear forms on $\Sp$ are the combinations of $\psi\T\omega_T\varphi$ and $\psi\T\omega_S\varphi$. For $\tau\in\Lambda^3V$ let $\cl\tau$ be its Clifford element.
+
+\begin{theorem}[A density needs a triple]\label{thm:triple}
+\begin{enumerate}
+\item Let a first-order law on $\R^{p,q}$, $p,q\ge2$, with Hermitian matrices $A(n)$, be invariant under the identity component of the spin group. Then no covector gives a positive density.
+\item On $\R^{3,3}$ consider the invariant densities $P(\tau)=-a\,\omega_T\cl\tau+b\,\omega_S\cl\tau$, $a,b\in\R$, on $\tau=v_1\wedge v_2\wedge v_3$. If $|a|>|b|$, $P(\tau)$ is definite exactly when the triple $\langle v_1,v_2,v_3\rangle$ is positive definite; if $|b|>|a|$, exactly when it is negative definite; if $|a|=|b|$, never. The sign is fixed by the orientation of the triple.
+\item On $\R^{3,3}$ let an invariant Hermitian density, on one or several copies of $\Sp$, have no argument or be linear in a two-form $\sigma\in\Lambda^2V$, simple or not. Then its trace is zero, so it is not definite.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Write $n=n_++n_-$. A rotation by $\pi$ in a positive plane containing $n_+$ and one in a negative plane containing $n_-$ give an element of the identity component that maps $n$ to $-n$. So $A(-n)=-A(n)$ is congruent to $A(n)$, and if one is positive, both are, which is impossible.
+
+(ii) $X\T\omega+\omega X=0$ for every bivector $X$ and $\omega=\omega_T,\omega_S$, so $P$ is equivariant, and by Witt's theorem a nondegenerate triple can be moved to a coordinate one. Let $R=-\omega_T\cl\tau$ and $\Gamma'=\omega_S\omega_T$. Then $\Gamma'^2=1$, $\tr\Gamma'=0$, and since $-\omega_T^2=1$, $P=(a+b\Gamma')R$. For the triple $\langle e_1,e_2,e_3\rangle$, $R=1$ and $P=a+b\Gamma'$. For $\langle e_4,e_5,e_6\rangle$, $R=\Gamma'$ and $P=a\Gamma'+b$. For a mixed coordinate triple, $R$ is up to sign a product of two or four different generators, with $R^2=1$, commuting with $\Gamma'$, and $\tr R=\tr\Gamma'R=0$. So $R$ has both signs on each eigenspace of $\Gamma'$, and $P$ is not definite. A degenerate triple contains a null vector $v$ orthogonal to it; then $\cl\tau$ has the factor $\cl v$ with $\cl v^2=0$, and $P$ is singular.
+
+(iii) Multiplication by $\omega_T$ identifies the bilinear forms on $\Sp$ with the Clifford algebra, that is, with $\Lambda^0\oplus\dots\oplus\Lambda^6$, as representations of the spin group. $\Lambda^2\cong\Lambda^4$ is the adjoint representation; it is irreducible, also over $\C$, and does not occur in the other summands. So the invariant densities on two-forms are $\omega_T\cl\sigma\otimes a+\omega_S\cl\sigma\otimes b$ with matrices $a,b$ that act on the copies, and those without argument are $\omega_T\otimes a+\omega_S\otimes b$. The elements $\omega_T,\omega_S,\omega_T\cl\sigma,\omega_S\cl\sigma$ are odd. They anticommute with the product of all six generators, which is invertible, so their traces vanish.
+\end{proof}
+\checks{cc-1, cc-2, new-13}
+Part~I found that every healthy Lorentzian sector uses a positive inner product, ``equivalently the temporal triple'' (Section~12.8). The theorem derives this: no covector and no two-form carries an invariant positive density, a triple does, and it must be a definite one. Whether it is the temporal or the spatial triple is decided by the law, through $|a|$ and $|b|$. A clock, a single direction, therefore needs a law with less symmetry. For the laws \eqref{eq:law} it comes from \cref{thm:one}. The next statement finds it for other laws as well, if they are symmetric under the rotations of space.
+
+\subsection{The clock of a law with spatial rotations}
+\begin{proposition}\label{prop:avg}
+Let a first-order law on $V=\R^{3,3}$ with Hermitian matrices $A(n)$, not necessarily of the form \eqref{eq:law}, have the set $N_D=\{n:A(n)>0\}\ne\emptyset$, and let it be invariant under the rotations of the spatial triple.
+\begin{enumerate}
+\item $C=N_D\cap V^+$ is a nonempty open convex cone. Its mean direction $\hat n$, the normalised integral of the unit vectors in $C$, is well defined.
+\item If the law is turned by a rotation $g$ of $V^+$, then $\hat n$ is turned by $g$. So every rotation of $V^+$ that is a symmetry of the law fixes $\hat n$, and the full group $SO(3)$ is never a symmetry.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+$N_D$ is open and convex, does not contain $0$, and is invariant under the compact group of spatial rotations. The average of an orbit in it lies again in $N_D$ and is fixed by the group, so it lies in $V^+$. $C$ is a convex cone that does not contain $0$, so some linear function is positive on it, and the integral is not zero. (ii) The construction uses only the Euclidean structure of $V^+$, which $g$ preserves.
+\end{proof}
+\checks{oc-6}
+So positivity breaks the symmetry between the three times, and for a law with the rotations of space it gives a definite clock among them. A law \eqref{eq:law} on a tilted $W$ does not have this symmetry; its clock is given by the nappe of \cref{thm:one} and need not lie in $V^+$. In no case does positivity say where the clock points: turning the whole law gives an equally good one, and no invariant condition can tell the positions apart. (Part~I, Theorems~12.8 and~12.9, and Part~III, Proposition~8.4, find the same for potentials.) In this respect the clock is like the direction of a magnet. ``Which of the three'' has no answer beyond this, and it needs none, because the three times are not distinguished before the choice.
