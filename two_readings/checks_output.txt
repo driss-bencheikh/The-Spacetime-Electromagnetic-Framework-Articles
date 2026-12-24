@@ -1,0 +1,18 @@
+PASS  1: M spinor: V = U + P with (sig P, sig U) = ((0, 2), (3, 1)), after det -1 ((2, 0), (1, 3)); M vector: V irreducible, commutant C; normaliser determinants; centralisers so(2) and 0
+PASS  2: dim Hom(V_D,V_F), (Sym^2 V_D,V_F), (Lambda^2 V_D,V_F), (V_D,M_F), (M_F,M_D) = (0, 0, 2, 1, 0); V_F -> U in degrees 1..4: (0, 0, 0, 0)
+PASS  3: generic field: 2-dim stabiliser without fixed vectors; null field: 2-dim stabiliser fixing the line of k_F; k_F equivariant under random Lorentz maps
+PASS  4: F^2 = -(E.B) 1; e_1..e_6 generate Cl(3,3); equivariance under all 15 generators of sl(4,R)
+PASS  5: -h^(-1)(F u) = (E.u, u0 E + u x B); F b_0 = E.c, F c^0 = B.b
+PASS  6: triples of b_mu and c^mu; octant planes; metric diag(sigma); (1/2)F^2 = +-(a^2 w^2 - (a.w)^2) on N_psi
+PASS  7: J_x^2 proportional to -diag(x_i^2); time axis of all eight sign patterns; speeds^2 x_l/x_j and x_j/x_l
+PASS  8: lambda, r commute; boosts e_k(1 +- omega_i omega_j)/2; two four-vectors, field module with dE = n x B, dB = -n x E; Pi invariant under both
+PASS  9: (d_t - D) displacement -> field and (d_t + D) field -> displacement on arbitrary functions; massless Dirac case
+PASS 10: (d_t - D)(phi b_0 - A.c) = Lorenz + field; (d_t + D) field = rho b_0 - J.c with the homogeneous equations
+PASS 11: loop error O(eps); light-like limits O(e^-s) for both readings, limit field null with k_F along k
+PASS 12: dA = R^w; F R = -(e/4 pi rho^2) R; F annihilates the covector R; E.B = 0, E^2 - B^2 = (e/4 pi rho^2)^2; invariant/energy = O(r^-2)
+PASS 13: pullback of the wedge pairing under duality; the quarter turn maps the plane of each octant to that of its opposite
+PASS 14: dim Hom(Sym^2 V_F, V_D) = 4; q invariant; s(w).s(w) = w; (stabiliser, fixed two-forms) for timelike, spacelike, light-like and zero y: ((3, 0), (3, 0), (3, 0), (6, 0))
+PASS 15: the eight planes miss exactly E_i B_i; J_i^2 = 4[(y^2 - x^2) + 2xy eps]
+PASS 16: force map equivariant under rho_field x rho_dis -> rho_dis; direct product loses the time component
+PASS 17: product of the operators is the wave operator; pure gauge; Hom from (1, U, W, V_F) into S: Section 5 ((0, 2, 0, 0), (2, 0, 0, 2), (0, 0, 4, 0)), restrictions of the half-spinors ((0, 0, 4, 0), (0, 2, 0, 0))
+ALL PASS
