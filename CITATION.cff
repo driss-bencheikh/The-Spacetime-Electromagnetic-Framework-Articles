@@ -26,16 +26,19 @@ keywords:
 references:
   - type: article
     title: "Displacements and Electromagnetic Fields in Signature (3,3)"
+    doi: 10.5281/zenodo.25615079
     authors: [{family-names: Bencheikh, given-names: Driss}]
     status: preprint
     year: 2026
   - type: article
     title: "One Clock from Three Times: Positivity, charge and stability in signature (3,3)"
+    doi: 10.5281/zenodo.25615273
     authors: [{family-names: Bencheikh, given-names: Driss}]
     status: preprint
     year: 2026
   - type: article
-    title: "Rounded Octants of R^{3,3}: Waves, Charges, Gravity and the Common Clock"
+    title: "Turning Octants: Waves, Charges, Gravity and the Common Clock in Signature (3,3)"
+    doi: 10.5281/zenodo.25615465
     authors: [{family-names: Bencheikh, given-names: Driss}]
     status: preprint
     year: 2026
