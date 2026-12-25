@@ -31,6 +31,10 @@ All three study the space R<sup>3,3</sup>, with three temporal and three spatial
 The physical laws used are the standard ones, and no new prediction is made. "Not found in the literature" in an article means that a limited search
 did not find a statement; it is not a claim of priority. The programs test identities and numbers in explicit cases; they do not replace the proofs.
 
+## Related work
+
+[`RELATED_WORK.md`](RELATED_WORK.md) lists papers by other authors that overlap with the framework, with what is shared, what differs and where they are cited.
+
 ## The three parts of the framework
 
 | part | title | record |
