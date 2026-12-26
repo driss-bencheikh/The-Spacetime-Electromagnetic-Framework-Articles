@@ -1,0 +1,87 @@
+\section{Many bodies}\label{cm:sec:many}
+\subsection{One clock for all}
+Let $n+1$ bodies have masses $m_a$, $M=\sum m_a$, and pair strengths $k_{ab}$ of the interior force. In the split interior their relative motion is an interior on $\R^{3n,3n}$ \cite[Theorem~7.6]{PartIII}; all orbits are bounded if all rates are positive, but the energy is not. We again assume (S$'$). Differences of positions form the space $\R^{3,3}\otimes\rho$, where $\rho=\R^{n+1}/\R(1,\dots,1)$ is acted on by the permutations of the bodies.
+\begin{theorem}[One clock]\label{cm:thm:clock}
+Let the positions form a subspace $U\subseteq\R^{3,3}\otimes\rho$ on which the energy, given by $-\eta$ and a positive form on $\rho$, is positive.
+\begin{enumerate}
+\item $\dim U\le3n$. If $\dim U=3n$ and $U$ is kept by the charge, then $U\subset W\otimes\rho$.
+\item If in addition $U$ is kept by all permutations of the bodies, then $U=u^\perp\otimes\rho$ with $u^\perp$ the space of $W$ orthogonal to one timelike line $u$. All bodies have the same clock.
+\item Without the permutations this is false for $n\ge2$: the differences may have different clocks. For $n=2$ even the cyclic permutations are not enough.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) The form has signature $(3n,3n)$, so $\dim U\le3n$. As in \cref{ci:thm:three}, $U=(U\cap\Pi\otimes\rho)\oplus(U\cap W\otimes\rho)$, and the first part is zero because the energy is negative there. (ii) Over $\R$ the representation $\rho$ of the permutations is irreducible and only the multiples of $1$ commute with it. So every invariant subspace of $W\otimes\rho$ has the form $S\otimes\rho$. Then $S$ is negative definite of dimension three in $W$, and its complement is one timelike line. (iii) Take $u_1\ne u_2$ and $U=u_1^\perp\otimes f_1\oplus u_2^\perp\otimes f_2$ for an orthogonal basis $f_1,f_2$ of $\rho$. For three bodies the cyclic permutations act on $\rho=\R^2=\C$ as multiplications by a phase, so the orthogonal complement of a complex vector $a+ib$, $a$ timelike and $b$ small and spacelike, is also kept, and it belongs to no real clock.
+\end{proof}
+\checks{ci-1 for the charge, cm-1}
+The clock of a bound system was found before as the direction of its total momentum \cite[Prop.~7.23]{PartIII}. The theorem adds that a clock of its own for each pair is excluded by the equality of the bodies. The assumption is about the rule for positions. The masses and the strengths may be different for each body.
+
+\subsection{The bounded motion}\label{cm:sec:main}
+Let $\Lambda$ be the matrix of the network, $\half\sum_{a<b}k_{ab}|r_a-r_b|^2=\half r\T\Lambda r$, let $y,p\in\R^{3n}$ be mass-scaled relative positions and momenta, $K$ the stiffness in these coordinates, and $\Omega=\sqrt K$ the rates.
+\begin{theorem}[$\R^{3n,3n}$ as phase space]\label{cm:thm:main}
+\begin{enumerate}
+\item The motion is bounded for all initial data if and only if $K$ is positive definite. For $k_{ab}\ge0$ this means that the network is connected. For three bodies it means $k_{12}+k_{13}+k_{23}>0$ and $k_{12}k_{13}+k_{12}k_{23}+k_{13}k_{23}>0$, so one pair may push.
+\item Then with $X=(-\Omega^{-1}p,\,y)\in\R^{3n,3n}$ the motion is $\dot X=-(\Omega\otimes G)X$, the motion without momentum of \cite[Theorem~7.6]{PartIII}, and
+\[ H=\half|p|^2+\half y\T Ky=\half|\Omega X|^2>0. \]
+The split form gives the Lagrangian, $\half\eta_n(\Omega X,\Omega X)$.
+\item At all times $|r_a-r_b|^2\le2HR_{ab}$, where $R_{ab}=(e_a-e_b)\T\Lambda^+(e_a-e_b)$ with the pseudoinverse $\Lambda^+$. The bound is sharp. For $k_{ab}\ge0$, $R_{ab}$ is the resistance between $a$ and $b$ in the network with conductances $k_{ab}$.
+\item Quantised, $H=\sum_j\hbar\kappa_j(N_j+\frac32)$, with a lowest state and finitely many states below any energy.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) A mode with $\kappa_j^2\le0$ drifts or grows. $K$ is positive iff $\Lambda$ is positive on the differences, which does not depend on the masses; for three bodies the two nonzero eigenvalues of $\Lambda$ have the sum $2\sum k$ and the product $3(k_{12}k_{13}+k_{12}k_{23}+k_{13}k_{23})$. (ii) $\dot y=p$ and $\dot p=-\Omega^2y$ with $G(x,y)=(-y,x)$. (iii) Since $\half r\T \Lambda r\le H$, the largest value of $|(e_a-e_b)\T r|^2$ is $2H\,(e_a-e_b)\T \Lambda^{+}(e_a-e_b)$, and it is reached at rest. For $k_{ab}\ge0$ this is the known formula for the resistance. (iv) $3n$ oscillators.
+\end{proof}
+\checks{cm-2, cm-3, st-6 (one pair pushes)}
+Here too the canonical form $\sum dy\wedge dp$ is an input, with the masses that define $y$ and $p$. For two bodies $R_{12}=1/k_{12}$, the bound of \cref{ci:thm:light}. Adding a spring that pulls never increases $R_{ab}$, so it never weakens a bound.
+\begin{proposition}[Shares of the bodies]\label{cm:prop:share}
+For mass-weighted strengths, one rate $\kappa$, and in the frame of the centre $R$, each body energy $\cE_a=\frac{|p_a|^2}{2m_a}+\half m_a\kappa^2|r_a-R|^2$ is constant and
+\[ 0\le \cE_a\le\Bigl(1-\frac{m_a}{M}\Bigr)H,\qquad\sum_a\cE_a=H. \]
+The brackets $\{\cE_a,\cE_b\}$ are those of \cite[Theorem~7.17]{PartIII}, with the copy charge $L_{12}=y_1\cdot p_2-y_2\cdot p_1$, and are not zero in general.
+\end{proposition}
+\begin{proof}
+$\cE_a=\half|o_a\cdot p|^2+\half\kappa^2|o_a\cdot y|^2$ with the columns $o_a$ of the relative map, $|o_a|^2=1-m_a/M$ and $\sum_ao_ao_a\T=1$. The bracket uses only $\{o_a\cdot y,o_b\cdot p\}=o_a\cdot o_b$.
+\end{proof}
+\checks{cm-4}
+So no body can have a negative energy or more than the whole, which is not true in the split interior.
+
+\subsection{Couplings}
+\begin{proposition}[Old dangers]\label{cm:prop:coup}
+\begin{enumerate}
+\item A coupling $V$ that does not depend on time with $|V|\le cH+C$, $c<1$, leaves the motion bounded, for any number of bodies.
+\item The coupling $x\cdot y$ of one mode. In the split interior $g\,x\cdot y$ makes the motion grow for every $g\ne0$ \cite[Proposition~7.20(iv)]{PartIII}. With $H=\frac\kappa2(|x|^2+|y|^2)$ the motion with $g\,x\cdot y$ is bounded for $|g|<\kappa$. The expression is the same, but $x$ is now a momentum and not a time.
+\item A constant copy field $\beta$ between two modes with rates $\kappa_1<\kappa_2$. If it enters through the derivative of $y$, $L=\half|\dot y+By|^2-\half y\T Ky$, the motion grows exactly for $\kappa_1<|\beta|<\kappa_2$, apart from the two end points. If it exchanges the quanta of the two modes and keeps their number, the motion is bounded for every $\beta$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $H+V$ is constant, so $(1-c)H\le H_0+V_0+C$. (ii) $\frac\kappa2(|x|^2+|y|^2)+g\,x\cdot y$ is positive definite iff $|g|<\kappa$. (iii) The frequencies solve $\nu^4-(\kappa_1^2+\kappa_2^2+2\beta^2)\nu^2+(\kappa_1^2-\beta^2)(\kappa_2^2-\beta^2)=0$, and one $\nu^2$ is negative iff the last term is; the discriminant $(\kappa_1^2-\kappa_2^2)^2+8\beta^2(\kappa_1^2+\kappa_2^2)$ is positive. In the second case the number of quanta, a positive form, is constant.
+\end{proof}
+\checks{cm-5}
+The first field in (iii) is a frame that turns at the rate $\beta$, and the growth is that of a particle in a turning trap. The one clock does not remove it. It needs a field of finite strength, larger than the slowest rate.
+\begin{theorem}[Light and the electrostatic force]\label{cm:thm:light}
+Let $\Lambda$ be positive on the differences, let the bodies have charges $e_a$ spread over a finite size, and let $A_a$ and $\bE_\parallel$ be the vector potential averaged over body $a$ and the electrostatic field of all charges. For
+\[ H=\sum_a\frac{|p_a-e_aA_a(r_a)|^2}{2m_a}+\half r\T \Lambda r+\half\!\int\!\bigl(|\bE_\perp|^2+|\bB|^2\bigr)+\half\!\int\!|\bE_\parallel|^2 \]
+the bound $|r_a-r_b|^2\le2HR_{ab}$ holds at all times, for all charges and any number of bodies.
+\end{theorem}
+\begin{proof}
+$H$ is constant and all terms are nonnegative. The last one contains the attraction of opposite charges together with their self-energies, which are finite for finite size.
+\end{proof}
+\checks{cm-6: four bodies, $248$ modes, full equations}
+
+\subsection{Fast bodies}
+The energies so far are those of slow bodies. Part~III has a relativistic binding with one common potential on the surfaces of the common clock \cite[Prop.~7.14]{PartIII}. With the interior force as the potential it gives the following.
+\begin{theorem}[A relativistic bounded interior]\label{cm:thm:rel}
+On the surfaces orthogonal to the total momentum let $\sum_aq_a=0$, $\Phi=\half r\T \Lambda r$ with $\Lambda$ positive on the differences, $s=\sum_a\frac1{2m_a}$, and let the mass of the system be
+\[ \mathcal M=\sum_a\sqrt{m_a^2+|q_a|^2+\Phi/s}. \]
+\begin{enumerate}
+\item With $H=\sqrt{\mathcal M^2+|\mathbf P|^2}$ and the total rotations the system has the symmetry of special relativity. $\mathcal M\ge\sum_am_a$.
+\item The motion is bounded: with $\Delta=\mathcal M-\sum_am_a$ and $m$ the smallest mass, $|r_a-r_b|^2\le2sR_{ab}\,\Delta(\Delta+2m)$. In the frame of the clock every body has a speed $|q_a|/\sqrt{m_a^2+|q_a|^2+\Phi/s}<1$.
+\item For slow motion $\mathcal M=\sum_am_a+\sum_a\frac{|q_a|^2}{2m_a}+\Phi$ up to terms of relative order $v^2$, the energy of \cref{cm:thm:main}.
+\item Quantised, $\mathcal M$ has discrete levels above $\sum_am_a$, each of finite multiplicity. For two equal masses and the rate $\kappa$ they are exactly $\mathcal M^2=4m^2+2\hbar\kappa m\,(2N+3)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) is the construction of Bakamjian and Thomas \cite{BT}: $\mathcal M$ depends on internal variables only and is invariant under rotations. (ii) Each root is at least its $m_a$, so for each $a$ it is at most $m_a+\Delta$, and $\Phi/s\le\Delta(\Delta+2m_a)$; then use \cref{cm:thm:main}(iii). The speed is $\partial\mathcal M/\partial q_a$. (iii) Expand the roots; $\sum_a\frac{1}{2m_a}\,\Phi/s=\Phi$. (iv) The square root preserves the order of positive operators, so each root is at least $|q_a|$ and at least $\sqrt{\Phi/s}$, and $\mathcal M\ge\half\sum_a|q_a|+\half\sqrt{\Phi/s}$, which has discrete spectrum because it grows in all directions of phase space. For two equal masses $\Phi/s=(m\kappa/2)^2|r|^2$, and $q^2+(m\kappa/2)^2r^2$ has the levels $\hbar\frac{m\kappa}2(2N+3)$.
+\end{proof}
+\checks{cm-7: four bodies, fastest speed $0.98$; cm-8}
+Squared masses that grow linearly with the number of quanta are the known pattern of the oscillator model of hadrons \cite{FKR}. Nothing is claimed about hadrons here.
+
+One common potential for all bodies has a known defect. If one body is far from the others, it still changes how they are bound \cite[Prop.~7.14]{PartIII}. For bodies held together by the interior force this does not arise, since none is ever far. The next section shows how far this helps.

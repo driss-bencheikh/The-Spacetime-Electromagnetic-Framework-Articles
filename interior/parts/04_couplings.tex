@@ -1,0 +1,122 @@
+\section{Couplings that keep the energy}\label{sc:sec:rule}
+\Cref{pe:thm:weak} says that some arbitrarily weak couplings are fatal. Which ones are not? The answer does not need weakness.
+
+\subsection{The rule}
+Take Hooke's law with a \emph{lapse} $\lambda(\tau)$, the rate of the interior's clock, and a connection:
+\begin{equation}\label{sc:eq:L}
+L=\frac1{2\lambda}\,\eta(DX,DX)-\frac{\lambda\kappa^2}2\,\eta(X,X),\qquad P:=\frac1\lambda DX,\qquad DP=-\lambda\kappa^2X .
+\end{equation}
+For a measure $\theta$ that may change along the motion, $\|D\theta\|$ is the operator norm of $D\theta=\dot\theta+[b,\theta]$ for $g_\theta$.
+\begin{theorem}[Transport of the measure]\label{sc:thm:rule}
+Let $\theta(\tau)$ be any measure and $\cE_\theta=\half g_\theta(P,P)+\half\kappa^2g_\theta(X,X)$. Along every solution of \eqref{sc:eq:L}
+\begin{equation}\label{sc:eq:id}
+\frac{d\cE_\theta}{d\tau}=\half\,\eta\bigl(P,(D\theta)P\bigr)+\half\kappa^2\,\eta\bigl(X,(D\theta)X\bigr),\qquad\text{so}\qquad
+\cE_\theta(\tau)\le\cE_\theta(0)\,\exp\int_0^\tau\|D\theta\| .
+\end{equation}
+If $D\theta=0$, then $\cE_\theta$ is constant, for every $\lambda$ and every connection with this property.
+\end{theorem}
+\begin{proof}
+$b$ is antisymmetric for $\eta$, hence $\frac d{d\tau}\eta(U,\theta V)=\eta(D U,\theta V)+\eta(U,(D\theta)V)+\eta(U,\theta D V)$. With \eqref{sc:eq:L} the terms without $D\theta$ are $-\lambda\kappa^2g_\theta(X,P)+\kappa^2\lambda\,g_\theta(P,X)=0$. The bound follows from $|\eta(X,(D\theta)X)|\le\|D\theta\|\,g_\theta(X,X)$.
+\end{proof}
+\checks{sc-1}
+\begin{corollary}[Dynamical fields]\label{sc:cor:dyn}
+$\lambda$ and $b$ may depend on other variables that have their own dynamics and feel the interior. As long as $X$ enters the Lagrangian only through \eqref{sc:eq:L} and $D\theta=0$, $\cE_\theta$ is constant while the solution exists.
+\end{corollary}
+\begin{proof}
+The equation of $X$ is still \eqref{sc:eq:L}, with $\lambda$ and $b$ taken along the solution.
+\end{proof}
+In words: \emph{a coupling is safe if it carries the splitting into times and spaces along with the motion}. If the splitting turns by a finite total amount, $\int\|D\theta\|<\infty$, $\cE_\theta$ is still bounded.
+
+The bound is one for the length that $\theta(\tau)$ measures, that is, in the frame that is carried along. In fixed coordinates $X$ can still become large. For a constant boost $b$ of size $r$ in the plane of one time and one space, with $\theta$ carried along, $X=e^{r\tau}(1,-1)\cos\kappa\tau$ is a solution with constant $\cE_\theta$. It grows only as the components of a vector grow when it is seen from a faster and faster frame. The Euclidean length in fixed coordinates is bounded as well if $g_{\theta(\tau)}\ge c\,|\cdot|^2$ with one constant $c>0$, for example for $\theta=\eta$.
+\checks{st-4}
+
+\subsection{Clock rate, gauge fields and free fall}\label{sc:sec:allow}
+\begin{proposition}\label{sc:prop:gauge}
+For the fixed splitting $\theta=\eta$ one has $D\theta=0$ exactly when $b\in\so(3)\oplus\so(3)$. So every lapse and every connection made of rotations of the times and rotations of the spaces keeps $\cE_+$ constant, with any strength and time dependence.
+\end{proposition}
+\begin{proof}
+$[b,\eta]=0$ says that $b$ does not mix $x$ and $y$.
+\end{proof}
+\checks{sc-2, sc-4}
+A gravitational potential changes the rate of a clock, so it enters as a lapse, $\lambda=1+c\,\phi$ \cite[Prop.~6.11]{PartIII}. The charge of matter is a rotation of two times about the clock \cite{Clock}, so it is among the gauge fields. The check sc-4 couples the interior at once to a scalar and to a gauge variable, both with their own dynamics. $\cE_+$ stays constant, also where the scalar has the mass $2\kappa$ at which the coupling $g\phi\,\eta(X,X)$ blows up.
+
+Now let the interior be a two-form carried along the world line of a body in a curved spacetime of signature $(1,3)$ with the Levi-Civita connection $\nabla$. In this field reading the measures are the observers $u$ (\cref{pe:thm:observers}). The connection contains boosts, which are not among the rotations of \cref{sc:prop:gauge}.
+\begin{theorem}[Free fall]\label{sc:thm:fall}
+Let $u$ be the velocity of the body, $\tau$ its proper time, $a=D u$ its acceleration and $\theta_u$ the measure of $u$.
+\begin{enumerate}
+\item $D\theta_u=0$ exactly when $a=0$. On a freely falling body the positive energy of the interior in the body's own frame is constant, in every gravitational field.
+\item In general $\|D\theta_u\|=2|a|$, so $\cE_u(\tau)\le\cE_u(0)\,e^{2\int|a|d\tau}$. For a constant acceleration in a fixed direction the rate $2|a|$ is reached.
+\item If the interior is carried by Fermi--Walker transport, like the axis of a gyroscope, instead of $\nabla$, then $\cE_u$ is constant for every motion of the body.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Use a frame whose first vector is $u$ and in which $\theta_u=\eta$. The connection along the line is $b=b_r+b_a$, with a rotation $b_r$ and the boost $b_a$ in the direction of $a$ with the rate $|a|$. $b_r$ commutes with $\theta_u$; $b_a$ is symmetric and anticommutes with it, so $D\theta_u=2b_a\theta_u$. On two-forms a boost with rate $|a|$ has the eigenvalues $\pm|a|$ and $0$. This gives (i) and the norm in (ii). For constant $b=b_a$ the substitution $X=e^{-b\tau}Y$ gives $\ddot Y=-\kappa^2Y$, so the
+part of $X$ in the eigenspace $-|a|$ grows like $e^{|a|\tau}$ and the energy like $e^{2|a|\tau}$. (iii) Fermi--Walker transport is $\nabla$ without $b_a$.
+\end{proof}
+\checks{sc-5, sc-6}
+The checks integrate the interior on an orbit around a black hole between $9$ and $15$ units of $GM/c^2$, and on a body held at rest there. The growth in (ii) is not a force on the interior. It says that a body that is pushed leaves behind an interior that is not pushed.
+
+\subsection{Hooke's term and the square}\label{sc:sec:square}
+Part~I writes binding and connection as one perfect square, $L_\square=\half\eta(\dot X+(b+\kappa G)X,\ \dot X+(b+\kappa G)X)$ \cite[eq.~(9.2)]{PartI}.
+\begin{proposition}[The hidden coupling]\label{sc:prop:square}
+For $\lambda=1$, up to a total derivative,
+\[
+L_\square=\half\eta(D X,D X)-\half\kappa^2\eta(X,X)-\half\kappa\,\eta\bigl(X,(D G)X\bigr),
+\]
+and for its solutions $d\cE_\theta/d\tau$ has, beside \eqref{sc:eq:id}, the term $-\kappa\,g_\theta\bigl((D G)X,D X\bigr)$. So $\cE_\theta$ is constant if $D\theta=0$ and $D G=0$.
+\end{proposition}
+\begin{proof}
+Expand the square with $\eta(GX,GX)=-\eta(X,X)$. The mixed term is $\kappa\,\eta(D X,GX)=\half\kappa\frac d{d\tau}\eta(X,GX)-\half\kappa\,\eta(X,(D G)X)$, because $G$ is symmetric for $\eta$. The equation of motion is $D^2X+\kappa^2X+\kappa(D G)X=0$, which is \cite[eq.~(9.3)]{PartI}. The rest is as in \cref{sc:thm:rule}.
+\end{proof}
+For rotations of times and spaces $DG=[b,G]$ vanishes only if both are turned alike; otherwise it maps times to spaces. So the last term of $L_\square$ is a direct coupling of $x$ and $y$ at the common rate, the dangerous kind. This explains two results of Part~I: the square with a constant gauge field can be bounded for all solutions only if times and spaces rotate at equal rates \cite[Theorem~9.9]{PartI}, and a rotation of the times alone tears the binding \cite[Prop.~9.55(iv)]{PartI}. The charge of matter is such a rotation (sc-2, sc-3).
+\begin{center}\small
+\begin{tabular}{@{}L{5.4cm}L{4.4cm}L{4.6cm}@{}}\toprule
+connection & square & Hooke's term\\\midrule
+none & bounded & bounded, the same motion\\
+rotates $x$ and $y$ alike & bounded & bounded\\
+rotates two times only (charge) & grows linearly & bounded\\
+any rotations, depending on $\tau$ & grew in all 6 cases tried & bounded\\
+two interiors, rates $\kappa_1<\kappa_2$, copy field $\beta$ & bounded for $\beta^2\ne\kappa_1\kappa_2$ & bounded for $|\beta|\notin[\kappa_1,\kappa_2]$\\\bottomrule
+\end{tabular}
+\end{center}
+Without a connection both forms agree, so the free interior cannot tell them apart. With a gauge field Hooke's term has to be used, as Part~II does for its field \cite[eq.~(4.1), Prop.~4.4]{PartII}. For unequal rates the square is the better form \cite[Prop.~7.8]{PartIII}:
+\begin{proposition}[Unequal rates]\label{sc:prop:copy}
+Let two interiors have the rates $\kappa_1<\kappa_2$ and be coupled by a constant copy field $\beta\neq0$, $D=\frac d{d\tau}+\beta\varepsilon$, $\varepsilon=\bigl(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\bigr)$, with Hooke's terms $\kappa_1^2,\kappa_2^2$. All solutions are bounded exactly when $|\beta|<\kappa_1$ or $|\beta|>\kappa_2$.
+\end{proposition}
+\begin{proof}
+Times and spaces decouple and have the same equations. The squared frequencies $w$ solve $w^2-(\kappa_1^2+\kappa_2^2+2\beta^2)w+(\kappa_1^2-\beta^2)(\kappa_2^2-\beta^2)=0$. The discriminant is $(\kappa_1^2-\kappa_2^2)^2+8\beta^2(\kappa_1^2+\kappa_2^2)>0$ and the sum of the roots is positive. So both roots are positive and different exactly when the product is positive. If the product is zero, the frequency zero is double with one eigenvector, and a solution drifts.
+\end{proof}
+\checks{sc-11}
+
+\subsection{The rule in phase space}\label{sc:sec:quanta}
+Let the coupling now be any function of positions and momenta. Set $\kappa=1$ and use the canonical momenta $p$ ($p_x=\dot x$, $p_y=-\dot y$ without coupling), $\xi=(x+ip_x)/\sqrt2$, $\zeta=(y+ip_y)/\sqrt2$. Then $\cE_+=|\xi|^2+|\zeta|^2$ and $\cE=|\xi|^2-|\zeta|^2$.
+\begin{theorem}[Safe couplings]\label{sc:thm:quanta}
+Let $H=\cE+V+H'$, where $H'$ belongs to other systems and $V$ depends on the interior, the other systems and the time. If $\{V,\cE_+\}=0$, then $\cE_+$ is constant and the interior is bounded, for every strength of $V$. A polynomial $V$ has this property exactly when each of its terms contains as many factors $\xi,\zeta$ as factors $\bar\xi,\bar\zeta$.
+\end{theorem}
+\begin{proof}
+$\{\cE,\cE_+\}=0$ and $H'$ does not contain the interior. The flow of $\cE_+$ multiplies all $\xi_i,\zeta_j$ by the same phase.
+\end{proof}
+\checks{sc-4, sc-7}
+So the safe couplings are those that keep the number of quanta. With $n$ quanta the interior stays in a space of finite dimension, with free energies between $-n\hbar\kappa$ and $n\hbar\kappa$. Another system can take only a limited amount of energy from it, as long as that system together with the coupling has an energy bounded below for each $n$. The simplest coupling of a time and a space shows both kinds:
+\[
+x\,y=\underbrace{\half(xy+p_xp_y)}_{\xi\bar\zeta+\bar\xi\zeta,\ \text{safe}}+\underbrace{\half(xy-p_xp_y)}_{\xi\zeta+\bar\xi\bar\zeta,\ \text{dangerous}} .
+\]
+The first part moves quanta between time and space and is safe at every strength, although it mixes the halves. The second part creates or destroys a pair, one quantum of time and one of space, with total energy zero. It alone causes the growth (sc-8). The same process, for two oscillators whose frequencies have opposite signs, is the resonant one in a recent study with trapped ions \cite{Rice}.
+\begin{theorem}[A necessary condition]\label{sc:thm:need}
+Let $V$ be a smooth function on the phase space of the interior and $\overline V$ its mean over one period of the free motion. If for small $\varepsilon$ the motion of $\cE+\varepsilon V$ has conserved quantities $I_\varepsilon$ that tend to $\cE_+$, uniformly on bounded sets, then $\{\overline V,\cE_+\}=0$.
+\end{theorem}
+\begin{proof}
+In the coordinates that turn with the free motion the solutions tend, for times $\tau=s/\varepsilon$ with small fixed $s$, to the solutions of $\overline V$ in the time $s$ (averaging theorem). The free motion does not change $\cE_+$. So $\cE_+$ is constant along the motion of $\overline V$.
+\end{proof}
+For polynomials this says: no term may create or destroy equally many quanta of time and of space. It excludes every coupling $x\T Cy$, $C\ne0$, of the positions. For the potential $V=\frac\varepsilon4\eta(X,X)^2$ the computed change of $\cE_+$ at $\tau=1/\varepsilon$ is about $6\%$ for the data tried, whatever $\varepsilon$. If $V$ is replaced by its mean over the flow of $\cE_+$, the change is zero (sc-10).
+\begin{theorem}[With all boosts only the clock rate]\label{sc:thm:boost}
+A smooth coupling that commutes with $\cE_+$ and with all of $\so(3,3)$, acting on positions and momenta, depends on the interior only through $\cE$.
+\end{theorem}
+\begin{proof}
+In the variables $(\xi,\bar\zeta)$ the flow of $\cE$ is a common phase, and the quadratic functions that commute with $\cE$ form $\mathfrak u(3,3)$. The boosts and rotations are its real antisymmetric elements for $\eta$, and $\cE_+$ is $i\eta$. The brackets of $i\eta$ with the boosts give the imaginary boosts, and brackets of real and imaginary boosts give all imaginary symmetric matrices within the two halves, up to the common trace. Together this is $\mathfrak{su}(3,3)$. The group $SU(3,3)$ acts transitively on each set $\cE=$ const without the origin, so
+an invariant function depends on $\cE$ alone.
+\end{proof}
+\checks{sc-9}
+That $U(p,q)$ is the symmetry of an oscillator with indefinite metric is known; Bars uses it, for one time, to order the quantum states \cite{Bars}. Here it says that one cannot have the full symmetry of $\R^{3,3}$, a fixed measure and an interesting safe coupling at once. \Cref{sc:thm:rule} shows the way out: let the measure be a field that takes part in the transformation.
+
+The rule is sufficient, not necessary. Any $H=H_1(x,p_x)-H_2(y,p_y)$ in which $H_1$ and $H_2$ have compact level sets keeps both, however nonlinear (sc-12). There are also integrable systems of an oscillator and one with negative kinetic energy whose motion is bounded for all initial data \cite{DMV,DHMV}. There a second, positive conserved quantity does the work of the energy, also in the quantum theory \cite{DJHMV}. The role of $\cE_+$ here is the same. The difference is that it is kept by whole classes of couplings with a geometric meaning, and not by a special potential.

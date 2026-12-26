@@ -1,0 +1,92 @@
+\section{The bounded interior}\label{sec:bounded}
+\subsection{Why a constant energy is not enough}
+In \cref{sec:origin} light is a given field. In truth the interior also acts back on light, and light has energy of its own.
+\begin{proposition}[Which components emit]\label{ci:prop:emit}
+\begin{enumerate}
+\item In the rest frame of the body, with couplings invariant under rotations of space, light in empty space couples linearly only to the three components $y$. The components $x$ along the clock and in $\Pi$ do not couple linearly.
+\item Let an interior mode of frequency $\kappa$ and energy $\sigma\frac\kappa2(p^2+q^2)$, $\sigma=\pm1$, be coupled linearly to a continuum of light with outgoing waves. To leading order in a weak coupling its amplitude is proportional to $e^{-\sigma\Gamma\tau/2}$, where $\Gamma\ge0$ is proportional to the square of the coupling at the frequency $\kappa$. If $\Gamma>0$, the mode with $\sigma=-1$ grows while it radiates.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) A coupling linear in $x_a$ needs a scalar made linearly from the field and its derivatives at a point. A free Maxwell field consists of multipoles with $\ell\ge1$, so there is none, while $\ell=1$ gives the vectors that couple to $y$. (ii) With modes $q_j$ of frequencies $\omega_j$ and couplings $c_j$, the frequencies solve $\kappa^2-\omega^2=\sigma\kappa\sum_jc_j^2/(\omega_j^2-\omega^2)$. For a continuum of modes and outgoing waves the imaginary part of the right-hand side at $\omega=\kappa$ is proportional to $\sigma$, and to first order it gives the rate $\sigma\Gamma/2$ with $\Gamma$ proportional to the density of $c_j^2$ at $\omega_j=\kappa$.
+\end{proof}
+\checks{ci-3 (derivatives up to the third), ci-4}
+In the split energy $\cE_x-\cE_y$ the emitting components $y$ are the negative ones. So a charged body at rest gives off light and its interior motion grows: in ci-4, with $160$ modes of light and for a finite time, $|X|^2$ grows by a factor $149$ while the total energy is constant. Reversing the overall sign helps to first order in the coupling, because $x$ does not emit alone. But then $x$ has negative energy, and a coupling that contains $x$, $y$ and light together can create a quantum of each kind and light with total energy zero. That $\cE_+$ is constant in given fields is therefore not a solution of the problem.
+
+\subsection{A positive energy leaves three positions}\label{ci:sec:stable}
+The clock article uses the principle (S) that empty space is stable: no charge radiates in it, and no light decays into matter \cite{Clock}. For the interior we postulate:
+\begin{quote}(S$'$) \emph{The energy of the interior, taken alone, is positive.}\end{quote}
+This is a condition on the quadratic energy of the free interior. (S) suggests it but does not imply it. If some interior motions have negative energy and are coupled to light at their own frequency, they grow however weak the coupling is (\cref{ci:prop:emit}(ii)). With a positive energy this does not happen, and for light and for all couplings that are small against the energy the motion is bounded (\cref{ci:thm:light} and the text after it). (S$'$) does not protect against every coupling. Two unit oscillators with positive energies and the added potential $2qQ$ have the stiffness eigenvalues $3$ and $-1$ and run away.
+
+For the split form (S$'$) limits the positions, as a positive density limits the directions of matter \cite[Theorem~3.1]{Clock}.
+\begin{theorem}[Three positions]\label{ci:thm:three}
+Let the positions of the interior form a subspace $U\subseteq\R^{3,3}$, with the kinetic and the binding energy given by $\pm\eta|_U$ with one sign. Let the energy be positive on $U$, and let $U$ contain a direction of length, a vector $v$ with $\eta(v,v)<0$. Then the sign is $-\eta$, and $\dim U\le3$. If $\dim U=3$ and the charge maps $U$ into itself, then $U\subset W$, and $U$ is the space of all directions of $W$ orthogonal to one timelike line $u$ of $W$.
+\end{theorem}
+\begin{proof}
+The energy is positive on $v$, so the sign is $-\eta$. Then $\eta$ is negative definite on $U$, and $\dim U\le3$. If $JU\subseteq U$, then $P_\Pi U=J^2U\subseteq U$ because $J^2=-P_\Pi$, hence $U=(U\cap\Pi)\oplus(U\cap W)$. On $\Pi$ $\eta$ is positive, so $U\cap\Pi=0$ and $U\subset W$. In $W$, of signature $(1,3)$, the orthogonal complement of a negative definite three-space is one timelike line.
+\end{proof}
+The line $u$ is the clock of the body. We take it to be the clock of its total momentum. In terms of two ends of a body the theorem says: they are compared on one leaf and at one time of the common clock. This fits what is known from the other side. Ends on different leaves do not feel each other through light, since its law closes on each leaf \cite{Clock}, and the differences of the body times are gauge \cite[Prop.~7.14]{PartIII}.
+
+\subsection{Phase space instead of three more positions}\label{ci:sec:main}
+The other three numbers do not disappear. They are the momenta.
+\begin{theorem}[$\R^{3,3}$ as phase space]\label{ci:thm:main}
+Let $y\in U\cong\R^3$ be the position, $p$ its momentum, $\mu$ the mass, and
+\[ H=\frac{|p|^2}{2\mu}+\half\mu\kappa^2|y|^2,\qquad X=\Bigl(-\frac{p}{\mu\kappa},\,y\Bigr)\in\R^{3,3}. \]
+\begin{enumerate}
+\item The motion is $\dot X=-\kappa GX$, so Hooke's law $\ddot X=-\kappa^2X$ holds for all six components, and every orbit is closed. It is Part~I's motion without momentum, $\dot X+\kappa GX=0$.
+\item $H=\mu\kappa^2E_6(X)$ with $E_6=\half|X|^2$. On the motion the Lagrangian has the value of the split form, $L=\half\mu\kappa^2\eta(X,X)$, and Part~I's split energy is zero.
+\item Quantised, $H=\hbar\kappa(N+\frac32)$, $N=0,1,2,\dots$, with a lowest state and finitely many states at each level.
+\item A field that turns the times and the spaces, $\dot X=-(b+\kappa G)X$ with $b\in\so(3)\oplus\so(3)$, keeps $|X|$ constant at any strength and time dependence. (\Cref{ci:prop:canon}(iii) says which of these motions keep the canonical structure.)
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+With $G(x,y)=(-y,x)$, $-\kappa GX=\kappa(y,-x)$. So $\dot y=-\kappa x=p/\mu$, and $\dot x=\kappa y$ is $\dot p=-\mu\kappa^2y$. (i) follows from $G^2=-1$. (ii) is inserted directly; $\eta(\dot X,\dot X)=-\kappa^2\eta(X,X)$. (iii) is the oscillator in three dimensions. (iv) $b+\kappa G$ is antisymmetric for the Euclidean product.
+\end{proof}
+\checks{ci-6}
+On these orbits $\dot X=-\kappa GX$ gives $|\dot X|=\kappa|X|$, so the positive measure of \cref{pe:sec:choice} is $\cE_+=\kappa^2|X|^2=2H/\mu$: \emph{the sum of the two halves, which had to be protected before, is now the energy itself}, and its conservation needs no rule. The number of quanta counts the levels.
+
+\Cref{ci:thm:main} uses more than the positions of \cref{ci:thm:three}. It uses that they and their momenta form a phase space. The next statement says where this comes from.
+\begin{proposition}[The canonical structure is new, and rotations fix it]\label{ci:prop:canon}
+Let $\Omega=\sum_idy_i\wedge dp_i=\mu\kappa\sum_idx_i\wedge dy_i$ be the canonical form of \cref{ci:thm:main}.
+\begin{enumerate}
+\item In the split theory, $L=\frac\mu2\eta(\dot X,\dot X)-\frac{\mu\kappa^2}2\eta(X,X)$ with the momenta $\pi=\mu\eta\dot X$, the motions $\dot X=-\kappa GX$ form a space of six dimensions on which the canonical form $\sum_idX_i\wedge d\pi_i$ and the energy are both zero. So $\Omega$ and $H$ are not inherited from the split theory.
+\item Let $\dot X=-\kappa GX$ be the Hamiltonian motion of some constant symplectic form that is invariant under the common rotations of $x$ and $y$. Then this form is $c\,\Omega$ and the Hamiltonian is $c\,H$ up to a constant, with one number $c\ne0$. A positive energy means $c>0$, and the mass $\mu$ fixes $c$.
+\item The motion $\dot X=-(b+\kappa G)X$ with $b=\diag(A,B)$, $A,B\in\so(3)$, keeps $\Omega$ if and only if $A=B$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) On these motions $\pi=-\mu\kappa\,\eta GX$, and $\eta G$ is a symmetric matrix. So $\sum_i\pi_idX_i=-\half\mu\kappa\,d(X\T\eta GX)$, and its derivative is zero. The energy is $\half\mu\kappa^2(\eta(GX,GX)+\eta(X,X))=0$. (ii) A $3\times3$ matrix that commutes with all rotations is a multiple of $1$. So the matrix of the form is $S\otimes1$ with a $2\times2$ matrix $S$, which is antisymmetric. Such matrices are the multiples of $G$, and so is that of $\Omega$. The form and the motion determine the derivative of the Hamiltonian. (iii) The matrix of $\Omega$ is a multiple of $G$ and commutes with $\kappa G$. So $\Omega$ is kept iff $[b,G]=0$, and this is $A=B$.
+\end{proof}
+\checks{st-1, st-2, st-3}
+So the split interior and the interior with one clock share these motions, but they are two theories, with different energies, different quantum states and different answers to couplings. What is added is one step: the first-order law is taken as the whole theory and not as a special case of the second-order law. The rest follows from rotations and the mass. A direct action is $\int(p\cdot\dot y-H)\,dt$; the split form $\half\mu\kappa^2\eta(X,X)$ is its value with $p=\mu\dot y$ and gives no equations of motion if the six components are varied freely.
+
+The charge changes its role too. The positions lie in $W$, which $J$ leaves fixed, so the interior with one clock has no charge of the kind of \cref{ci:thm:charge}. In \cref{ci:thm:light} the charges belong to the ends. With $J=\diag(J_0,0)$ the function $\mu\,\eta(\dot X,JX)$, the charge of the split interior, takes the value $p\cdot J_0y$ on the motions kept (st-3). This is a component of the angular momentum, and with $\Omega$ it generates the common rotation of $y$ and $p$. Whether a gauge field should couple to it is left open.
+
+
+A phase space with a neutral form, a positive form and a symplectic form that are related by $\eta$, $E_6$ and $G$ is known. It is the structure of a flat Born geometry in the sense of Freidel, Leigh and Minic \cite{FLM}, who introduced it for strings, following Born's exchange of position and momentum. There the positions are null for the neutral form; here the form is definite on them. What \cref{ci:thm:three,ci:thm:main} add is the reason why the interior should be read in this way, and which three directions are the positions.
+
+\begin{theorem}[It stays bounded with light]\label{ci:thm:light}
+Let two ends with charges $e_a$, masses $m_a$, $\mu=m_1m_2/(m_1+m_2)$ and $y=r_1-r_2$ be coupled to transverse light with a cut-off,
+\[ H=\sum_{a=1,2}\frac{|p_a-e_aA(r_a)|^2}{2m_a}+\half\mu\kappa^2|y|^2+\half\!\int\!\bigl(|\bE|^2+|\bB|^2\bigr). \]
+Then for all times and all strengths of the charges $|y(t)|^2\le 2H/(\mu\kappa^2)$.
+\end{theorem}
+\begin{proof}
+$H$ is constant and every term is nonnegative.
+\end{proof}
+\checks{ci-5: $248$ modes, full equations; largest $|y|^2=3.3$, bound $62$}
+More generally, for a coupling $V$ that does not depend on time with $|V|\le cH+C$, $c<1$, conservation of $H+V$ gives $H\le(H_0+V_0+C)/(1-c)$ for all times. For the split energy there is no such statement. Of $500$ random quadratic couplings of size $0.3$, none made the interior of \cref{ci:thm:main} grow, and all $500$ made the interior with the split energy grow (ci-7). Tides depend on time and are outside this argument. On a circular orbit, with $\kappa$ equal to $6.3$ and $3.7$ times the orbital rate, the largest and smallest energy differ by $4$ and $12$ per cent over $95$ turns (ci-8).
+
+\begin{table}[ht]\centering\small\begin{tabular}{@{}L{3.6cm}L{5.3cm}L{5.6cm}@{}}\toprule
+ & split interior \cite[Section~4.3]{PartI} & interior with one clock\\\midrule
+space, form, root & $\R^{3,3}$, $\eta$, $G$ & the same\\
+law & $\ddot X=-\kappa^2X$ & the same, from $\dot X=-\kappa GX$\\
+$y$ & three positions & three positions\\
+$x$ & three positions (times) & minus the momentum of $y$, over $\mu\kappa$\\
+initial data & twelve numbers & six numbers\\
+energy & $\cE_x-\cE_y$, unbounded & $\mu\kappa^2E_6>0$\\
+the split form & energy & value of the Lagrangian\\
+canonical form & $\mu\sum\eta_i\,dX_i\wedge d\dot X_i$, zero on the motions kept & $\sum dy_i\wedge dp_i$, new\\
+quantum states & no lowest state & lowest state, $\hbar\kappa(N+\frac32)$\\\bottomrule
+\end{tabular}\caption{The two versions of the interior.}\label{tab:versions}\end{table}
+
+\Cref{tab:versions} compares the two versions. The motions kept are the orbits without momentum of \cite[Prop.~4.13(iii)]{PartI}. In the second-order law they are a special class that nothing protects: with a small momentum and opposite rotations of the two triples $|X|$ grew from $2.9$ to $10.1$ (ci-6). With the first-order law and the canonical form of \cref{ci:prop:canon} they are the whole theory. Part~I contrasts $X$ as a configuration in the displacement reading with $X$ as a point of phase space in the field reading \cite[Theorem~3.15(iv)]{PartI}. With one clock $X$ is a point of phase space in both, and the division of roles is that of Maxwell's equation, where $E_6$ is the Hamiltonian and the split form the Lagrangian \cite[Remark~2.10]{PartII}.

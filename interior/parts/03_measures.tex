@@ -1,0 +1,173 @@
+\section{Which energy? All positive measures}\label{pe:sec:choice}
+The split energy subtracts what a positive energy adds. This section describes all positive quadratic forms that could take its place. None of them is given by $\eta$ alone.
+
+\textbf{Definition.} A \emph{measure} is a linear map $\theta$ of $\R^{3,3}$ with $\theta^2=1$ for which $g_\theta(X,Y)=\eta(X,\theta Y)$ is symmetric and positive definite. In the theory of spaces with an indefinite metric this is called a fundamental symmetry. The standard one is $\theta=\eta$, with $g_\theta(X,X)=|X|^2$.
+
+A measure is the same as a splitting $\R^{3,3}=T\oplus T^\perp$ into $\eta$-orthogonal halves on which $\eta$ is positive and negative, with $\theta=1$ on $T$ and $\theta=-1$ on $T^\perp$. Hence it is the choice of three times $T$, a positive three-plane. If $X=X_++X_-$ in this splitting, then
+\[
+\eta(X,X)=|X_+|^2-|X_-|^2,\qquad g_\theta(X,X)=|X_+|^2+|X_-|^2 ,
+\]
+with $|\cdot|^2=\pm\eta$ on the halves.
+
+\begin{proposition}[The choice]\label{pe:prop:choice}
+\begin{enumerate}
+\item No measure is invariant under all boosts of $\R^{3,3}$. The measures form one family with nine parameters, $SO_0(3,3)/(SO(3)\times SO(3))$.
+\item For every measure $g_\theta(X,X)\ge|\eta(X,X)|$. The infimum over all measures is $|\eta(X,X)|$. It is attained when $\eta(X,X)\ne0$, and not attained when $\eta(X,X)=0$, $X\ne0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) The symmetric forms invariant under $\mathfrak{so}(3,3)$ are the multiples of $\eta$ \cite[Prop.~6.10]{PartIII}, and none is definite. By Witt's theorem $O(3,3)$ carries every positive triple to every other one, and $SO_0(3,3)$ suffices because reflections inside $T$ and $T^\perp$ keep the splitting. The dimension is $15-6=9$. (ii) $a+b\ge|a-b|$ for $a,b\ge0$, with equality exactly when $a$ or $b$ is zero, that is, $X\in T$ or $X\in T^\perp$. A vector with $\eta(X,X)\neq0$ lies in such a half for a
+suitable splitting; a null vector $X\ne0$ lies in none. For null $X=(x,y)$ with $|x|=|y|$ the boost along $x,y$ that shrinks $X$ takes $g_\theta(X,X)$ as close to $0$ as one likes.
+\end{proof}
+\checks{pe-1, pe-3}
+
+In the field reading there is one more structure, the duality rotation, and it reduces the choice.
+\begin{theorem}[With duality the measures are the observers]\label{pe:thm:observers}
+Let $G$ be the duality of the field reading.
+\begin{enumerate}
+\item $g_\theta$ is invariant under the duality rotations $e^{\vartheta G}$ exactly when $\theta G=-G\theta$.
+\item These measures form one family with three parameters, $SO(3,\C)/SO(3)$: the unit timelike vectors $t$ of special relativity that point to the future. The measure of the observer $t$ is $g_t(X,X)=2\,\Theta(t,t)$, twice the energy density that $t$ measures. For the observer at rest it is $2E_6$.
+\item For all of them $\half g_t(X,X)\ge E_0=\half|q|$, and $E_0$ is the infimum over $t$. It is attained when $q\neq0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $g_\theta$ is invariant under all $e^{\vartheta G}$ iff $g_\theta(GX,Y)+g_\theta(X,GY)=0$. Since $\eta(GX,Y)=\eta(X,GY)$, the left side is $\eta(X,(G\theta+\theta G)Y)$. (ii) If $\theta G=-G\theta$, then $GT=T^\perp$. For $X,Y\in T$ the vector $GY$ lies in $T^\perp$, so $\eta(X,GY)=0$. But $\eta(X,GY)$ is, up to sign, the imaginary part of the complex form $\bz_X\cdot\bz_Y$. So this form is real and positive on $T$, and an $\eta$-orthonormal basis of $T$ is a complex orthonormal basis of
+$\C^3$. The matrix that carries the standard basis to it lies in $O(3,\C)$, and in $SO(3,\C)$ after a change of one sign. So $SO(3,\C)$ acts transitively. The stabiliser of the standard triple consists of real matrices: $SO(3)$. Now $SO(3,\C)=SO_0(1,3)$ acts on the field as the Lorentz group, and both $g_\theta$ and $\Theta(t,t)$ are carried along. At rest $\Theta(t,t)=\Theta^{00}=E_6$. (iii) This is \cite[Theorem~3.95]{PartI}, read as a statement on measures.
+\end{proof}
+\checks{pe-2, pe-3}
+
+So for a field point the answer is a pair: \emph{the energy is $E_6$, relative to an observer; the rest energy $E_0$ is what all observers agree on, the lowest value of $E_6$}. For a whole field the same pair is the total energy $U_{\mathrm f}$ and the invariant mass $M=\sqrt{U_{\mathrm f}^2-|\bP|^2}$, and by the reverse triangle inequality $M\ge\int E_0\,d^3x\ge0$ \cite[Section~3.9]{PartI} (pe-10).
+
+\Cref{pe:prop:choice} excludes the boosts of all of $\R^{3,3}$, not a Lorentz-invariant theory with positive energy. Maxwell's is one: its \emph{total} four-momentum is covariant.
+
+\section{Linear couplings}\label{pe:sec:coupling}
+A positive measure is useful only if the motion conserves it. Consider the linear equations
+\begin{equation}\label{pe:eq:K}
+\ddot X=-KX,\qquad \eta(KX,Y)=\eta(X,KY),
+\end{equation}
+which follow from $L=\half\eta(\dot X,\dot X)-\half\eta(KX,X)$. Hooke's law is $K=\kappa^2$. The conserved energy that belongs to $L$ has no lower bound for any $K$, because its first term alone has none.
+
+\begin{theorem}[A positive conserved measure exists exactly for bounded motion]\label{pe:thm:bounded}
+For \eqref{pe:eq:K} the following are equivalent.
+\begin{enumerate}
+\item Every solution is bounded for all times.
+\item $K$ is diagonalisable with positive eigenvalues.
+\item There is a measure $\theta$ with $\theta K=K\theta$, and $g_\theta(KX,X)>0$ for $X\ne0$.
+\end{enumerate}
+Then $\cE_\theta=\half g_\theta(\dot X,\dot X)+\half g_\theta(KX,X)$ is conserved and positive. The standard $\cE_+$, with $\theta=\eta$, is conserved exactly when $K$ does not mix $x$ and $y$.
+\end{theorem}
+\begin{proof}
+(i)$\Rightarrow$(ii): an eigenvalue that is not real and positive gives a solution $e^{i\omega t}X_0$ with $\operatorname{Im}\omega<0$, or for the eigenvalue $0$ the solution $tX_0$. A Jordan block with eigenvalue $\omega^2>0$ gives a solution with the factor $t$. (ii)$\Rightarrow$(iii): eigenspaces of different eigenvalues are $\eta$-orthogonal, since $K$ is $\eta$-symmetric. Their sum is $\R^{3,3}$, so $\eta$ is nondegenerate on each. Choose in each an $\eta$-orthogonal basis of vectors with
+$\eta=\pm1$ and let $\theta$ be $\pm1$ on them. Then $\theta$ commutes with $K$, and in this basis $g_\theta$ is the unit matrix and $K$ is diagonal and positive. (iii)$\Rightarrow$(i): $\cE_\theta$ is conserved because $g_\theta(KX,Y)=\eta(KX,\theta Y)$ is symmetric. It is positive definite in $(X,\dot X)$ and bounds the solution. The last statement: $\cE_+$ changes at the rate $\half\dot X\T(K\T-K)X$, which is zero for all data iff $K$ is symmetric. With $\eta K=K\T\eta$ this
+says that $K$ commutes with $\eta$.
+\end{proof}
+\checks{pe-4}
+
+With a coupling the right measure is in general not $\cE_+$ but the one adapted to the coupling. The theorem also shows the limit: if one solution grows, no choice of measure repairs it.
+
+\begin{proposition}[Two halves with rates $a$ and $b$]\label{pe:prop:two}
+Let $\ddot x=-ax-Cy$, $\ddot y=-by+C\T x$ with $a,b>0$ and $C\ne0$, and let $c$ be the largest singular value of $C$. All solutions are bounded exactly when $2c<|a-b|$.
+\end{proposition}
+\begin{proof}
+Rotations of $x$ and of $y$ make $C$ diagonal. The equations split into pairs with the matrix $\bigl(\begin{smallmatrix}a&c_i\\-c_i&b\end{smallmatrix}\bigr)$ and the eigenvalues $\frac{a+b}2\pm\sqrt{\frac{(a-b)^2}4-c_i^2}$. For $2c_i<|a-b|$ they are different and positive. For $2c_i=|a-b|$, $c_i\neq0$, there is a Jordan block. For $2c_i>|a-b|$ they are not real. Apply \cref{pe:thm:bounded}.
+\end{proof}
+\checks{pe-5}
+
+\begin{theorem}[Which motions survive a weak coupling]\label{pe:thm:weak}
+Let $K$ be as in \cref{pe:thm:bounded}(ii).
+\begin{enumerate}
+\item If $\eta$ is definite on every eigenspace of $K$, then for every sufficiently small $\eta$-symmetric change of $K$ all solutions remain bounded.
+\item If $\eta$ is indefinite on an eigenspace, with eigenvalue $\omega^2$, there is an arbitrarily small change of size $\varepsilon$ for which solutions grow like $e^{\gamma t}$ with $\gamma=\varepsilon/2\omega+O(\varepsilon^3)$.
+\item For Hooke's law $K=\kappa^2$, the interior of Part~I, the only eigenspace is $\R^{3,3}$ itself. So case (ii) holds: an arbitrarily weak coupling between $x$ and $y$ can make the motion grow.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Surround each eigenvalue by a small circle, symmetric about the real axis. For a small change the sum of the eigenspaces inside a circle changes continuously, so $\eta$ stays definite on it. There the changed $K$ is symmetric for a definite form, hence diagonalisable with real eigenvalues, close to the old positive ones. (ii) Take $u,v$ in the eigenspace with $\eta(u,u)=1$, $\eta(v,v)=-1$, $\eta(u,v)=0$, and add $\varepsilon$ times the map $u\mapsto-v$, $v\mapsto u$, zero on the
+orthogonal complement. It is $\eta$-symmetric. The eigenvalues $\omega^2\pm i\varepsilon$ have the roots $\pm(\omega\pm i\varepsilon/2\omega)+\dots$. (iii) is the case $C\ne0$, $a=b$ of \cref{pe:prop:two}.
+\end{proof}
+\checks{pe-6}
+
+This is a simple case of the stability criterion of Krein, Gel'fand and Lidskii \cite{YS}. For the coupling $g\,x\cdot y$ part (iii) is in Part~III \cite[Props.~7.9(iv) and 7.20(iv)]{PartIII}, together with a criterion for linear couplings in the square of \cref{sc:sec:square} \cite[Theorem~7.21]{PartIII}. For Part~I's interior in a constant connection, which has as many positive as negative directions at each frequency \cite[Theorem~9.12]{PartI}, the computed growth starts in proportion to the size of the coupling (pe-13).
+
+The common rate $\kappa$ of the two halves is what makes the free interior simple, and it is also what makes it fragile. This is the difficulty the rest of the article has to deal with.
+
+\section{The number of quanta}\label{pe:sec:number}
+$\cE_+$ is positive, but it follows the rate $\kappa$ when the rate changes. For Hooke's law take the measure divided by the rate,
+\begin{equation}\label{pe:eq:N}
+\mathcal I=\frac{\cE_+}\kappa=\frac{\cE_x+\cE_y}\kappa ,\qquad \cE_+=\hbar\kappa\,(N+3),\qquad N=N_x+N_y .
+\end{equation}
+$\mathcal I$ is the classical action, $N$ the number of quanta in the quantum theory. The quanta of time and of space are \emph{added}, while the split energy is $\cE=\hbar\kappa(N_x-N_y)$.
+
+\begin{proposition}[What $N$ does]\label{pe:prop:number}
+\begin{enumerate}
+\item $N$ bounds the motion and the split energy: $|X|^2+|\dot X|^2/\kappa^2=2\mathcal I/\kappa$ and $|\cE|\le\hbar\kappa N$.
+\item If $\kappa$ changes slowly, $\mathcal I$ stays constant up to an error that vanishes with the speed of the change, while $\cE_+$ follows $\kappa$.
+\item If $\kappa$ changes fast, $\mathcal I$ is in general not constant. Shaking $\kappa$ with the frequency $2\kappa$ makes it grow without limit.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) is \eqref{pe:eq:N} with $|N_x-N_y|\le N_x+N_y$. (ii) Each of the six coordinates is an oscillator with the same slowly changing frequency, and the action of an oscillator is an adiabatic invariant. The momentum of $y$ enters $\cE_y$ only through its square, so its sign does not matter. (iii) is parametric resonance.
+\end{proof}
+\checks{pe-14}
+In the check $\kappa$ rises from $1$ to $3$: $\cE_+$ triples and $\mathcal I$ changes by $3\cdot10^{-4}$. Part (iii) is what the coupling $g\phi\,\eta(X,X)$ to a scalar of mass $2\kappa$ does \cite[Prop.~6.9]{PartIII}.
+
+The split energy does not notice the danger. The harmful couplings create one quantum of time together with one of space (\cref{sc:sec:quanta}). The split energy counts $+1-1=0$ and stays constant while the motion grows; $N$ counts $1+1=2$.
+
+\begin{proposition}[No boost-invariant quantity can do it]\label{pe:prop:noinv}
+Let $f(X,P)$ be a function that is invariant under all boosts of $\R^{3,3}$, acting on $X$ and $P$ together. Then every value that $f$ takes at a point $(X,P)\ne0$ is taken at points arbitrarily far away. So the conservation of $f$ never bounds the motion.
+\end{proposition}
+\begin{proof}
+Let $X\ne0$; otherwise exchange $X$ and $P$. Write $X=(x,y)$ and take the boost with rapidity $r$ in a plane spanned by a time and a space direction, along $x$ and $y$ where these are not zero. The time component becomes $|x|\cosh r+|y|\sinh r$, which tends to infinity with $r$, and $f$ does not change.
+\end{proof}
+\checks{pe-15}
+The same holds for a field point and the ordinary boosts: a field $\bz\ne0$ can be boosted to any size, and $E_0$ does not change. This is why the rest energy cannot be the bound, and why $N$ needs a measure.
+
+\begin{proposition}[Free waves: all observers agree on $N$]\label{pe:prop:photons}
+For the free Maxwell field, a superposition of waves with finite total energy, let $N=\int\frac{dU}{\hbar\omega}$, the energy of each wave divided by its frequency. If $N$ is finite, it is positive, constant, and the same for all observers of special relativity.
+\end{proposition}
+\begin{proof}
+The four-momentum in the waves near the wave vector $k$ is $\hbar k^\mu dN$, with $k^0=\omega$. It transforms as a vector, and so does $k^\mu$. So $dN$ is a scalar.
+\end{proof}
+\checks{pe-16}
+This is known since Zel'dovich \cite{Zeldovich}, and $N$ is even invariant under conformal transformations \cite{BB}. It does not contradict \cref{pe:prop:noinv}, because it is not a function of the field at one point. With sources it is not conserved.
+
+\section{What a measure does not cure}\label{pe:sec:law}
+Two other things are also called unbounded energy. A better measure cures neither, and they should not be confused with the interior.
+
+\subsection{The rest energy as a law of the field}
+In this subsection $S=\half(|\bE|^2-|\bB|^2)$ and $\mathcal P=\bE\cdot\bB$, so $E_0=\sqrt{S^2+\mathcal P^2}$. Take $L=\alpha S+\beta E_0$ with constants $\alpha,\beta$: Maxwell's law for $\beta=0$, the Lagrangian of \cite[Theorem~3.21]{PartI} for $\alpha=0$, and the theory called ModMax for $\alpha=\cosh\gamma$, $\beta=\sinh\gamma$ \cite{BLST}.
+
+\needspace{9\baselineskip}
+\begin{proposition}[Energy and waves]\label{pe:prop:law}
+Let $q\neq0$.
+\begin{enumerate}
+\item The energy density is $\bigl(\alpha+\beta\,S/E_0\bigr)E_6$. It is nonnegative for all fields exactly when $\alpha\ge|\beta|$. For $E_0$ alone it takes all values from $-E_6$ to $E_6$.
+\item On a constant field, in the frame where $\bE$ and $\bB$ are parallel, one kind of weak wave has $\omega^2=\bk^2$ and the other
+\begin{equation}\label{pe:eq:disp}
+(\alpha+\beta)(\omega^2-k_\parallel^2)=(\alpha-\beta)\,k_\perp^2 ,
+\end{equation}
+provided $\alpha+\beta S/E_0\neq0$ and $\alpha+\beta\neq0$.
+\item Under the conditions of (ii): for $0\le\beta<\alpha$ all waves are regular and none is faster than light. For $-\alpha<\beta<0$ some are faster than light. For $|\beta|>|\alpha|$ some waves grow, with no limit on the rate, and this in every frame.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $L$ is homogeneous of degree two in the fields and $\partial_{\bE}L=\alpha\bE+\beta(S\bE+\mathcal P\bB)/E_0$. With $S|\bE|^2+\mathcal P^2=E_0^2+S\,E_6$, which holds because $|\bE|^2=E_6+S$, one gets $\bE\cdot\partial_{\bE}L-L=\alpha E_6+\beta S E_6/E_0$. Here $S/E_0$ takes all values in $[-1,1]$. (ii) Let $\bE=r\cos a\,\mathbf n$, $\bB=r\sin a\,\mathbf n$. The second-order part of $L$ is $(\alpha+\beta\cos2a)\,s+\beta\sin2a\,p+\frac{\beta}{2E_0}(-\sin2a\,\ell_S+\cos2a\,\ell_\mathcal P)^2$, where $s,p$ are $S,\mathcal P$ of the weak wave and
+$\ell_S,\ell_\mathcal P$ the first-order changes of $S,\mathcal P$. The term with $p$ is a divergence. The determinant of the remaining wave operator, in the gauge without scalar potential, is
+\[
+\omega^2(\alpha+\beta\cos2a)^2\,(\omega^2-\bk^2)\bigl[(\alpha+\beta)(\omega^2-k_\parallel^2)-(\alpha-\beta)k_\perp^2\bigr]
+\]
+(computed symbolically). (iii) With $\rho=(\alpha-\beta)/(\alpha+\beta)$ the speed is $\sqrt{\cos^2\varphi+\rho\sin^2\varphi}$, $\varphi$ the angle between $\bk$ and $\mathbf n$. It is real and at most $1$ iff $0\le\rho\le1$. For $\rho<0$ the form $\omega^2-k_\parallel^2+|\rho|k_\perp^2$ is positive on every timelike $(\omega,\bk)$ and has exactly one negative direction, which is spacelike. Suppose that in some frame all real $\bk$ had real frequencies. The form is positive on the time direction of the frame, so it would be negative or zero on the three directions orthogonal to it with respect to the form, which contradicts its
+signature $(3,1)$. So in every frame some real $\bk$ has a frequency that is not real, and by scaling the growth rate is proportional to $|\bk|$.
+\end{proof}
+\checks{pe-7, pe-8, pe-9, pe-12}
+For ModMax $(\alpha-\beta)/(\alpha+\beta)=e^{-2\gamma}$, and \eqref{pe:eq:disp} is a result of \cite{BLST}. So the rest energy may stand in the law only beside Maxwell's term and with the smaller coefficient. In Hamiltonian form this is \cite[Prop.~3.22]{PartI}.
+
+\subsection{Waves along hidden times}\label{pe:sec:hidden}
+\begin{proposition}\label{pe:prop:hidden}
+For a free field of mass $m$ on $\R^{3,3}$ with one time $t$ singled out, a wave with momentum $k$ in space and $q$ along the other two times obeys $\ddot\phi=-(k^2+m^2-q^2)\phi$ \cite[Prop.~12.1]{PartI}. It has, up to a factor, one conserved quadratic form with constant coefficients, $\dot\phi^2+(k^2+m^2-q^2)\phi^2$. This is positive definite exactly for $q^2<k^2+m^2$.
+\end{proposition}
+\begin{proof}
+Let $w=k^2+m^2-q^2$. Then $\frac{d}{dt}(a\dot\phi^2+b\phi\dot\phi+c\phi^2)=b\dot\phi^2+2(c-aw)\phi\dot\phi-bw\phi^2$ vanishes for all data iff $b=0$ and $c=aw$.
+\end{proof}
+\checks{pe-11}
+So a positive measure can cure the sign of the energy of the \emph{interior}. It does not cure a field that really propagates along several times. There the hidden momentum has to be excluded, by constraints \cite[Section~12.4]{PartI} or by matter that lives on one time \cite{Clock}.

@@ -1,0 +1,66 @@
+\section{Discussion}\label{sec:discussion}
+\subsection{The couplings of the three parts}
+\Cref{tab:all} goes through the couplings to the interior in Parts~I to~III and compares them with \cref{sc:sec:rule}.
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{5.0cm}L{3.5cm}L{5.9cm}@{}}\toprule
+coupling to the split interior & where & result\\\midrule
+\multicolumn{3}{@{}l}{\emph{Safe}}\\
+lapse $\lambda(\phi)$, clock rate & III, 6.11 & $\cE_+$ constant for any $\lambda$ (\cref{sc:thm:rule})\\
+gauge field of rotations, Hooke's term & II, 4.1 (field) & $\cE_+$ constant (\cref{sc:prop:gauge})\\
+charge as rotation of two times & I, 9.55; \cite{Clock} & safe with Hooke's term, not in the square\\
+gravity on a falling body & III, 7.22 (orbit) & constant (\cref{sc:thm:fall})\\
+pair forces of Hooke type between bodies & III, 7.5--7.7 & bounded; all modes of $x$ and $y$ separate\\
+temporal half with gauge field; with clock & II, 4.4; 4.6, 5.6 & positive energy; for the clock while $m|\bB|^2<I_0$\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Safe under a condition}}\\
+several bodies with one free rotor & I, 4.33 & only on the balance surface, with $h(0)\ne0$\\
+copy field between bodies & I, 9.21; III, 7.8 & away from resonances (\cref{sc:prop:copy})\\
+rotations in the square & I, 9.9 & only for equal rates, not robust\\
+copy boost & I, 9.22 & below half the difference of the rates\\\midrule
+\multicolumn{3}{@{}l}{\emph{Not safe}}\\
+scalar $g\phi\,\eta(X,X)$ & III, 6.9 & grows at every mass (averaged and computed)\\
+potential $V(\eta)$, not affine & III, 6.5, 6.8 & some orbits grow\\
+inverse square $g/\eta(X,X)$ & III, 7.11 & unbound in planes with a time and a space\\
+$g\,x\cdot y$ & III, 7.20(iv) & grows for every $g\ne0$\\
+boost with a fixed measure & I, 9.6; III, 7.22 & grows\\
+free rotor with $R_0>0$ & I, 4.31 & frame drifts\\\bottomrule
+\end{tabular}
+\caption{Couplings to the split interior in Parts I to III. The numbers are those of the statements in the Parts; $m$, $I_0$, $R_0$ and $h$ are defined there.}\label{tab:all}
+\end{table}
+The table shows a pattern. Apart from the free rotor, every unsafe entry couples through $\eta(X,X)$ alone, through a boost of a fixed splitting, or directly from time to space. Every entry that is safe without a condition changes only the clock rate or respects the splitting.
+
+\subsection{Two answers to one question}
+The article gives two answers to the question of the introduction, and they are of different kinds.
+
+The first keeps the split interior and restricts its couplings (\cref{pe:sec:choice,pe:sec:coupling,pe:sec:number,pe:sec:law,sc:sec:rule,sec:origin}). It needs no new assumption about the interior. It protects the motion in given fields, but the split energy still has no lower bound, and nothing protects the interior from its own radiation.
+
+The second keeps the space, the form, the root and the law, and changes what the numbers mean (\cref{sec:bounded,cm:sec:many,ts:sec:two}). It needs (S$'$) and a new canonical structure, which rotations fix up to the mass (\cref{ci:prop:canon}). In return the energy is positive and no rule has to be protected. The arena keeps its three times: one is the clock, and two carry the charge. But the triple $x$ of the interior is no longer a triple of times. \Cref{tab:kept} lists what changes for $n+1$ bodies.
+\begin{table}[ht]\centering\small\begin{tabular}{@{}L{4.3cm}L{4.8cm}L{5.4cm}@{}}\toprule
+$n+1$ bodies & split interior \cite[Chapter~7]{PartIII} & with one clock\\\midrule
+space & $\R^{3n,3n}$, configurations & $\R^{3n,3n}$, phase space\\
+clocks & a common one can be read & a common one is the only possible one\\
+energy & $\cE_x-\cE_y$, unbounded & positive, lowest state\\
+body energies & of both signs & between $0$ and $(1-m_a/M)H$\\
+a time per body & impossible for three & impossible for three, and not needed\\
+$g\,x\cdot y$ at one rate & grows for every $g\ne0$ & bounded for $|g|<\kappa$\\
+light and electrostatic force & negative modes grow & bounded at every strength\\
+fast bodies & not treated & a relativistic version; confined systems separate correctly\\
+slow passage of two systems & grows with the duration & changes nothing in the end, or exchanges quanta\\\bottomrule
+\end{tabular}\caption{The two versions for many bodies.}\label{tab:kept}\end{table}
+
+\subsection{The three parts}
+No statement of the earlier parts has to be withdrawn. Part~I's result that the split interior has no ground state \cite[Cor.~4.15]{PartI} holds for the full frame, which the version with one clock does not use. Its results on the square stand, and \cref{sc:prop:square} explains them. Part~II has the same division of roles for the field \cite[Remark~2.10]{PartII}. Part~III's statements on the unbounded energy concern the split interior \cite[Props.~7.7(iv), 7.18 and 7.20, Section~7.7]{PartIII}. Its remark that one common potential is not separable \cite[Prop.~7.14]{PartIII} stands too; \cref{ts:thm:rel} uses a different mass for two systems. Part~I names the coupling of the interior to spacetime as a missing structure \cite[end of Section~10]{PartI}. \Cref{sc:thm:rule,sc:thm:fall} say which form it may have without destroying the interior. They do not derive that nature has it.
+
+\subsection{Limits}
+\begin{itemize}\itemsep0pt
+\item (S$'$) is a postulate. The clock article assumes (S) for matter and light; that the interior has a positive energy is suggested by it and not derived. That the first-order law is a theory of its own, with its own canonical structure, is a second input. So are the use of all three directions, the identification of $u$ with the direction of the total momentum, and the equality of the bodies in \cref{cm:thm:clock}(ii). The bound is derived from these and not from the algebra alone.
+\item Fields that depend on time can feed energy into every oscillator, also into the bounded interior, for example a rate $\kappa$ that is shaken at $2\kappa$. The energy then comes from outside. The inertial forces on an accelerated body with one clock are not computed.
+\item Point charges and Newton's attraction of points have no lower bound of energy in classical physics. Bodies of finite size give one. Light with its delay is included only for slow bodies, and gravity as a metric acts here on the interior but is not acted upon, apart from \cref{nf:prop:back}.
+\item Three or more separate relativistic systems need the known repair, which is not carried out. Which bodies are bound to which, and how strongly, is put in by hand.
+\item The interior in \cref{sec:origin} is a point on its world line. Tides on its size are computed only for one circular orbit.
+\item Quantum statements are made only for the levels and the numbers of quanta.
+\item There is no new prediction. With one clock the interior is an ordinary oscillator. That is the purpose: the geometry of $\R^{3,3}$ is kept and its instability is not.
+\end{itemize}
+
+\subsection{Open questions}
+(a) Is there a symmetry that forces the connection $\nabla^C$ on the interior in the displacement reading? (b) Can (S$'$) and the choice of the first-order law be derived from the framework, for example from the positive density of matter, if the ends of a body are described by the matter field itself? (c) Do the tides on an extended split interior keep the number of quanta? (d) The repair for three and more relativistic systems with interiors. (e) Bodies that pass from one system to another, so that the binding itself becomes dynamical. (f) Does a gauge field couple to the function $p\cdot J_0y$ of \cref{ci:sec:main}, and what would this charge mean?

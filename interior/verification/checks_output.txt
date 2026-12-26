@@ -1,0 +1,90 @@
+67 checks passed, 0 failed; 7 of 7 scripts ended without error
+Python 3.13.18, numpy 2.5.3, scipy 1.18.1, sympy 1.14.0
+
+== energy_checks.py: positive measures of energy, linear couplings, quanta
+PASS pe-1: invariant forms: dimension 1 (eta); positive measures: 9 parameters, smallest eigenvalue 0.060 > 0
+PASS pe-2: with duality: 3 parameters; g(X,X) = 2 Theta(t,t), relative deviation 6.0e-14
+PASS pe-3: no measure below |eta(X,X)|, none with duality below |q|; both values attained (30 fields)
+PASS pe-4: 50 random K: theta commutes, energy conserved (7.1e-15) and positive (smallest eigenvalue 0.110)
+PASS pe-5: 599 random couplings of two halves with rates a, b: bounded exactly when 2 c_max < |a - b|
+PASS pe-6: common rate 1, coupling of size eps = 1e-1, 1e-3, 1e-5: growth rate / eps = 0.4994, 0.5000, 0.5000; separated rates: 300 couplings, growth 7e-16
+PASS pe-7: symbolic: E.D - L = (alpha + beta S/E0) E6
+PASS pe-8: symbolic: det = w^2 (alpha + beta cos 2a)^2 (w^2 - k^2)((alpha + beta)(w^2 - k_par^2) - (alpha - beta) k_perp^2); quadratic part agrees with the Hessian (1e-15)
+PASS pe-9: 300 random fields and directions, (cases with growth, largest speed): E0 alone: (205, 1.0); beta = alpha/2: (0, 1.0); beta = -alpha/2: (40, 741.0904); beta = 2 alpha: (130, 1.0)
+PASS pe-10: 20 random fields in a box: (M - integral of E0)/U at least 0.170
+PASS pe-11: 200 waves: the one conserved quadratic form is definite exactly when k^2 + m^2 > q^2
+PASS pe-12: E0 alone, 100 random fields in random frames: 100 have a growing wave among 60 directions
+PASS pe-13: energy form at omega = kappa: signature (3, 3); couplings of size 1e-2, 1e-4: growth rate / size = 0.43, 0.47
+PASS pe-14: rate from 1 to 3 in the times 4, 12, 50: E+/kappa changes by 1e-01, 4e-03, 3e-04, E+ by the factor 3.001; rate shaken with frequency 2 kappa: E+/kappa grows by 61948
+PASS pe-15: 100 random states boosted by the rapidity 5: the invariants of X and P change by less than 7e-11, E+ grows by factors 3409 to 21517
+PASS pe-16: wave packet seen at the speeds 0, 0.6, 0.9: energy in the ratios 1 : 1.58 : 3.20, number of quanta equal to 6e-10
+16 PASS, 0 FAIL
+
+== couplings_checks.py: couplings that keep the energy
+PASS sc-1: random lapse, connection in so(3,3), moving measure: dE/dtau = half [eta(P, Dtheta P) + k^2 eta(X, Dtheta X)], deviation 1e-08
+PASS sc-2: 6 random time-dependent rotations of times and spaces (size ~2 kappa), lapse 1 + 0.9 sin 2t: E+ constant to 2e-09; in the square E+ grows by factors 27 to 934
+PASS sc-3: rotation of two times, size 0.3: norm of the flow at 400 and 800: square 59, 119 (linear growth); Hooke form 1.0000, 1.0000
+PASS sc-4: interior + scalar lapse + rotor (masses 0.9, 2): E+ constant to 2e-10, energy to 2e-09, fields below 3.3; phi eta at m = 2: |X| reaches 1000 by tau = 36
+PASS sc-5: orbit with r from 9.0 to 14.7 M: energy in the measure of the falling body constant to 3e-10
+PASS sc-6: body held at r = 10 M, a = 0.01118: growth rate 0.02235, bound 2a = 0.02236; with Fermi-Walker transport constant to 3e-10
+PASS sc-7: quadratic and quartic couplings of both halves, driven, size > 1: E+ constant to 4e-10, E varies by 1.60 E+
+PASS sc-8: x y = (x y + px py)/2 + (x y - px py)/2: growth rate / size: whole 0.500, second part 0.500, first part 2e-14 (size 0.9: 5e-15)
+PASS sc-9: so(3,3) (15) and E+ generate 35 generators, all commuting with E; orbits through a random point have dimension 11 of 12
+PASS sc-10: eta^2 coupling, eps = 0.02, 0.01, 0.005, at tau = 1/eps: change of E+ +0.058, +0.058, +0.057; its average over the E+ flow: 2e-08
+PASS sc-11: 400 random pairs of rates with a copy field beta: Hooke form unbounded exactly for k1 < beta < k2; square: no growing exponent away from beta^2 = k1 k2
+PASS sc-12: H1(x) - H2(y) with quartic terms: both constant to 1e-09, |z| below 5.6
+12 PASS, 0 FAIL
+
+== normfield_checks.py: the norm field and the field reading
+PASS nf-1: orbits: norm field 8, measure 9, norm field with velocity 11; g_theta = 2uu - g~ is positive
+PASS nf-2: random metric with moduli, body with zero normal momentum: norm of D theta = norm of the two electric fields to 1e-13 (values 0.40 to 1.58); dE+/dtau as in the identity (2e-06); E+/E+(0) between 0.89 and 5.54
+PASS nf-3: variation of E+: Levi-Civita of g 4.66, norm-compatible 4e-11, Levi-Civita of g~ 7e-11, with normal momentum 1e-10; the split energy is constant for the first two (3e-10, 1e-10), varies by 1.26 for the third
+PASS nf-4: constant fields (0.06, 0.08) in one direction: growth rate 0.1000, predicted 0.1; after a wave pulse E+ is constant again, changed by the factor 0.97 (bound 25)
+PASS nf-5: antisymmetric part of C gamma^a gamma^b gamma^p: 0e+00 for a != b in E (the field strengths along E), 0e+00 with p first, 0e+00 for the moduli; 6 for a = b (volume of the leaves)
+PASS nf-6: strength 0.02, four random starts: E+ grows by more than 1e3 at tau = 43, 68, 46, 23; the total energy is conserved to 1e-07
+PASS nf-7: interior acting back on the orbit: split energy, both Killing momenta and u.u constant to 5e-09; E+ varies by 2.5e-02 for m = 40, 2.3e-03 for m = 400 (falls like 1/m), below the bound
+7 PASS, 0 FAIL
+
+== clock_checks.py: the charge and the interior with one clock
+PASS ci-1: centraliser of the charge has dimension 7; random connection in it: charge constant to 2e-09, E+ in the measure of the falling body to 6e-10; random connection in so(3,3): charge varies by 4.1e+00
+PASS ci-2: charged body: with g = 2 E+ constant to 1e-08 in changing and constant fields; constant field 0.05 for the time 80: grows by 25 for g = 1 and 1317 for g = 0
+PASS ci-3: vacuum fields with 0, 1, 2, 3 derivatives: 6 components, 0 scalars, 2 vectors, 16 components, 0 scalars, 2 vectors, 30 components, 0 scalars, 2 vectors, 48 components, 0 scalars, 2 vectors: nothing linear for the time component
+PASS ci-4: oscillator in contact with 160 modes of light, start at |X|^2 = 1, time 60: positive energy: 0.01, negative energy: 149; total energy constant to 7e-08; static coupling weaker than the spring: 0.60 > 0
+PASS ci-5: two ends with charges +-1.5 and 248 modes of light, full equations, time 60: H constant to 2e-07; largest |y|^2 = 3.3 below the bound 62.0
+PASS ci-6: X' = -kappa G X, energy = E_6, Lagrangian = split form, split energy = 0; random rotations: |X|^2 constant to 1e-08 in the first-order law; in the square with momentum |V| = 0.15 and opposite rotations of the two triples |X| goes from 2.9 to 10.1 in the time 200, at most linearly
+PASS ci-7: 500 random couplings of size 0.3: growing motions for the interior with one clock 0, for the split energy 500
+PASS ci-8: tides on a circular orbit, 95 turns, kappa = 6.3 and 3.7 times the orbital rate: largest/smallest energy 1.04 and 1.12
+8 PASS, 0 FAIL
+
+== bodies_checks.py: many bodies with one clock
+PASS cm-1: commutant of the permutations of 2..6 bodies has dimension [1, 1, 1, 1, 1]; two different clocks: definite, kept by the charge, not by permutations; complex clock: kept by cyclic permutations, not by exchanges; one clock: kept by all
+PASS cm-2: 2 to 6 bodies, random masses and strengths: X' = -(Omega x G)X gives Newton's motion and H = |Omega X|^2/2 to 4e-10; |r_a - r_b|^2/(2 H R_ab) at most 0.95, and 1 is reached to 4e-16
+PASS cm-3: three bodies, 3000 random strengths and masses: bound iff sum > 0 and sum of products > 0 in 3000 cases; in 257 bound cases one pair pushes
+PASS cm-4: one rate: body energies positive, constant, sum H, at most (1 - m_a/M) H (largest ratio 0.988); their bracket is the copy charge term of Part III, Theorem 7.17, here -0.096, not zero
+PASS cm-5: copy field, rates 1 and 3: as a covariant derivative it grows exactly for 1 < beta < 3 (rate up to 0.89); keeping the number of quanta: no growth up to beta = 6; coupling g x.y at one rate, g = 0.4: growth 0.20 in the full frame, -3e-17 with one clock
+PASS cm-6: four charged bodies of finite size, 248 modes of light and the electrostatic force, time 40: H constant to 1e-07; largest |r_a - r_b|^2 is 0.30 of the bound; electrostatic energy with self-energies at least 0.025
+PASS cm-7: four relativistic bodies: M = 25.33 constant to 9e-10, rest masses 5.2; fastest body 0.979 c; distances at most 0.05 of the bound; difference from Newton falls by 3.98 when the speeds are halved
+PASS cm-8: two equal bodies: M^2 = 4m^2 + 2 m kappa (2N + 3), computed levels N = 0, 2, 4, 6 agree to 4e-05; lowest level 2.966 > 2m
+8 PASS, 0 FAIL
+
+== systems_checks.py: two systems that move past each other
+PASS ts-1: own clocks u_A, u_B for the interiors and the clock of P_A + P_B for the separation: definite, nine-dimensional, kept by the charge, 200 random pairs
+PASS ts-2: energy, momentum, rotations and boosts of two interacting systems with moving interiors satisfy the relativity algebra to 4e-15
+PASS ts-3: without interaction the mass of the sum of two free systems is sqrt(M_A^2 + q^2) + sqrt(M_B^2 + q^2) to 2e-15
+PASS ts-4: three passages with ends of finite size: total mass constant to 1e-07; M_A 4.34 -> 3.93, M_B 4.57 -> 4.73, final distance 73; M_A 3.99 -> 2.86, M_B 3.33 -> 4.38, final distance 23; M_A 3.27 -> 3.39, M_B 3.66 -> 4.08, final distance 10
+PASS ts-5: circular interior of A during a passage: phase 20.5715, own rate times own time 20.5715 (own time 33.46, common time 40)
+PASS ts-6: speeds 1, 1/2, 1/4, 1/8: split interior grows by 1.17, 1.36, 1.86, 3.47 (estimate 1.17, 1.37, 1.87, 3.51); one clock: largest gain of energy 9e-02, 2e-02, 1e-03, 5e-05
+PASS ts-7: equal rates: part of the quanta that goes from A to B 0.143, 0.999 (sin^2 law 0.146, 1.000); unequal rates 8e-03, 6e-05; sum constant to 3e-03
+PASS ts-8: two pairs of charges pass each other at the distance 1.9 with light and electrostatic force: H constant to 3e-07; lengths squared at most 0.22 and 0.17 of the bounds
+PASS ts-9: two systems attracted to each other, four starts, time 250. One clock: energies -1.95, -2.05, -1.67, -0.85, largest distances 1.2, 1.2, 1.4, 1.6. Split interiors: final distances 291, 205, 239, 128, |X|^2 sums 0.8 -> 7.1, 0.4 -> 3.4, 0.7 -> 3.7, 1.5 -> 4.0; energies constant to 2e-05
+9 PASS, 0 FAIL
+
+== structure_checks.py: the canonical structure, the frame of the measure, conditions of the bounds
+PASS st-1: canonical form of the split theory on pairs of motions at most 7e-15, energy at most 7e-15
+PASS st-2: forms invariant under common rotations: 1, the matrix G; its Hamiltonian matrix is the unit matrix; forms kept by the flow alone: 9
+PASS st-3: change of the canonical form: independent turnings at least 1.7, equal ones 0e+00; the length is kept by both (0e+00); charge function = p . J0 y to 2e-15
+PASS st-4: boost 0.3 for the time 4 pi: energy of the carried measure times 1.000000, coordinates times 43.38 = exp(1.2 pi)
+PASS st-5: gyromagnetic ratios 0, 1, 2, 3, three times: energy ratio = cosh((g - 2) a tau) to 4e-10; at a tau = 4: 27.3 for g = 1, 1490 for g = 0
+PASS st-6: 200 networks of 3 to 5 bodies with a repulsive pair: bound never exceeded (largest ratio 1.000), reached to 1e-14
+PASS st-7: speed 0.05, strengths 0.8, 0.7, 0.6: part exchanged 0.312, 0.067, 0.004; integrated phase 0.308, 0.067, 0.004; first order 0.152, 0.118, 0.087
+7 PASS, 0 FAIL

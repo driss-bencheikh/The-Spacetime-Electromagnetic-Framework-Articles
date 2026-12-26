@@ -1,0 +1,135 @@
+\section{Where the rule could come from}\label{sec:origin}
+So far $D\theta=0$ is a condition. This section asks whether it follows from something the framework already has. There are three candidates: the norm field of Part~III, the constraint of gravity in the field reading, and the charge of matter. The first gives it only by an additional choice; the other two give it, each under conditions that are stated.
+
+\subsection{The norm field}\label{nf:sec:meas}
+The norm field of Part~III is a field on a six-dimensional space of signature $(3,3)$. At each point it selects a four-plane $W$ of signature $(1,3)$ and the plane $\Pi$ of the two other times \cite[Prop.~8.4]{PartIII}. It gives the fermions one time and a positive norm, and the bosons the flipped metric $\tg=g-2P_\Pi$ of signature $(1,5)$ \cite[Theorem~8.8]{PartIII}. In this displacement reading $\R^{3,3}$ is the tangent space.
+\begin{proposition}[Norm field and velocity give the measure]\label{nf:prop:meas}
+Let $u\in W$ be the velocity of a body, $u^2=1$, and $T=\Pi\oplus\langle u\rangle$.
+\begin{enumerate}
+\item The measures form a space of dimension $9$, the norm field has $8$ parameters. The norm field alone does not fix a measure; norm field and velocity do.
+\item $g_\theta=2\,u^\flat\otimes u^\flat-\tg$. This is the positive metric of the observer $u$ in the spacetime $\tg$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $\dim SO(3,3)/(SO(3)\times SO(3))=15-6$ and $\dim SO(3,3)/(SO(1,3)\times SO(2))=15-7$. Given $\Pi$, the choice of $T\supset\Pi$ is the choice of a time direction in $W$, that is, of $u$. (ii) $\theta=2P_\Pi+2u\otimes u^\flat-1$, so $g_\theta=2P_\Pi+2u^\flat u^\flat-g$ with lowered indices.
+\end{proof}
+\checks{nf-1}
+\begin{theorem}[When the measure is carried along]\label{nf:thm:when}
+Let $e_1,e_2$ be an orthonormal frame of $\Pi$, and let ``space part'' mean the part in $W$ orthogonal to $u$. Let $a$ be the space part of $D u$ and $f_1,f_2$ the space parts of $D e_1,D e_2$. Then $\|D\theta\|=2\,\|(a,f_1,f_2)\|$, the norm of a $3\times3$ matrix. So $D\theta=0$ exactly when $a=f_1=f_2=0$. A turning of $u$ into $\Pi$ or within $\Pi$ does no harm.
+\end{theorem}
+\begin{proof}
+For $\zeta(\tau)\in T$, $\theta\zeta=\zeta$ gives $(D\theta)\zeta=(1-\theta)D\zeta=2(D\zeta)_{T^\perp}$, and $T^\perp$ is the space part of $W$. $D\theta$ is symmetric for $\eta$ and anticommutes with $\theta$, so it has no other blocks than this one and its negative transpose, with the same norm.
+\end{proof}
+\phantomsection\label{nf:sec:eq}
+At zero momentum along $\Pi$, with $\Pi$ as the fibre, the metric is
+\begin{equation}\label{nf:eq:metric}
+g=g_4+h_{ab}(dy^a+A^a)(dy^b+A^b),\qquad F^a=dA^a,
+\end{equation}
+with functions of the four coordinates of spacetime only. The eight modes of the norm field are the components of the two vector fields $A^a$ \cite[Theorem~8.5]{PartIII}.
+\begin{theorem}[The obstruction]\label{nf:thm:obs}
+A body without momentum along $\Pi$ in free fall for $g$ moves on a geodesic of $g_4$. In its frame let $\bE^a$ be the electric field of $F^a$. Then $a=0$, $f_a=\half\bE^a$ up to sign, and
+\[
+\|D\theta\|=\|(\bE^1,\bE^2)\|
+\]
+with $h$ as metric of the index. Gravity $g_4$, the magnetic fields and the change of $h$ do not appear.
+\end{theorem}
+\begin{proof}
+The momenta along $y^a$ are conserved, so the velocity stays orthogonal to the fibres and projects to a geodesic of $g_4$; $D u=0$. For a horizontal field $w$, $g(\nabla_u\partial_a,w)=-g(\partial_a,\nabla_uw)=-\half g(\partial_a,[u,w])$, because the vertical part of $\nabla_uw$ is half the vertical part of the commutator, which is $-F^b(u,w)\,\partial_b$. So the space part of $\nabla_u\partial_a$ is $\half h_{ab}F^b(u,\cdot)$. An orthonormal frame of the fibre only adds a turning within $\Pi$.
+\end{proof}
+\checks{nf-2, nf-4}
+The check nf-2 uses a random metric $g_4$, random $h$ and random $A^a$. For constant fields in one direction, of strengths $0.06$ and $0.08$, the energy grows at the predicted rate $\sqrt{0.06^2+0.08^2}=0.1$.
+\begin{theorem}[Allowed, kept, not forced]\label{nf:thm:eq}
+Take an action of Part~III in which the two vectors have a healthy Maxwell term \cite[Theorems~8.5 and 8.8]{PartIII}.
+\begin{enumerate}
+\item If $F^a=0$ at one time and no matter carries momentum along $\Pi$, then $F^a=0$ at all times. Then $D\theta=0$ on every such freely falling body, for every $g_4$ and $h$.
+\item The equations also have solutions with $F^a\ne0$ without any source: waves. A wave that passes changes $\cE_\theta$ by a finite factor, at most $\exp\int\|(\bE^1,\bE^2)\|d\tau$.
+\item Matter with momentum along $\Pi$ is a charge for $A^a$ and produces a field.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The equation of $A^a$ is $\nabla_\mu(\sqrt h\,h_{ab}F^{b\,\mu\nu})=j_a^\nu$, with $j$ the current of the momentum along $\Pi$. For given $g_4$ and $h$ it is linear, and with $j=0$ its solution is determined by the initial fields. The rest is \cref{nf:thm:obs}, \eqref{sc:eq:id} and \cite[Prop.~8.11]{PartIII}.
+\end{proof}
+So for a test body the equations allow the rule and keep it, but do not force it. And the interior is not only a test body: if its Lagrangian contains the Levi-Civita connection, it contains $A^a$, and it is a source.
+\begin{proposition}[Interiors drive each other]\label{nf:prop:two}
+Let $\bk_a=(X^iP^a-X^aP^i)_i$ be the boost charges of an interior between the spaces and $e_a$. At rest it is an electric dipole $\half\bk_a$ for $A^a$. With the Maxwell term $-\frac Z4F^2$, two bodies at rest at the distance $r$ in the direction $n$ have the interaction
+\[
+H_{12}=\frac{1}{16\pi Z\,r^3}\sum_{a}\bigl(\bk_a\cdot\bk'_a-3(\bk_a\cdot n)(\bk'_a\cdot n)\bigr),
+\]
+up to an overall sign that depends on conventions. The split energies of both interiors stay constant.
+\end{proposition}
+\begin{proof}
+The connection enters the energy as $-\eta(P,bX)$ with the boosts $b$ of size $\half\bE^a$ (\cref{nf:thm:obs}); this is the energy $-\half\bk_a\cdot\bE^a$ of a dipole. Insert the static field of the other dipole. $\bk_a$ generates boosts, which keep $\eta$.
+\end{proof}
+Nothing in this energy limits the motion. In the computation all four random starts at the strength $0.02$ grew by more than a factor $1000$ before $\tau=70/\kappa$ (nf-6).
+\begin{theorem}[The connection of the norm field]\label{nf:thm:conn}
+Let $\nabla^C=\nabla-(\nabla P_\Pi)(2P_\Pi-1)$. It is the part of $\nabla$ that does not mix $W$ and $\Pi$, and it is built from $g$ and the norm field alone.
+\begin{enumerate}
+\item $\nabla^C$ keeps $g$, $P_\Pi$ and $\tg$. On a body in free fall without momentum along $\Pi$ it carries $\theta$ along, so $\cE_\theta$ and the split energy are both constant, for all fields $F^a$.
+\item An interior coupled by $\nabla^C$ is not a source of $A^a$.
+\item In the metric \eqref{nf:eq:metric} the fermion action of Part~III is the same with $\nabla$ and with $\nabla^C$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) With $P=P_\Pi$, $P^2=P$ gives $(\nabla P)P+P\nabla P=\nabla P$, and from this $[\,(\nabla P)(2P-1),P]=\nabla P$; so $\nabla^CP=0$. The added term is antisymmetric for $g$. For $u\in W$, $\nabla^C_uu$ is the part of $\nabla_uu$ in $W$, which is zero. (ii) In the frame adapted to $W$ and $\Pi$, $\nabla^C$ along $W$ contains only the connection of $g_4$ and the turning within $\Pi$, and no $F^a$. (iii) The difference in the action is $\psi\T C\gamma^A\gamma^\beta\gamma^b\psi$ with coefficients that are antisymmetric in $A,\beta$ (from $F$) or symmetric in $A,b$ (from $h$). For anticommuting $\psi$ only the antisymmetric part of the matrix counts, and for these
+combinations it is zero.
+\end{proof}
+\checks{nf-3, nf-5}
+$\nabla^C$ is known in geometry as the Schouten--van~Kampen connection of a splitting. If the interior feels the same connection as the norm, the rule holds. By (iii) nothing in Part~III's matter prefers $\nabla$ to $\nabla^C$, so this is a principle one can state, not a result of the equations.
+
+\subsection{The field reading}\label{nf:sec:field}
+Here $\R^{3,3}$ is the space of two-forms of a four-dimensional spacetime, and gravity is a theory of a connection in $\so(3,3)$ with Pleba\'nski's constraint \cite[Chapter~9]{PartIII}. The measure is the observer $u$ alone.
+\begin{theorem}[The rule follows]\label{nf:thm:field}
+Outside matter with spin, for a duality angle $\vartheta$ of the action there with $\sin\vartheta\ne0$ and $\cos2\vartheta\neq0$, the field equations of Part~III reduce the connection of $\so(3,3)$ to the Levi-Civita connection of spacetime. On a small body in free fall, whose interior does not act back on its orbit, $D\theta_u=0$ and the positive energy of the interior is constant in every gravitational field.
+\end{theorem}
+\begin{proof}
+The nine components of the connection outside the Lorentz algebra vanish by their own equations \cite[Prop.~9.4]{PartIII}. The Lorentz part has no kinetic term and is solved for \cite[Theorem~9.6]{PartIII}; its torsion comes only from the spin current of fermions, at the place of the fermions \cite[Prop.~9.8]{PartIII}. For the Levi-Civita connection $D\theta_u=0$ holds exactly when $Du=0$ (\cref{sc:thm:fall}).
+\end{proof}
+The nine removed components are those that do not commute with the duality $G$. So the hidden coupling of \cref{sc:prop:square} disappears as well, and Hooke's form and the square agree here.
+\begin{proposition}[Back-reaction]\label{nf:prop:back}
+Let the body have the rest mass $m$ and the interior the split energy $\cE$, $M=m+\cE>0$. With the interior in the action, the orbit obeys
+\[
+M\,a_\mu=\eta\bigl(P,R_{\nu\mu}X\bigr)u^\nu ,\qquad \cE=\text{const},
+\]
+with $R_{\nu\mu}$ the curvature acting on two-forms. With $\|R\|$ the size of the curvature in the frame of the body, $\cE_u$ stays finite at least up to the time $\kappa M/\bigl(2\|R\|\,\cE_u(0)\bigr)$.
+\end{proposition}
+\begin{proof}
+Vary the position in $-m\,ds+\bigl(\half\eta(D X,D X)-\half\kappa^2\eta(X,X)\bigr)ds$ and carry $X$ along: the variation of $D X$ is $R(\delta x,u)X$, and the factor $ds$ adds $\cE$ to $m$. $\cE$ is constant because the connection keeps $\eta$. Since $\kappa|P||X|\le\cE_u$, $|a|\le\|R\|\cE_u/(\kappa M)$. By \cref{sc:thm:fall}, $\dot\cE_u\le2|a|\cE_u\le2\|R\|\cE_u^2/(\kappa M)$. Integrate.
+\end{proof}
+\checks{nf-7}
+This is the force of the curvature on a spinning body, with the interior as the spin. In the computed orbit around a black hole the change of $\cE_u$ is $2.5\,\%$ for $m=40$ and $0.23\,\%$ for $m=400$, so it falls like $1/m$.
+
+\subsection{The charge of matter}\label{ci:sec:charge}
+The third candidate needs neither a norm field nor a choice of connection. The clock article \cite{Clock} shows that matter with a positive density and a charge $J$, a rotation of $\R^{3,3}$, propagates in the four directions $W$ of signature $(1,3)$ that $J$ leaves fixed, while $J$ turns the plane $\Pi$ of the other two times. Light and gravity act there on each leaf parallel to $W$ separately, gravity as a metric and nothing else. A bound body has a clock $u\in W$, the direction of its total momentum \cite[Prop.~7.23]{PartIII}.
+\begin{theorem}[The charge keeps the splitting]\label{ci:thm:charge}
+Let the interior obey $P=DX$, $DP=-\kappa^2X$.
+\begin{enumerate}
+\item The charge $\eta(P,JX)$ is constant on every solution if and only if $[b,J]=0$, that is, $b\in\so(W)\oplus\so(\Pi)$. This algebra has dimension $6+1$.
+\item Then, if the clock is carried along, $Du=0$, the measure $\theta=2P_\Pi+2\,u\otimes\eta(u,\cdot)-1$ satisfies $D\theta=0$, and the positive energy $\cE_\theta=\half\eta(P,\theta P)+\half\kappa^2\eta(X,\theta X)$ is constant. In the frame of the clock $\cE_\theta=\cE_x+\cE_y$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $J$ is $\eta$-antisymmetric, so $\eta(P,JP)=\eta(X,JX)=0$ and $\frac{d}{d\tau}\eta(P,JX)=\eta(P,[b,J]X)$. At one time $P$ and $X$ are arbitrary, so this vanishes on every solution iff $[b,J]=0$. Since $J^2=-P_\Pi$, $b$ then preserves $\Pi$ and $W=\Pi^\perp$, and the rotations of the plane $\Pi$ commute with $J$. (ii) $b$ commutes with $P_\Pi$, and $Du=0$, so $D\theta=0$. Then $\frac{d}{d\tau}\cE_\theta=\eta(DP,\theta P)+\kappa^2\eta(DX,\theta X)=0$ by the symmetry of $\eta(\cdot,\theta\,\cdot)$.
+\end{proof}
+\checks{ci-1}
+With the fields of \cite{Clock}, $b$ is the Levi-Civita connection of the leaf plus the charge times the gauge potential, which is of this form. So for a freely falling body the rule follows. The two extra vectors of \cref{nf:thm:obs} turn $\Pi$ into $W$. They carry the charge $J$ and are excluded by the assumption that gravity is a metric on each leaf and nothing else. If one keeps them as fields, only the total charge of interior and fields is conserved, which is weaker than (i), and the argument fails.
+\begin{proposition}[A charged body]\label{ci:prop:g2}
+Let the body be accelerated by light, $\dot u=\frac eM Fu$. If the interior is turned by the same field, $b=-\frac eMF$, then $Du=0$ and $\cE_\theta$ is constant. This is the gyromagnetic ratio $2$. For another ratio $g$, $b=-\frac g2\frac eMF$, $\cE_\theta$ can grow without bound: in a constant electric field, with $a=\frac{|e|}M|\bE|$ and the start $X(0)\parallel u(0)$, $P(0)=0$,
+\[ \cE_\theta(\tau)=\cE_\theta(0)\,\cosh\bigl((g-2)\,a\tau\bigr). \]
+\end{proposition}
+\begin{proof}
+The first part is \cref{ci:thm:charge}(ii); that $g=2$ is the ratio at which a vector is turned like the velocity is the equation of Bargmann, Michel and Telegdi \cite{BMT}. For the second part let $n(\tau)$ be the unit vector with $n(0)=u(0)$ that is carried by $b$, $Dn=0$. Then $X=X_0\cos(\kappa\tau)\,n$ and $P=-\kappa X_0\sin(\kappa\tau)\,n$ solve the equations, and $\cE_\theta=\half\kappa^2X_0^2\,g_\theta(n,n)$. In the plane of $u$ and $\bE$, $u$ has turned by the rapidity $a\tau$ and $n$ by $\frac g2a\tau$. So $g_\theta(n,n)=\cosh2(\frac g2-1)a\tau$.
+\end{proof}
+\checks{ci-2, st-5}
+In ci-2, with random starts and $a\tau=4$, $\cE_\theta$ grew by $25$ for $g=1$ and by about $1300$ for $g=0$; the formula gives $27$ and $1490$.
+
+\begin{center}\small
+\begin{tabular}{@{}L{4.6cm}L{4.6cm}L{5.4cm}@{}}\toprule
+interior & connection & does $D\theta=0$ follow?\\\midrule
+displacement, test body & Levi-Civita of $g$ & only without electric part of the two extra vectors; allowed, not forced\\
+displacement, as a source & Levi-Civita of $g$ & no; two bodies make each other grow\\
+displacement & $\nabla^C$, from the norm field & yes, for a body in free fall; the choice of $\nabla^C$ is an input\\
+displacement, charge kept & $\so(W)\oplus\so(\Pi)$ & yes, for a body in free fall; no extra vector fields\\
+field reading, small body & from \cite[Chapter~9]{PartIII} & yes, from the equations\\
+field reading, back-reaction & from \cite[Chapter~9]{PartIII} & up to an effect of the curvature of order $1/M$\\\bottomrule
+\end{tabular}
+\end{center}

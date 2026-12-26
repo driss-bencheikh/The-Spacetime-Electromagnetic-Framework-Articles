@@ -1,0 +1,18 @@
+\section{Setting}\label{sec:setting}
+\subsection{The interior}
+$\R^{3,3}$ is the space of vectors $X=(x,y)$, $x,y\in\R^3$, with the form $\eta=\diag(1,1,1,-1,-1,-1)$. The \emph{binding root} is the map $G(x,y)=(-y,x)$, with $G^2=-1$ and $\eta(GX,GY)=-\eta(X,Y)$. Euclidean lengths are written $|\cdot|$, and $c=1$. The \emph{split interior} of \cite[Section~4.3]{PartI} is the motion
+\begin{equation}\label{eq:hooke}
+\ddot X=-\kappa^2X,\qquad \cE=\half\eta(\dot X,\dot X)+\half\kappa^2\eta(X,X)=\cE_x-\cE_y,\qquad \cE_+=\cE_x+\cE_y ,
+\end{equation}
+in units where the mass of the oscillators is $1$. Both $\cE$ and $\cE_+$ are constant. Quantised with $\cE$ it has no ground state \cite[Cor.~4.15]{PartI}. Quantised with $\cE_+$ it has one, with the momenta of $y$ reversed \cite[Prop.~6.8]{PartIII}; the zero-point energies, which cancel in the split theory, then add up to $3\hbar\kappa$. The boosts that mix $x$ and $y$ are symmetries of $\cE$ and not of $\cE_+$.
+
+\subsection{Two readings}
+In the \emph{displacement reading} $X$ is a displacement in a space with three times, as in the introduction. In the \emph{field reading} $X=(\bB,\bE)$ is an electromagnetic field at a point, a two-form of ordinary spacetime. Then $G$ is the duality rotation, multiplication of $\bz=\bB+i\bE$ by $i$; $\eta(X,X)=|\bB|^2-|\bE|^2$ is the real part of $q=\bz\cdot\bz$; and
+\[ E_6=\half(|\bE|^2+|\bB|^2)=\half|X|^2,\qquad E_0=\half|q| \]
+are the energy density and what Part~I calls the rest energy of the field point. $E_6$ is, up to a factor, the only quadratic energy that is invariant under rotations and duality \cite[Theorem~3.90]{PartI}, and $E_0$ is its minimum over all observers \cite[Theorem~3.95]{PartI}. $E_0$ is never negative. It is not the quantity without a lower bound; that is the split form used as an energy.
+
+\subsection{Couplings}
+Along a body with the parameter $\tau$ we write $D=\frac d{d\tau}+b$ with a connection $b(\tau)\in\so(3,3)$, and $D\theta=\dot\theta+[b,\theta]$ for a matrix $\theta$. The charge of matter is a rotation $J\in\so(3,3)$ that turns a plane $\Pi$ of two times and leaves fixed the four-plane $W=\Pi^\perp$ of signature $(1,3)$; $P_\Pi$ is the projection on $\Pi$. A \emph{clock} is a unit timelike vector $u\in W$.
+
+\subsection{What is assumed}
+Up to \cref{sec:origin} the results are statements about given equations. From \cref{sec:bounded} on, two assumptions are used, and they are named where they enter: (S$'$), that the energy of the interior alone is positive (\cref{ci:sec:stable}), and that the rule for positions treats the bodies of one system alike (\cref{cm:thm:clock}(ii)). That the clock of a body is the direction of its total momentum is taken from \cite[Prop.~7.23]{PartIII}. That the three positions and their momenta form a phase space is a further input. \Cref{ci:prop:canon} says how much freedom it leaves.

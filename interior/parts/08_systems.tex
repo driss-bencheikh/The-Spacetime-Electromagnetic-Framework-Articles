@@ -1,0 +1,100 @@
+\section{Two systems that move past each other}\label{ts:sec:two}
+\subsection{Three clocks}
+Let two systems $A$ and $B$ have interiors with $n_A$ and $n_B$ differences of positions, $\rho_A$ and $\rho_B$, bound by the interior force within each system and not between the systems. By \cref{cm:thm:clock} each interior, taken alone, has one clock. The same theorem, applied to the two centres as two bodies, gives one clock for their separation.
+\begin{proposition}[Three clocks]\label{ts:prop:three}
+Let $u_A,u_B$ be the directions of the momenta $P_A,P_B$, and $u$ that of $P_A+P_B$. Then
+\[ U=u_A^\perp\otimes\rho_A\;\oplus\;u_B^\perp\otimes\rho_B\;\oplus\;u^\perp \]
+has the full dimension $3(n_A+n_B+1)$, the energy is positive on it, and the charge keeps it.
+\end{proposition}
+\begin{proof}
+$u$ is timelike, because the sum of two timelike vectors of the future is one. The three parts are orthogonal, and each is of the form of \cref{cm:thm:clock}(ii).
+\end{proof}
+\checks{ts-1}
+This is the case with different clocks that \cref{cm:thm:clock}(iii) allows when not all bodies are treated alike. Here they are not: the binding says which bodies belong together. When $u_A\ne u_B$, no single clock serves both interiors (\cref{fig:clocks}).
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[>={Stealth[length=2.2mm]},scale=.92]
+\draw[->,gray] (-4.6,0)--(4.8,0) node[right,black]{\small space};
+\draw[thick,blue!60!black] (-3,0)..controls (-2,2.1) and (-1.1,2.4)..(-1.0,3)..controls (-.9,3.6) and (-2,3.9)..(-2.8,5.6);
+\draw[thick,red!65!black] (3,0)..controls (2,2.1) and (1.1,2.4)..(1.0,3)..controls (.9,3.6) and (2,3.9)..(2.8,5.6);
+\draw[->,very thick,blue!60!black] (-3,0)--++(.62,1.3) node[left=3pt]{$u_A$};
+\draw[->,very thick,red!65!black] (3,0)--++(-.62,1.3) node[right=3pt]{$u_B$};
+\draw[dashed] (0,0)--(0,5.6); \draw[->,very thick] (0,0)--(0,1.4) node[right]{$u$};
+\draw[<->] (-.93,3)--(.93,3); \node[fill=white,inner sep=1pt] at (0,3.28){\small $R$};
+\draw[blue!60!black,densely dotted,thick] (-3.55,-.27)--(-2.45,.27); \draw[red!65!black,densely dotted,thick] (3.55,-.27)--(2.45,.27);
+\node[blue!60!black] at (-3.25,-.62){\small positions in $A$}; \node[red!65!black] at (3.25,-.62){\small positions in $B$};
+\node at (-3.2,5.3){$A$}; \node at (3.2,5.3){$B$};
+\end{tikzpicture}
+\caption{Three clocks. Positions within $A$ are orthogonal to $u_A$, those within $B$ to $u_B$, and the separation $R$ of the centres to $u$, the direction of the total momentum. (Schematic.)}\label{fig:clocks}
+\end{figure}
+
+\subsection{Relativity}\label{ts:sec:rel}
+Let $\mathcal M_A(y_A,p_A)$ and $\mathcal M_B(y_B,p_B)$ be the masses of \cref{cm:thm:rel}, functions of the interiors in their own rest frames. Let $R,q$ be the separation and its momentum in the frame of $u$, and
+\begin{equation}\label{ts:eq:M}
+\mathcal M=\sqrt{\mathcal M_A^2+|q|^2}+\sqrt{\mathcal M_B^2+|q|^2}+V,
+\end{equation}
+with $V$ a function of $R,y_A,y_B$ (and possibly the momenta) that does not change when all are rotated together. We assume that $\mathcal M$ is smooth and positive on the states considered. For $V>-(m_A+m_B)$, with the rest masses of the two systems, it is positive everywhere.
+\begin{theorem}[Exact relativity, correct separation]\label{ts:thm:rel}
+\begin{enumerate}
+\item With $S=R\times q+y_A\times p_A+y_B\times p_B$ (summed over the differences in each interior), total position $Q$ and momentum $P$, the quantities
+\[ H=\sqrt{\mathcal M^2+|P|^2},\quad P,\quad Q\times P+S,\quad QH+\frac{P\times S}{\mathcal M+H} \]
+satisfy the algebra of special relativity.
+\item For $V=0$ the system is exactly the sum of two independent systems with the masses $\mathcal M_A$ and $\mathcal M_B$. If $V\to0$ for $|R|\to\infty$, uniformly on bounded interiors, its energy becomes that of this sum when $A$ and $B$ are far apart, and if the first derivatives of $V$ vanish in the same way, so do the equations of motion. If $V$ is also bounded below, no other separation into distant parts occurs.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) This is the construction of Bakamjian and Thomas \cite{BT}: $\mathcal M$ depends on internal variables, commutes with $S$, and the brackets of $S$ are those of rotations. (ii) In the frame of $u$ two free systems have the momenta $q$ and $-q$, so the mass of their sum is \eqref{ts:eq:M} with $V=0$, and the internal variables are those of the reduction of the product. Within $A$ and within $B$ distances are bounded (\cref{ts:thm:bound}), so the only large distance is $|R|$.
+\end{proof}
+\checks{ts-2, ts-3}
+For three systems with interactions between each pair, the sum of the potentials in \eqref{ts:eq:M} is not correct when one of them is far away and the other two move. The known repair \cite{Sokolov,CP} is then needed; Keister and Polyzou \cite{KP} estimate how large the error is without it. So the defect is a matter of the number of \emph{systems}, not of bodies.
+\begin{proposition}[Each interior is the clock of its system]\label{ts:prop:clock}
+If $V$ does not depend on the interior of $A$, this interior runs exactly as at rest, but in its own time,
+\[ \frac{d\tau_A}{dt}=\frac{\mathcal M_A}{\sqrt{\mathcal M_A^2+|q|^2}}=\frac1{\gamma_A}, \]
+with $t$ the time of the common clock in the frame of $u$.
+\end{proposition}
+\begin{proof}
+The equations of $y_A,p_A$ from \eqref{ts:eq:M} are those from $\mathcal M_A$ times $\partial\mathcal M/\partial\mathcal M_A$.
+\end{proof}
+\checks{ts-5: phase of the interior and own time agree to all printed digits, own time $33.46$ in the common time $40$}
+The three clocks do not contradict each other. They are related as moving clocks are \cite[Prop.~7.23(ii)]{PartIII}.
+
+\subsection{Bounds through the encounter}
+\begin{theorem}[Both interiors stay bounded]\label{ts:thm:bound}
+Let $m_A,m_B$ be the sums of the rest masses in each system.
+\begin{enumerate}
+\item If $V\ge-C$, then at all times $(\mathcal M_A-m_A)+(\mathcal M_B-m_B)\le\mathcal M-m_A-m_B+C$. By \cref{cm:thm:rel}(ii) all distances within $A$ and within $B$ stay bounded, before, during and after any number of encounters.
+\item If $V\ge-C$, $V\to0$ for $|R|\to\infty$, uniformly on bounded interiors, and $\mathcal M<m_A+m_B$, then $A$ and $B$ never separate: $|R|$ stays bounded.
+\item For slow bodies with charges of finite size, light and the electrostatic force, and springs only within the systems, $|r_a-r_b|^2\le2HR_{ab}$ for two bodies of the same system, for any number of systems. Here $\Lambda$ is positive on the differences within each system, and $R_{ab}$ is that of the system of $a$ and $b$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $\mathcal M$ is constant and the roots are at least $\mathcal M_A$, $\mathcal M_B$. (ii) $V=\mathcal M-\sqrt{\cdot}-\sqrt{\cdot}\le\mathcal M-m_A-m_B<0$ at all times. By (i) the interiors stay in a bounded set, and on it $V$ is larger than this number for large $|R|$. (iii) As \cref{cm:thm:light}: the energy is constant and all its terms are nonnegative.
+\end{proof}
+\checks{ts-4: three relativistic encounters; ts-8: two pairs of charges with light}
+The encounter does change the interiors. In ts-4 mass passes between the systems and between the interiors and the motion, for example $\mathcal M_A$ from $3.99$ to $2.86$ and $\mathcal M_B$ from $3.33$ to $4.38$. But the total sets a limit. The split interior has none, because its energy $\cE_x-\cE_y$ can go down for ever and pay for any motion.
+
+\subsection{Slow passages}
+\begin{proposition}[Slower is worse, or slower is better]\label{ts:prop:slow}
+Let the coupling during a passage with speed $v$ and distance $b$ be $g(t)=g_0/(1+(vt/b)^2)$, and let the rate be $\kappa$.
+\begin{enumerate}
+\item \emph{Split interior.} For $\ddot x=-\kappa^2x+gy$, $\ddot y=-\kappa^2y-gx$, the coupling of \cite[Proposition~7.20(iv)]{PartIII}, the largest growth of the amplitude in a slow passage is $\exp\int|\operatorname{Im}\sqrt{\kappa^2+ig}|\,dt$, to first order in $g_0$ in the exponent
+\[ \exp\Bigl(\int\frac{|g|}{2\kappa}\,dt\Bigr)=\exp\Bigl(\frac{\pi |g_0|b}{2\kappa v}\Bigr). \]
+It has no bound for $v\to0$.
+\item \emph{One clock.} For $H=\frac\kappa2(x^2+y^2)+g(t)\,xy$, with $x$ the momentum and $|g_0|<\kappa$, the ratio of energy and rate is an adiabatic invariant. The change left after the passage goes to zero for $v\to0$ faster than every power of $v$.
+\item \emph{Two interiors with one clock}, coupled by $g\,y_A\cdot y_B$, $|g_0|<\kappa_A\kappa_B$: for slow passages the total number of quanta is kept. At equal rates $\kappa$, if only $A$ is excited before, the part $\sin^2\varphi$ of its quanta goes to $B$, with $\varphi=\half\int(\sqrt{\kappa^2+g}-\sqrt{\kappa^2-g})\,dt$. To lowest order in $g_0$, $\varphi=\pi g_0b/2\kappa v$; the next term is of the order $g_0^3b/\kappa^5v$ and matters in very slow passages. At different rates the exchange goes to zero.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) $z=x+iy$ satisfies $\ddot z=-(\kappa^2+ig)z$. For slowly varying $g$ the solutions are $\exp(\pm i\int\sqrt{\kappa^2+ig}\,dt)$ up to a slowly varying factor, and the imaginary part of the root is $g/2\kappa$ to first order in $g$. One of the two signs grows. (ii) is the adiabatic theorem for one oscillator with an analytic rate $\sqrt{\kappa^2-g^2}$. (iii) At equal rates $y_A\pm y_B$ have the slowly varying rates $\sqrt{\kappa^2\pm g}$, and each keeps its number of quanta. Their phases differ by $2\varphi$, and $y_A$ alone is the sum of both with equal weights. If both interiors swing alike before, only one of them is excited and nothing is exchanged. At different rates each normal mode keeps its number, and the normal modes are $y_A$ and $y_B$ before and after.
+\end{proof}
+\checks{ts-6, ts-7, st-7 ($\varphi$ at strong coupling)}
+\begin{table}[ht]\centering\small\begin{tabular}{@{}L{5.4cm}cccc@{}}\toprule
+speed ($g_0=0.1$, $b=\kappa=1$) & $1$ & $1/2$ & $1/4$ & $1/8$\\\midrule
+split interior, largest growth & $1.17$ & $1.36$ & $1.86$ & $3.47$\\
+estimate of \cref{ts:prop:slow}(i) & $1.17$ & $1.37$ & $1.87$ & $3.51$\\
+one clock, largest gain of energy & $9\cdot10^{-2}$ & $2\cdot10^{-2}$ & $10^{-3}$ & $5\cdot10^{-5}$\\\bottomrule
+\end{tabular}\caption{Slow passages, computed (ts-6).}\label{tab:slow}\end{table}
+Ordinary bodies hardly change inside in slow encounters. For the split interior the gentlest encounter is the most dangerous one, if a coupling of this kind is present (\cref{tab:slow}). This is an argument for the version with one clock that does not use (S$'$). It is not a proof, because the couplings of \cref{sc:sec:rule} avoid the growth in the split interior too.
+
+In quantum terms: with one clock an interior has a lowest state and a gap $\hbar\kappa$, up to relativistic corrections. If the motion has less energy than the gap and both systems are in their lowest states, nothing can be excited in the end. In the split interior a quantum of time and one of space cost nothing together, so there is no such threshold.
+
+\paragraph{A long encounter.} In ts-9 two slow systems attract each other through their ends, with a smooth potential that depends, in the split case, on the interval between the ends. Four starts were followed for the time $250$, all with negative total energy for the version with one clock. With one clock the distance never exceeded $1.6$. The four split pairs, started with the same separation, velocity and $y$, ended at the distances $291$, $205$, $239$ and $128$ and were still moving apart. Their interiors had paid for the motion with negative energy. These are examples and not a theorem about the split case.
