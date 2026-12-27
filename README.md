@@ -3,6 +3,8 @@
 Four articles that continue *The Spacetime–Electromagnetic Framework*, Parts I–III, with their LaTeX sources and the
 programs that check their statements — Driss Bencheikh, Independent Researcher.
 
+**Website:** https://sefphysics.org explains the framework by subject, with each result, its conditions and its checks.
+
 **Version 1.0.0 — Preprints** (articles 1–3, 24 December 2026). **Article 4 is not published yet**: it is a draft of 26 December 2026 and may still change.
 None of the articles has been peer reviewed.
 
