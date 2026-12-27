@@ -6,13 +6,14 @@ programs that check their statements — Driss Bencheikh, Independent Researcher
 **Website:** https://sefphysics.org explains the framework by subject, with each result, its conditions and its checks.
 
 **Version 1.0.0 — Preprints** (articles 1–3, 24 December 2026). **Article 4 is not published yet**: it is a draft of 26 December 2026 and may still change.
+The PDFs of articles 2 and 3 were replaced on 27 December 2026, under the same versions and DOIs, to credit earlier work by G. Kletetschka. No statement or proof changed.
 None of the articles has been peer reviewed.
 
 | | article | PDF | source and checks |
 |---|---|---|---|
 | 1 | **Displacements and Electromagnetic Fields in Signature (3,3)** — *Two Lorentz structures and the real half-spinors that connect them* | [17 pages](two_readings/two_readings.pdf), [doi:10.5281/zenodo.25615079](https://doi.org/10.5281/zenodo.25615079) | [`two_readings/`](two_readings/), 17 checks |
 | 2 | **One Clock from Three Times** — *Positivity, charge and stability in signature (3,3)* | [41 pages](clock/clock.pdf), [doi:10.5281/zenodo.25615273](https://doi.org/10.5281/zenodo.25615273) | [`clock/`](clock/), 87 checks |
-| 3 | **Turning Octants** — *Waves, Charges, Gravity and the Common Clock in Signature (3,3)* | [60 pages](octants/turning_octants.pdf), [doi:10.5281/zenodo.25615465](https://doi.org/10.5281/zenodo.25615465) | [`octants/`](octants/), 102 checks |
+| 3 | **Turning Octants** — *Waves, Charges, Gravity and the Common Clock in Signature (3,3)* | [61 pages](octants/turning_octants.pdf), [doi:10.5281/zenodo.25615465](https://doi.org/10.5281/zenodo.25615465) | [`octants/`](octants/), 102 checks |
 | 4 | **The Bounded Interior** — *Energy, Couplings and Clocks of Bound Bodies in Signature (3,3)* | **not published yet** — [draft, 33 pages](interior/bounded_interior.pdf) | [`interior/`](interior/), 67 checks |
 
 Each article can be read alone. Articles 1–3 need no knowledge of Parts I–III; article 4 cites results of the three parts and of article 2 by their numbers.

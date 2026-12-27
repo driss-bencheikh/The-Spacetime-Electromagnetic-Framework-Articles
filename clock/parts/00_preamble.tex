@@ -11,6 +11,9 @@
 \newtheorem{lemma}[proposition]{Lemma}\newtheorem*{chain}{Theorem A}
 \theoremstyle{definition}\newtheorem{definition}[proposition]{Definition}
 \theoremstyle{remark}\newtheorem{remark}[proposition]{Remark}
+% The names share one counter. LaTeX of November 2025 and later needs the name for \cref stated; earlier versions accept the line.
+\newcommand{\namedref}[1]{\AddToHook{env/#1/begin}{\crefalias{proposition}{#1}}}
+\namedref{theorem}\namedref{corollary}\namedref{lemma}\namedref{definition}\namedref{remark}
 \newcommand{\checks}[1]{\par\smallskip\noindent{\small\emph{Checks: #1.}}\par\smallskip}
 \newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Sp}{\mathbb S}
 \newcommand{\diag}{\operatorname{diag}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\re}{\operatorname{Re}}\newcommand{\im}{\operatorname{Im}}
@@ -32,4 +35,4 @@
 \title{\bfseries One Clock from Three Times\\[6pt]
 \large\mdseries Positivity, charge and stability in signature $(3,3)$}
 \author{Driss Bencheikh\\[2pt]\normalsize Independent Researcher, Tangier, Morocco}
-\date{24 December 2026}
+\date{27 December 2026}

@@ -7,6 +7,9 @@
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newtheorem{proposition}{Proposition}[section]\newtheorem{theorem}[proposition]{Theorem}\newtheorem{corollary}[proposition]{Corollary}\newtheorem{lemma}[proposition]{Lemma}
 \theoremstyle{remark}\newtheorem{remark}[proposition]{Remark}
+% The names share one counter. LaTeX of November 2025 and later needs the name for \cref stated; earlier versions accept the line.
+\newcommand{\namedref}[1]{\AddToHook{env/#1/begin}{\crefalias{proposition}{#1}}}
+\namedref{theorem}\namedref{corollary}\namedref{lemma}\namedref{remark}
 \newcommand{\checks}[1]{\par\noindent\emph{Checks: #1.}\par}
 \newcommand{\R}{\mathbb R}\newcommand{\diag}{\operatorname{diag}}\newcommand{\tr}{\operatorname{tr}}\newcommand{\sgn}{\operatorname{sign}}\newcommand{\ad}{\operatorname{ad}}
 \newcommand{\vac}{|\mathrm{vac}\rangle}\newcommand{\full}{|\mathrm{full}\rangle}\newcommand{\sym}{\operatorname{sym}}\newcommand{\rot}{\operatorname{Rot}}
@@ -21,4 +24,4 @@
 \AtBeginEnvironment{corollary}{\renewcommand{\labelenumi}{(\roman{enumi})}}
 \title{Turning Octants:\\ Waves, Charges, Gravity and the Common Clock\\ in Signature $(3,3)$}
 \author{Driss Bencheikh\\[2pt]\normalsize Independent Researcher, Tangier, Morocco}
-\date{24 December 2026}
+\date{27 December 2026}
